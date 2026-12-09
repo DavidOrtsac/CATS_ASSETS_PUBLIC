@@ -3,10 +3,16 @@
 Per asset file:
   root node  = asset name, holds the untagged meshes (one primitive per material)
   child node = one per Mesh.node tag, translation = Mesh.pivot, vertices stored relative to it
+             (optional Mesh.extras dict -> the node's glTF extras, e.g. {"hidden": true} for default-hidden nodes)
   light node = KHR_lights_punctual, child of the root or of a tagged node
   UCX nodes  = optional collision hulls as extra scene roots (Unreal combined file)
 Per primitive: POSITION, NORMAL, TEXCOORD_0 (material-tiled), TEXCOORD_1 (lightmap, 0..1,
 non-overlapping per glTF mesh), COLOR_0 (baked AO, RGBA8 normalised) when an AO baker is given.
+Optional, only when a plugin asks for them (files without them are unchanged):
+  Mesh.COL (n,3) 0..1 per-vertex tint -> COLOR_0 (times the AO when both exist; no AO edge refinement then)
+  Mesh.extras on an UNTAGGED mesh -> the root node's glTF extras (e.g. a destructible layout)
+  MATS[name]["variants"] = {"VariantName": "M_Other", ...} -> KHR_materials_variants: the listed materials are
+  written too and every primitive using M_name maps each variant to its material (condition / skin swaps)
 """
 import math, os
 import numpy as np
@@ -14,7 +20,7 @@ from core import merge, _Bin, _glb, F32, U16, U32
 
 ALLOWED_EXT = ("KHR_materials_emissive_strength", "KHR_materials_unlit", "KHR_materials_sheen",
                "KHR_materials_clearcoat", "KHR_materials_specular", "KHR_materials_transmission",
-               "KHR_materials_ior", "KHR_texture_transform")
+               "KHR_materials_ior", "KHR_texture_transform", "KHR_materials_variants")
 U8 = 5121
 
 
@@ -259,7 +265,12 @@ def write_asset(path, name, meshes, MATS, tex_rel, lights=None, hulls=None, uv2=
         nodes_m.setdefault(m.node, []).append(m)
     order = ([None] if None in nodes_m else []) + [k for k in nodes_m if k is not None]
     used_mats = sorted({m.mat for ms in nodes_m.values() for m in ms})
-    mat_index = {k: i for i, k in enumerate(used_mats)}
+    var_names, var_mats = [], []   # KHR_materials_variants (MATS[...]["variants"]): extra materials after the used ones
+    for k in used_mats:
+        for vn, vm in (MATS[k].get("variants") or {}).items():
+            if vn not in var_names: var_names.append(vn)
+            if vm not in used_mats and vm not in var_mats: var_mats.append(vm)
+    mat_index = {k: i for i, k in enumerate(used_mats + var_mats)}
     g = {"asset": {"version": "2.0", "generator": "living_room_assets/tools"}, "scene": 0,
          "scenes": [{"nodes": [0]}], "nodes": [{"name": name}], "materials": [],
          "textures": [], "images": [], "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 10497, "wrapT": 10497}]}
@@ -270,7 +281,7 @@ def write_asset(path, name, meshes, MATS, tex_rel, lights=None, hulls=None, uv2=
             g["textures"].append({"sampler": 0, "source": len(g["images"]) - 1})
             img_index[fn] = len(g["textures"]) - 1
         return {"index": img_index[fn]}
-    for mname in used_mats: g["materials"].append(material(mname, MATS[mname], tex, used_ext))
+    for mname in used_mats + var_mats: g["materials"].append(material(mname, MATS[mname], tex, used_ext))
     skip_ao = set(ao_skip or ())
     node_of = {}
     for nd in order:
@@ -294,7 +305,7 @@ def write_asset(path, name, meshes, MATS, tex_rel, lights=None, hulls=None, uv2=
             if live:
                 doubles = [bool(MATS[parts[k][0]].get("double")) for k in live]
                 ms_ = [parts[k][1] for k in live]
-                if ao_refine > 0: ms_, aos = refine(ms_, ao, doubles, frac=ao_refine)
+                if ao_refine > 0 and not any(getattr(m, "COL", None) is not None for m in ms_): ms_, aos = refine(ms_, ao, doubles, frac=ao_refine)
                 else: aos = [ao.ao(m.P, m.N, d) for m, d in zip(ms_, doubles)]
                 for k, m, a, d in zip(live, ms_, aos, doubles):
                     a = area_correct(m, a, ao, d)
@@ -303,11 +314,19 @@ def write_asset(path, name, meshes, MATS, tex_rel, lights=None, hulls=None, uv2=
         if uv2:
             from lightmap import unwrap, split_vertices
             offs = np.cumsum([0] + [len(m.P) for _, m in parts])
-            try:
-                uvc, chart, info = unwrap(np.vstack([m.P for _, m in parts]), np.vstack([m.I + o for (_, m), o in zip(parts, offs)]))
-            except Exception as e:  # never block a build on the unwrapper; the validator reports the gap
-                print(f"[lightmap] WARNING {name}/{nd}: {e!r}; TEXCOORD_1 skipped")
-                uvc = None
+            uvc = None
+            # the default 256-cell packing grid first; only when it cannot hold every chart (thousands of small
+            # charts, e.g. a merged ring of sandbags) retry on a finer grid (same gutter in cells, 0..1 UVs)
+            for grid in (256, 512, 1024):
+                try:
+                    Pall, Iall = np.vstack([m.P for _, m in parts]), np.vstack([m.I + o for (_, m), o in zip(parts, offs)])
+                    uvc, chart, info = unwrap(Pall, Iall) if grid == 256 else unwrap(Pall, Iall, grid=grid)
+                    if grid != 256: info["grid"] = grid
+                    break
+                except Exception as e:  # never block a build on the unwrapper; the validator reports the gap
+                    if grid < 1024 and "packing failed" in str(e): continue
+                    print(f"[lightmap] WARNING {name}/{nd}: {e!r}; TEXCOORD_1 skipped")
+                    break
             if uvc is not None: lm_info[nd or name] = info
             t0 = 0
             for k, (mname, m) in enumerate(parts if uvc is not None else ()):
@@ -315,6 +334,7 @@ def write_asset(path, name, meshes, MATS, tex_rel, lights=None, hulls=None, uv2=
                 src, I2, uv1 = split_vertices(m.I, chart[t0:t0 + nt], uvc[t0:t0 + nt]); t0 += nt
                 m2 = m.copy(); m2.P, m2.N, m2.UV, m2.I = m.P[src], m.N[src], m.UV[src], I2; m2.UV1 = uv1
                 if getattr(m, "AO", None) is not None: m2.AO = m.AO[src]
+                if getattr(m, "COL", None) is not None: m2.COL = m.COL[src]
                 parts[k] = (mname, m2)
         prims = []
         for mname, m in parts:
@@ -324,20 +344,35 @@ def write_asset(path, name, meshes, MATS, tex_rel, lights=None, hulls=None, uv2=
                      "TEXCOORD_0": binb.add(UV, F32, "VEC2", 34962)}
             if getattr(m, "UV1", None) is not None:
                 attrs["TEXCOORD_1"] = binb.add(m.UV1.astype(np.float32), F32, "VEC2", 34962)
-            if getattr(m, "AO", None) is not None:
+            col = getattr(m, "COL", None)
+            if getattr(m, "AO", None) is not None and col is None:
                 c = np.clip(np.round(m.AO * 255), 0, 255).astype(np.uint8)
                 attrs["COLOR_0"] = binb.add(np.c_[c, c, c, np.full_like(c, 255)], U8, "VEC4", 34962)
                 binb.accs[-1]["normalized"] = True
+            elif col is not None:   # per-vertex tint (times the AO when there is one)
+                cf = np.asarray(col, float)[:, :3] * (np.asarray(m.AO, float)[:, None] if getattr(m, "AO", None) is not None else 1.0)
+                c = np.clip(np.round(cf * 255), 0, 255).astype(np.uint8)
+                attrs["COLOR_0"] = binb.add(np.c_[c, np.full(len(c), 255, np.uint8)], U8, "VEC4", 34962)
+                binb.accs[-1]["normalized"] = True
             ia = binb.add(I, U16 if I.dtype == np.uint16 else U32, "SCALAR", 34963)
             prims.append({"attributes": attrs, "indices": ia, "material": mat_index[mname]}); tris += len(m.I)
+            vmap = MATS[mname].get("variants")
+            if vmap:
+                by_m = {}
+                for vn, vm in vmap.items(): by_m.setdefault(mat_index[vm], []).append(var_names.index(vn))
+                prims[-1]["extensions"] = {"KHR_materials_variants": {"mappings": [{"material": mi_, "variants": sorted(v_)} for mi_, v_ in by_m.items()]}}
         mesh_name = name if nd is None else f"{name}_{nd}"
         gmeshes.append({"name": mesh_name, "primitives": prims})
         if nd is None:
             g["nodes"][0]["mesh"] = len(gmeshes) - 1; node_of[None] = 0
+            ex = next((m.extras for m in ms if getattr(m, "extras", None)), None)   # untagged Mesh.extras -> root node extras
+            if ex: g["nodes"][0]["extras"] = dict(ex)
         else:
             nj = {"name": nd}
             if np.any(pivot != 0): nj["translation"] = [round(float(x), 6) for x in pivot]
             nj["mesh"] = len(gmeshes) - 1
+            ex = next((m.extras for m in ms if getattr(m, "extras", None)), None)   # Mesh.extras -> node extras (e.g. hidden)
+            if ex: nj["extras"] = dict(ex)
             g["nodes"].append(nj); node_of[nd] = len(g["nodes"]) - 1
             g["nodes"][0].setdefault("children", []).append(node_of[nd])
             node_of[(nd, "pivot")] = pivot
@@ -372,6 +407,9 @@ def write_asset(path, name, meshes, MATS, tex_rel, lights=None, hulls=None, uv2=
                 g["nodes"].append({"name": nm, "mesh": len(g["meshes"]) - 1}); g["nodes"][node_of[nd]].setdefault("children", []).append(len(g["nodes"]) - 1)
             else:
                 g["nodes"].append({"name": nm, "mesh": len(g["meshes"]) - 1}); g["scenes"][0]["nodes"].append(len(g["nodes"]) - 1)
+    if var_names:
+        g.setdefault("extensions", {})["KHR_materials_variants"] = {"variants": [{"name": v} for v in var_names]}
+        used_ext.add("KHR_materials_variants")
     if used_ext: g["extensionsUsed"] = sorted(used_ext)
     for k in ("textures", "images"):
         if not g[k]: del g[k]

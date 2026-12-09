@@ -14,7 +14,8 @@ CT = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.u
 NC = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
 ALLOWED_EXT = {"KHR_materials_emissive_strength", "KHR_materials_unlit", "KHR_materials_sheen",
                "KHR_materials_clearcoat", "KHR_materials_specular", "KHR_materials_transmission",
-               "KHR_materials_ior", "KHR_texture_transform", "KHR_lights_punctual"}
+               "KHR_materials_ior", "KHR_texture_transform", "KHR_lights_punctual",
+               "KHR_materials_variants"}
 LM_RES = 512
 JIT = (0.5 + 0.01371, 0.5 + 0.02913)
 

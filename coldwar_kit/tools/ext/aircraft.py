@@ -2173,7 +2173,7 @@ def node_pivots():
     pv = {"MainRotor": (0.0, HUB_Y, 0.0), "MainRotor_Teeter": (0.0, HUB_Y, 0.0), "TailRotor": tuple(TR_HUB), "Elevator": (0.0, 1.40, -5.27),
           "Canopy_Gunner": (float(sg[0]), float(sg[1]) + 0.028, zg), "Canopy_Pilot": (float(sp[0]), float(sp[1]) + 0.028, zp),
           "SearchLight": (0.0, yb + 0.02, 2.95 + 0.14), "Beacon": (0.0, float(ftop(-1.15)), -1.15)}
-    pv.update(PIVOTS)
+    pv.update(PIVOTS); pv.update(break_pivots())
     return pv
 
 def hinge_axes():
@@ -2221,10 +2221,724 @@ def gunship_meshes(q):
             m.UV = np.c_[(m.P[:, 0] - c0[0]) * 2.0 + 0.1 + 0.008 * k_, (m.P[:, 1] - c0[1]) * 2.0 + 0.3 + 0.004 * k_]
         else: m = it.m.copy()
         m.mat = MATNAME[it.mat]; m = _facet_bad(m)
-        nd = it.node or static_group(it)
+        if it.part in GRILLE_PARTS: m = seat_grille(m)
+        nd = it.node or break_node(it) or static_group(it)
         m.node = nd; m.pivot = piv.get(nd, (0.0, 0.0, 0.0)) if nd else None
         out.append(m)
+    for m in grille_flange(q): m.node = "EngineCowl"; m.pivot = piv["EngineCowl"]; out.append(m)
+    return out + break_caps(q)
+
+
+# =================================================================== breakable parts (crash system)
+# The game's crash code throws off the tail boom, both stub wings, the exhaust stack and the oil-cooler grille panel. Each is
+# its own node with the pivot on the joint it breaks from; the intact aircraft is the same geometry, only re-grouped.
+# Every joint gets two closed break caps (torn skin, bent stringers, exposed frame, scorched interior): BreakCap_<Part>_Body
+# stays on the airframe, BreakCap_<Part>_Part rides the part. Caps are HIDDEN BY DEFAULT (any node named BreakCap_*; the node
+# also carries extras {"hidden": true}); the game shows both caps of a joint when that part detaches. Caps sit inside the skin
+# of the intact aircraft (inside the boom, the wing, the exhaust wall, the grille box or the fuselage), so even a viewer that
+# ignores the convention draws the intact aircraft unchanged. They reuse texels of the existing atlases (skin paint next to the
+# joint, soot, bare aluminium, zinc-chromate primer): no new texture.
+Z_JOINT = -2.9                       # tail-boom joint: the fus_mid | fus_boom1 station, present in every LOD
+EXH_C0 = np.array((0.0, 2.33, -2.36)); EXH_AX = np.array((0.0, math.sin(D(14)), -math.cos(D(14))))   # as in engine()
+EXH_S0 = -0.05                       # exhaust stack root (mounting flange) along its axis
+COWL_Z = -1.95                       # oil-cooler grille panel centre (engine())
+WING_PIV_Z = -0.045                  # root-chord midpoint (zle 0.425, chord 0.94 at the root rib)
+BREAK_PARTS = ("TailBoom", "StubWing_L", "StubWing_R", "Exhaust", "EngineCowl")
+TAIL_PARTS = {"fus_boom1", "fus_boom2", "fin", "tailskid", "taillight_base", "lens_white", "shaftcover", "gearbox42", "gearbox90",
+              "gb_filler", "gb_bolts", "tc_conduit", "tc_clamp", "tc_sensor", "whip_base", "whip"}
+WING_PARTS = {"wing_fit", "wing_bolt", "navlight_base", "rack"}
+
+def break_node(it):
+    """Node of a part that comes off in a crash (None: stays on the airframe)."""
+    p = it.part
+    if p in TAIL_PARTS: return "TailBoom"
+    if p in ("wing_L", "lens_red"): return "StubWing_L"
+    if p in ("wing_R", "lens_green"): return "StubWing_R"
+    x = float(it.m.P[:, 0].mean())
+    if p in WING_PARTS or (p == "bulb" and abs(x) > 1.5): return "StubWing_L" if x > 0 else "StubWing_R"
+    if p == "exhaust": return "Exhaust"
+    if p == "exhaust_in":     # soot liner of the stack (the turbine tail cone stays on the engine)
+        d = it.m.P - EXH_C0; r = np.linalg.norm(d - np.outer(d @ EXH_AX, EXH_AX), axis=1)
+        return "Exhaust" if r.max() > 0.15 else None
+    if p in ("grille_frame", "grille_louvre", "grille_floor"): return "EngineCowl"
+    return None
+
+def _skin_x(z, y, side):
+    """x of the fuselage skin (lower half, below the sill) at station z, height y."""
+    nl = 201; s = fus_section(z, nl, 151)[:nl]; p = s[s[:, 0] * side > 1e-6]
+    o = np.argsort(p[:, 1]); return float(np.interp(y, p[o, 1], p[o, 0]))
+
+def _skin_ytop(x, z):
+    """y of the fuselage skin (upper arch) at station z, lateral x."""
+    nl = 201; u = fus_section(z, nl, 151)[nl - 1:]; o = np.argsort(u[:, 0])
+    return float(np.interp(x, u[o, 0], u[o, 1]))
+
+def break_pivots():
+    yc = 0.5 * (float(stv(TB_YB, Z_JOINT)) + float(ftop(Z_JOINT)))
+    xr = abs(_skin_x(WING_PIV_Z, WING_Y, 1))
+    pv = {"TailBoom": (0.0, yc, Z_JOINT), "StubWing_L": (xr, WING_Y, WING_PIV_Z), "StubWing_R": (-xr, WING_Y, WING_PIV_Z),
+          "Exhaust": tuple(EXH_C0 + EXH_AX * EXH_S0), "EngineCowl": (0.0, float(ftop(COWL_Z)), COWL_Z)}
+    pv = {k: tuple(round(float(c), 4) for c in v) for k, v in pv.items()}
+    for k in BREAK_PARTS: pv[f"BreakCap_{k}_Body"] = pv[k]; pv[f"BreakCap_{k}_Part"] = pv[k]
+    return pv
+
+# ------------------------------------------------------------------ cap geometry helpers
+def _jag(n, lo, hi, seed):
+    """Jagged tear lengths: mostly short, a few long tongues, alternate teeth knocked back."""
+    r = np.random.default_rng(seed)
+    h = lo + (hi - lo) * r.random(n) ** 1.7
+    h[::2] = lo + (h[::2] - lo) * (0.25 + 0.45 * r.random(len(h[::2])))
+    return h
+
+def _smooth_normals(m):
+    t = m.P[m.I]; fn = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]); acc = np.zeros_like(m.P)
+    for c in range(3): np.add.at(acc, m.I[:, c], fn)
+    m.N = acc / (np.linalg.norm(acc, axis=1, keepdims=True) + 1e-12); return m
+
+def _oriented(m, ref):
+    """Wind every triangle so its face normal agrees with ref (per vertex, or one vector), then smooth normals."""
+    ref = np.asarray(ref, float)
+    m.N = np.tile(ref, (len(m.P), 1)) if ref.ndim == 1 else ref.copy()
+    fix_winding(m); return _smooth_normals(m)
+
+def _strip(A, B, ref, closed=True):
+    """Quad strip between matching polylines A, B (n,3); faces wound toward ref."""
+    A = np.asarray(A, float); B = np.asarray(B, float); n = len(A); I = []
+    for i in range(n if closed else n - 1):
+        j = (i + 1) % n; I += [(i, j, n + j), (i, n + j, n + i)]
+    P = np.vstack([A, B]); ref = np.asarray(ref, float)
+    return _oriented(Mesh(P, np.zeros_like(P), np.zeros((2 * n, 2)), I, "M"), ref if ref.ndim == 1 else np.vstack([ref, ref]))
+
+def _fan(loop, centre, ref, mid=None):
+    """Disc filling a closed loop: optional middle ring (crumple), then a fan to the centre."""
+    loop = np.asarray(loop, float); n = len(loop); rings = [loop] + ([np.asarray(mid, float)] if mid is not None else [])
+    P = np.vstack(rings + [np.asarray(centre, float)[None]]); c = len(P) - 1; I = []
+    for k in range(len(rings) - 1):
+        for i in range(n):
+            j = (i + 1) % n; a, b = k * n, (k + 1) * n; I += [(a + i, a + j, b + j), (a + i, b + j, b + i)]
+    o = (len(rings) - 1) * n
+    for i in range(n): I.append((o + i, o + (i + 1) % n, c))
+    return _oriented(Mesh(P, np.zeros_like(P), np.zeros((len(P), 2)), I, "M"), ref)
+
+def _loop_normals(L, axis):
+    """Outward in-plane normals of a closed loop lying across `axis` (0 x, 2 z): perpendicular to the edge and the axis."""
+    e = np.roll(L, -1, 0) - np.roll(L, 1, 0); a = np.zeros(3); a[axis] = 1.0
+    n = np.cross(e, a); n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
+    if np.einsum("ij,ij->", n, L - L.mean(0)) < 0: n = -n
+    return n
+
+def _lip(B, T, O, th, edge=True, inner=True):
+    """Torn skin: outer face B->T (normals O), inner face th inside (normals -O), torn edge strip along T."""
+    out = {"outer": _strip(B, T, O)}
+    if inner: out["inner"] = _strip(B - O * th, T - O * th, -O)
+    if edge:
+        d = T - B; d /= np.linalg.norm(d, axis=1, keepdims=True) + 1e-12
+        out["edge"] = _strip(T, T - O * th, d)
     return out
+
+def _bar(a, b, up, w, h):
+    """Closed rectangular bar a -> b (w across, h along `up`)."""
+    a = np.asarray(a, float); b = np.asarray(b, float); t = b - a; t /= np.linalg.norm(t)
+    u = np.asarray(up, float); u = u - t * (u @ t); u /= np.linalg.norm(u); v = np.cross(t, u)
+    sec = [(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)]
+    ring = lambda c: np.array([c + v * p + u * q for p, q in sec])
+    A, Bq = ring(a), ring(b); cen = 0.5 * (a + b)
+    m = merge([_strip(A, Bq, A - cen), _poly(A, -t), _poly(Bq, t)])
+    m.N = m.P - cen; fix_winding(m)
+    t_ = m.P[m.I]; fn = np.cross(t_[:, 1] - t_[:, 0], t_[:, 2] - t_[:, 0]); fn /= np.linalg.norm(fn, axis=1, keepdims=True) + 1e-12
+    P2 = m.P[m.I].reshape(-1, 3); N2 = np.repeat(fn, 3, 0)                 # flat shaded (hard edges)
+    return Mesh(P2, N2, np.zeros((len(P2), 2)), np.arange(len(P2)).reshape(-1, 3), "M")
+
+# ------------------------------------------------------------------ cap texturing (existing atlas texels only)
+ZC_RECT = (96, 876, 560, 934)        # T_Proto_IntB: zinc-chromate band of the gunner tub wall (pixels)
+GREY_RECT = (100, 640, 560, 760)     # T_Proto_IntB: interior grey of the same wall, above the band
+SOOT_LEN = 60.0                      # px: soot ramp (heavy soot -> clean paint) across the exhaust stain on the deck skin
+
+def _probe_px(cls, part=None, mat=None):
+    """Atlas pixel well inside an island of an existing LOD0 part class (centre of its largest UV triangle)."""
+    best = None
+    for it in lod0():
+        if it.cls != cls or (part and it.part != part) or (mat and it.mat != mat) or it.share is not None: continue
+        u = uv_mesh(it, px=True); t = u.UV[u.I]; e1, e2 = t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]
+        ar = np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]); k = int(ar.argmax())
+        if best is None or ar[k] > best[0]: best = (ar[k], it.mat, t[k].mean(0))
+    return best[1], best[2]
+
+def _soot_centre():
+    """Pixel of the heaviest exhaust soot on the deck (bake_ext 'near' stain), found through the skin's own mapping."""
+    zs = np.linspace(-2.9, -2.2, 141); ys = np.array([float(ftop(z)) for z in zs])
+    i = int(np.hypot(ys - 2.42, zs + 2.70).argmin()); z0, y0 = float(zs[i]), float(ys[i])
+    sl = (float(ftop(z0 + 1e-3)) - float(ftop(z0 - 1e-3))) / 2e-3
+    n = np.array((0.0, 1.0, -sl)); n /= np.linalg.norm(n); t1 = np.array((1.0, 0, 0)); t2 = np.cross(n, t1)
+    P = np.array([np.array((0.0, y0, z0)) + 0.004 * (a * t1 + b * t2) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+    q = Mesh(P, np.tile(n, (4, 1)), np.zeros((4, 2)), [(0, 1, 2), (0, 2, 3)], "M")
+    return uv_mesh(It(q, "fus_mid")).UV.mean(0) * ATLAS["ext"]
+
+def _swatches():
+    if "swatch" in _CACHE: return _CACHE["swatch"]
+    lay = layout(); W, H = ATLAS["ext"]
+    def isl(part, key, mat="ext"):
+        k = next(c["k"] for c in lay["canon"][mat] if c["part"] == part)
+        I = lay["isl"][(mat, k, key, 0)]; p = I["pad"] + 3
+        return (I["x"] + p, I["y"] + p, I["x"] + I["w"] - p, I["y"] + I["h"] - p)
+    # bare-aluminium replacement door (starboard, z -1.25..-0.55, y 0.80..1.25): its texels via the skin's own mapping
+    z0, y0 = -0.90, 1.025; x0 = _skin_x(z0, y0, -1)
+    q = Mesh(np.array([(x0, y0 - .01, z0 - .01), (x0, y0 - .01, z0 + .01), (x0, y0 + .01, z0 + .01), (x0, y0 + .01, z0 - .01)]),
+             np.tile((-1.0, 0, 0), (4, 1)), np.zeros((4, 2)), [(0, 1, 2), (0, 2, 3)], "M")
+    c = uv_mesh(It(q, "fus_mid")).UV.mean(0) * (W, H)
+    sw = {"soot": ("ext", isl("grille_floor", 4)), "alu": ("ext", (int(c[0]) - 52, int(c[1]) - 28, int(c[0]) + 52, int(c[1]) + 28)),
+          "zc": ("intb", ZC_RECT), "grey": ("intb", GREY_RECT)}
+    for nm, cls, part, mat in (("steel", "steel", None, "ext"), ("wire_w", "wire_w", "wiring_t", None), ("wire_y", "wire_y", "wiring_t", None),
+                               ("wire_k", "wire_k", "wiring_t", None), ("cannon", "cannon", "wiring_plug", None)):
+        mt, p = _probe_px(cls, part, mat); r = 1.5
+        sw[nm] = (mt, (p[0] - r, p[1] - r, p[0] + r, p[1] + r))
+    sw["_ramp"] = _soot_centre()
+    _CACHE["swatch"] = sw
+    return sw
+
+def _planar01(P):
+    lo = P.min(0); e = np.maximum(P.max(0) - lo, 1e-6); ax = np.argsort(e)[::-1]
+    return (P[:, ax[0]] - lo[ax[0]]) / e[ax[0]], (P[:, ax[1]] - lo[ax[1]]) / e[ax[1]]
+
+def _fit_uv(m, name):
+    """Map a mesh into a swatch rectangle (planar projection on its two longest extents)."""
+    mat, (x0, y0, x1, y1) = _swatches()[name]; W, H = ATLAS[mat]
+    a, b = _planar01(m.P)
+    m.UV = np.c_[(x0 + a * (x1 - x0)) / W, (y0 + b * (y1 - y0)) / H]; m.mat = MATNAME[mat]
+    return m
+
+def _ramp_uv(m, t):
+    """Soot ramp: per-vertex soot amount t (0 clean paint .. 1 heavy soot) along the exhaust stain on the deck skin, with a
+    little planar spread so no triangle is degenerate in UV (tangent frames stay valid)."""
+    cx, cy = _swatches()["_ramp"]; W, H = ATLAS["ext"]
+    t = np.clip(np.broadcast_to(np.asarray(t, float), (len(m.P),)), 0, 1); a, b = _planar01(m.P)
+    m.UV = np.c_[(cx + (1 - t) * SOOT_LEN + 4 * a) / W, (cy + 8 + 14 * b) / H]; m.mat = MATNAME["ext"]
+    return m
+
+def _skin_uv(m, part):
+    """Paint of the neighbouring skin: map like `part` (its own atlas islands)."""
+    u = uv_mesh(It(m, part, "ext")); u.mat = MATNAME["ext"]; return u
+
+def _tex(m, tx):
+    """tx: ('soot', t) soot ramp | 'skin:<part>' neighbouring paint | a swatch name."""
+    if isinstance(tx, tuple): return _ramp_uv(m, tx[1])
+    if tx.startswith("skin:"): return _skin_uv(m, tx[5:])
+    return _fit_uv(m, tx)
+
+def _cap_meshes(spec, node):
+    """spec: list of (mesh, texture) -> textured meshes of a hidden cap node."""
+    out = []
+    for m, tx in spec:
+        if m is None or not len(m.I): continue
+        u = _tex(m, tx)
+        u.node = node; u.extras = {"hidden": True, "break_cap": node.split("_", 1)[1].rsplit("_", 1)[0], "side": node.rsplit("_", 1)[1]}
+        out.append(u)
+    return out
+
+# ------------------------------------------------------------------ more cap geometry helpers
+def _poly(loop, ref):
+    """Convex polygon as a fan from its first vertex (n-2 triangles, no centre vertex)."""
+    loop = np.asarray(loop, float); n = len(loop)
+    return _oriented(Mesh(loop, np.zeros_like(loop), np.zeros((n, 2)), [(0, i, i + 1) for i in range(1, n - 1)], "M"), ref)
+
+def _tb(path, r, seg, caps=True):
+    return tube(np.asarray(path, float), r, seg, "M", caps=(caps, caps))
+
+def _fray(p, d, r, n, ln, seed, spread=0.55):
+    """Frayed end: n thin strands splaying out of p along d."""
+    g = np.random.default_rng(seed); p = np.asarray(p, float); d = np.asarray(d, float); d = d / np.linalg.norm(d); out = []
+    for _ in range(n):
+        v = d + spread * g.standard_normal(3); v /= np.linalg.norm(v)
+        out.append(_tb([p - d * 0.002, p + v * ln * (0.45 + 0.55 * g.random())], r, 3, caps=False))
+    return merge(out)
+
+def _petals(n, lo, hi, seed, w=(3, 5)):
+    """Tear lengths round a closed ring as tongues (petals) with notches between them; also the petal index per point."""
+    g = np.random.default_rng(seed); h = np.full(n, lo); pid = np.zeros(n, int); i = 0; k = 0; off = int(g.integers(0, n))
+    while i < n:
+        wk = int(g.integers(w[0], w[1] + 1)); pk = lo + (hi - lo) * (0.3 + 0.7 * g.random() ** 0.8)
+        u = (np.arange(wk) + 0.5) / wk
+        prof = lo + (pk - lo) * (1 - np.abs(2 * u - 1) ** 1.4) * (0.75 + 0.25 * g.random(wk))
+        for j in range(wk):
+            if i + j < n: ix = (i + j + off) % n; h[ix] = prof[j]; pid[ix] = k
+        i += wk; k += 1
+    return h, pid, k
+
+def _torn(rows, O, th, soot, inner="zc", edge="alu", inner_rows=None):
+    """Torn skin from rows of points (base .. tip) with outward normals O (per row): painted outer face sooted along the rows
+    (soot: per row, scalar or per point), the last strip a bare-aluminium band where the paint flaked off at the tear; primer
+    inner face th inside; torn edge strip along the tip."""
+    spec = []; R = len(rows); n = len(rows[0])
+    for r in range(R - 1):
+        m = _strip(rows[r], rows[r + 1], O[r])
+        if r == R - 2: spec.append((m, "alu")); continue
+        sa = np.broadcast_to(np.asarray(soot[r], float), (n,)); sb = np.broadcast_to(np.asarray(soot[r + 1], float), (n,))
+        spec.append((m, ("soot", np.r_[sa, sb])))
+    ir = inner_rows if inner_rows is not None else range(R)
+    ir = list(ir)
+    if inner:
+        for a, b in zip(ir[:-1], ir[1:]):
+            spec.append((_strip(rows[a] - O[a] * th, rows[b] - O[b] * th, -O[a]), inner))
+    if edge:
+        dd = rows[-1] - rows[-2]; dd /= np.linalg.norm(dd, axis=1, keepdims=True) + 1e-12
+        spec.append((_strip(rows[-1], rows[-1] - O[-1] * th, dd), edge))
+    return spec
+
+def _holed(poly, c, r, nh, a0=0.1):
+    """Planar convex polygon (constant z) with a round hole at c: boundary (with extra points on its edges) and hole loops
+    matched by angle."""
+    P2 = np.asarray(poly, float)[:, :2]; c2 = np.asarray(c, float)[:2]; z = float(poly[0][2])
+    pts = [(math.atan2(p[1] - c2[1], p[0] - c2[0]), p) for p in P2]
+    for a in np.linspace(-math.pi, math.pi, nh, endpoint=False) + a0:
+        dv = np.array((math.cos(a), math.sin(a))); best = None
+        for k in range(len(P2)):
+            p0, p1 = P2[k], P2[(k + 1) % len(P2)]; e = p1 - p0
+            M = np.array([[dv[0], -e[0]], [dv[1], -e[1]]])
+            if abs(np.linalg.det(M)) < 1e-12: continue
+            tt, uu = np.linalg.solve(M, p0 - c2)
+            if tt > 0 and -1e-9 <= uu <= 1 + 1e-9 and (best is None or tt < best): best = tt
+        pts.append((math.atan2(dv[1], dv[0]), c2 + dv * best))
+    pts.sort(key=lambda t: t[0])
+    A = np.array([(p[0], p[1], z) for _, p in pts])
+    B = np.array([(c2[0] + r * math.cos(a), c2[1] + r * math.sin(a), z) for a, _ in pts])
+    return A, B
+
+def _boom_ring(z, ins, nl, nu):
+    return np.c_[fus_section(z, nl, nu, ins), np.full(nl + nu, z)]
+
+def _wing_ring(x, n):
+    f = np.clip((x - 0.36) / (1.58 - 0.36), 0, 1)
+    ch = 0.95 - 0.15 * f; t = 0.15 - 0.03 * f; zle = 0.43 - 0.07 * f
+    af = airfoil(ch, t, n); return np.c_[WING_Y + af[:, 1], zle - af[:, 0]], (zle, ch)
+
+def _wing_loop(x, n):
+    """(y, z) loop of the stub-wing loft at span station x (linear between the 0.36 and 0.50 rings, like the loft)."""
+    a, _ = _wing_ring(0.36, n); b, _ = _wing_ring(0.50, n); t = np.clip((x - 0.36) / 0.14, 0, 1)
+    return a + (b - a) * t
+
+def _wing_offset(L, off):
+    """Offset a (y, z) airfoil loop: off > 0 outward (normal offset), off < 0 inward (thickness shrink, ends pulled in)."""
+    if off > 0:
+        e = np.roll(L, -1, 0) - np.roll(L, 1, 0); nn = np.c_[e[:, 1], -e[:, 0]]; nn /= np.linalg.norm(nn, axis=1, keepdims=True)
+        if np.einsum("ij,ij->", nn, L - L.mean(0)) < 0: nn = -nn
+        return L + nn * off
+    d = -off; y = L[:, 0] - WING_Y; z = L[:, 1]; zle, zte = z.max(), z.min()
+    y2 = np.where(np.abs(y) > 2.5 * d, y - np.sign(y) * d, y * 0.45)
+    z2 = np.clip(z, zte + 3.0 * d, zle - 1.2 * d)
+    return np.c_[WING_Y + y2, z2]
+
+def _sub_loop(L, k):
+    """Every k-th point of a closed loop, keeping the leading and trailing edges."""
+    idx = sorted(set(list(range(0, len(L), k)) + [int(np.argmax(L[:, 1])), int(np.argmin(L[:, 1]))]))
+    return L[idx]
+
+
+def _exh_frame():
+    e1 = np.array((1.0, 0, 0)); e2 = np.cross(EXH_AX, e1); e2 = -e2 / np.linalg.norm(e2)
+    return e1, e2
+
+def _exh_pt(th, r, s):
+    e1, e2 = _exh_frame()
+    th = np.asarray(th, float); s = np.broadcast_to(np.asarray(s, float), th.shape)
+    return EXH_C0 + EXH_AX * s[..., None] + r * (np.cos(th)[..., None] * e1 + np.sin(th)[..., None] * e2)
+
+def _exh_cross(th, r=0.20):
+    """Axial station where the stack wall at angle th leaves the fuselage skin (0.345 if it never does)."""
+    ss = np.linspace(-0.05, 0.345, 80); out = []
+    for t in th:
+        p = _exh_pt(np.full(len(ss), t), r, ss)
+        above = np.array([p_[1] > _skin_ytop(p_[0], p_[2]) for p_ in p])
+        out.append(ss[np.argmax(above)] if above.any() else 0.345)
+    return np.array(out)
+
+
+# ------------------------------------------------------------------ the caps
+SHAFT_R = 0.019                      # tail-rotor drive shaft (runs on the deck / boom top under the shaft cover)
+
+def _shaft_pt(z, h):
+    """Point on the shaft-cover centreline: h above the deck skin at station z (the cover sweeps ftop - 0.006 .. +0.059)."""
+    return np.array((0.0, float(ftop(z)) + h, z))
+
+def _sheared_tube(a, b, r, seg, jag, seed, wall=0.0025, depth=0.02):
+    """Thin-walled tube a -> b with a ragged sheared end at b: outer wall, bright torn rim, inner wall going dark."""
+    g = np.random.default_rng(seed); a = np.asarray(a, float); b = np.asarray(b, float); t = b - a; L = np.linalg.norm(t); t /= L
+    e1 = np.cross(t, (1.0, 0, 0)) if abs(t[0]) < 0.9 else np.cross(t, (0, 1.0, 0)); e1 /= np.linalg.norm(e1); e2 = np.cross(t, e1)
+    th = np.linspace(0, 2 * math.pi, seg, endpoint=False); rad = np.cos(th)[:, None] * e1 + np.sin(th)[:, None] * e2
+    j = -jag * g.random(seg) ** 1.5
+    A = a + r * rad; Bo = b + r * rad + np.outer(j, t); Bi = b + (r - wall) * rad + np.outer(j, t)
+    Ci = b + (r - wall) * rad - t * depth
+    return [(_strip(A, Bo, rad), "steel"), (_strip(Bo, Bi, np.tile(t, (seg, 1))), "alu"),
+            (_strip(Bi, Ci, -rad), ("soot", 0.55)), (_poly(Ci, t), ("soot", 0.9))]
+
+def _conduit_at(z):
+    """Centre of the test-instrumentation conduit (test_exterior, LOD0 path) at boom station z."""
+    pts = [(float(surf_x(z_, float(ftop(z_)) - 0.11, 1)) + 0.011, float(ftop(z_)) - 0.11, z_) for z_ in np.linspace(-2.80, -6.15, 9)]
+    P = chaikin(np.array(pts), 1); o = np.argsort(P[:, 2])
+    return np.array((float(np.interp(z, P[o, 2], P[o, 0])), float(np.interp(z, P[o, 2], P[o, 1])), z))
+
+def _cap_boom(q, side):
+    """Tail-boom joint (station Z_JOINT). 'Body' sits on the fuselage and reaches aft into the boom; 'Part' rides the boom and
+    reaches forward into the fuselage. Everything follows the host section inset (fus_section), so it stays inside the skin.
+    LOD0: torn skin petals (fuselage edge crumpled in, boom edge peeled out along the widening fuselage) with soot fading in from
+    the tear and bare metal at the torn edge, primer inside; zinc-chromate bulkhead with a flanged central opening and four
+    flanged lightening holes, a darker bay behind it; bent stringers past the tear; two snapped control cables with frayed ends;
+    a cut wire bundle; the tail-rotor drive shaft (Body: stub on the deck with its coupling; Part: sheared section hanging out of
+    the shaft cover) and the torn test-instrumentation conduit."""
+    body = side == "Body"; s = -1.0 if body else 1.0; own = -s; seed = 11 if body else 23
+    g = np.random.default_rng(seed + 100); spec = []
+    if q == 1:       # closure only (LOD1 triangle budget): an 8-gon inside the skin, set back from the joint
+        return [(_poly(_boom_ring(Z_JOINT + own * 0.02, 0.012, 4, 4), (0, 0, s)), ("soot", 0.6))]
+    if q == 2:
+        nl, nu = 7, 6; n = nl + nu; d = 0.010
+        h, _, _ = _petals(n, 0.01, 0.035, seed, (2, 3))
+        B = _boom_ring(Z_JOINT + own * 0.006, d, nl, nu)
+        T = np.array([_boom_ring(Z_JOINT + s * h[i], d, nl, nu)[i] for i in range(n)])
+        spec.append((_strip(B, T, _loop_normals(B, 2)), ("soot", np.r_[np.full(n, 0.15), np.full(n, 0.85)])))
+        spec.append((_poly(_boom_ring(Z_JOINT + own * 0.03, d + 0.002, nl, nu), (0, 0, s)), "zc"))
+        return spec
+    nl, nu = 17, 13; n = nl + nu; d = 0.004; th = 0.0015
+    R = lambda z, ins: _boom_ring(z, ins, nl, nu)
+    # ---- torn skin petals
+    h, pid, npk = _petals(n, 0.012, 0.085, seed)
+    bnd = g.random(npk)
+    curl = (0.004 + 0.032 * bnd ** 1.5) if body else np.where(bnd < 0.55, 0.0, 0.008 + 0.05 * (bnd - 0.55))
+    us = (0.0, 0.5, 0.82, 1.0); rows = []
+    for u in us:
+        rows.append(np.array([R(Z_JOINT + (own * 0.006 if u == 0 else s * h[i] * u), d + curl[pid[i]] * u * u)[i] for i in range(n)]))
+    O = [_loop_normals(r_, 2) for r_ in rows]
+    pv = g.random(npk)[pid]
+    soot = (0.08 + 0.12 * pv, 0.45 + 0.2 * pv, 0.85 + 0.12 * pv, 1.0)
+    spec += _torn(rows, O, th, soot, inner_rows=(0, 3))
+    # ---- bulkhead: liner from the web to the tear, web with a flanged central opening and lightening holes, dark bay behind
+    zw = Z_JOINT + own * 0.03; W0 = R(zw, d + th)
+    spec.append((_strip(W0, rows[0] - O[0] * th, -_loop_normals(W0, 2)), "zc"))
+    c = W0.mean(0); Ir = c + (W0 - c) * 0.5; Ir[:, 2] = zw
+    cells = (1, 8, 16, 23); covered = {i + k for i in cells for k in (0, 1)}
+    P = np.vstack([W0, Ir]); tri = []
+    for i in range(n):
+        if i in covered: continue
+        j = (i + 1) % n; tri += [(i, j, n + j), (i, n + j, n + i)]
+    spec.append((_oriented(Mesh(P, np.zeros_like(P), np.zeros((2 * n, 2)), tri, "M"), (0, 0, s)), "zc"))
+    for i0 in cells:
+        poly = np.array([W0[i0], W0[i0 + 1], W0[i0 + 2], Ir[i0 + 2], Ir[i0 + 1], Ir[i0]])
+        hc = poly.mean(0); rh = 0.30 * min(np.linalg.norm(W0[i0 + 1] - Ir[i0 + 1]), np.linalg.norm(W0[i0] - W0[i0 + 2]))
+        A, Bh = _holed(poly, hc, rh, 8)
+        spec.append((_strip(A, Bh, (0, 0, s)), "zc"))
+        spec.append((_strip(Bh, Bh + (0, 0, own * 0.01), hc - Bh), "zc"))
+    spec.append((_strip(Ir, Ir + (0, 0, own * 0.014), c - Ir), "zc"))
+    zb = zw + own * 0.025; Lb = R(zb, d + 0.006)
+    spec.append((_poly(Lb, (0, 0, s)), ("soot", 0.55 + 0.4 * g.random(n))))
+    # ---- bent stringers past the tear
+    for k_, i in enumerate(np.linspace(0, n, 9)[:-1].astype(int) + 1):
+        ln = h[i] + 0.02 + 0.045 * g.random(); bend = 0.006 + 0.03 * g.random()
+        p0 = R(zw + own * 0.002, d + 0.008)[i]; p1 = R(Z_JOINT + s * 0.01, d + 0.008)[i]
+        p2 = R(Z_JOINT + s * ln, d + 0.008 + bend)[i]
+        spec.append((_tb([p0, p1, p2], 0.0055, 4, caps=False), "zc" if k_ % 3 else "alu"))
+    # ---- snapped control cables (frayed) and a cut wire bundle through the central opening
+    cy = float(c[1])
+    for k_, xc in enumerate((-0.05, 0.045)):
+        L_ = 0.07 + 0.07 * g.random(); jx = (g.random() - 0.5) * 0.03
+        path = [(xc, cy - 0.20, zb), (xc, cy - 0.205, Z_JOINT), (xc + jx * 0.5, cy - 0.215, Z_JOINT + s * L_ * 0.6),
+                (xc + jx, cy - 0.235 - 0.02 * g.random(), Z_JOINT + s * L_)]
+        spec.append((_tb(path, 0.0028, 5, caps=False), "steel"))
+        spec.append((_fray(path[-1], np.subtract(path[-1], path[-2]), 0.0008, 4, 0.025, seed + k_), "steel"))
+    for k_, (tx, dx) in enumerate((("wire_w", 0.0), ("wire_y", 0.008), ("wire_k", 0.016), ("wire_w", 0.024))):
+        L_ = 0.05 + 0.09 * g.random(); xw = 0.06 + dx
+        path = [(xw, cy + 0.15, zb), (xw, cy + 0.148, Z_JOINT + own * 0.01), (xw + 0.004, cy + 0.12, Z_JOINT + s * L_ * 0.5),
+                (xw + 0.01 * (g.random() - 0.3), cy + 0.06 - 0.03 * g.random(), Z_JOINT + s * L_)]
+        spec.append((_tb(path, 0.0032, 4, caps=False), tx))
+    # ---- drive shaft and the test-instrumentation conduit
+    if body:
+        a = _shaft_pt(-2.625, -0.03); b = _shaft_pt(-2.76, 0.026)        # rises out of the deck fairing under the cover
+        spec += _sheared_tube(a, b, SHAFT_R, 10, 0.012, seed + 7)
+        t_ = (b - a) / np.linalg.norm(b - a); fc = a + t_ * 0.055
+        spec.append((cyl(fc - t_ * 0.006, fc + t_ * 0.006, 0.027, 10), "steel"))     # coupling flange
+        c0 = _conduit_at(-2.806); c1 = _conduit_at(-2.83); xs_ = float(surf_x(-2.806, c0[1], 1))
+        p0 = np.array((xs_ - 0.012, c0[1], -2.806)); p1 = c1                # conduit pulled out of its skin gland, frayed
+        spec.append((_tb([p0, p1], 0.0068, 6), "skin:tc_conduit"))
+        spec.append((_fray(p1, c1 - c0, 0.0011, 4, 0.014, seed + 9, spread=0.2), "wire_y"))
+    else:
+        p0 = _shaft_pt(-2.84, 0.026); p1 = _shaft_pt(-2.73, 0.022); p2 = _shaft_pt(-2.685, -0.04)
+        spec.append((_tb([p0, p1], SHAFT_R, 10, caps=False), "steel"))
+        spec += _sheared_tube(p1, p2, SHAFT_R, 10, 0.014, seed + 7)
+        for k_, (tx, dy) in enumerate((("wire_w", 0.003), ("wire_y", -0.002), ("wire_k", 0.0))):     # conduit wires torn out
+            p0 = _conduit_at(-2.812 - 0.004 * k_) + (0, dy, 0)
+            p1 = np.array((float(surf_x(-2.805, p0[1], 1)) - 0.035, p0[1] - 0.02 - 0.01 * k_, -2.802))
+            spec.append((_tb([p0, p1], 0.0024, 4), tx))
+    return spec
+
+def _wing_ys(Lw, z):
+    """Upper and lower y of a (y, z) airfoil loop at chord station z."""
+    up = Lw[Lw[:, 0] > WING_Y]; lo = Lw[Lw[:, 0] <= WING_Y]
+    ou, ol = np.argsort(up[:, 1]), np.argsort(lo[:, 1])
+    return float(np.interp(z, up[ou, 1], up[ou, 0])), float(np.interp(z, lo[ol, 1], lo[ol, 0]))
+
+def _wing_st(Lw, frac):
+    zle, zte = Lw[:, 1].max(), Lw[:, 1].min(); z = zle - frac * (zle - zte); yt, yb = _wing_ys(Lw, z)
+    return float(z), 0.5 * (yt + yb), yt - yb
+
+def _cap_wing(q, sd, side):
+    """Stub-wing root. 'Body' (stays on the fuselage, inside the wing root): torn root skin, zinc-chromate root frame with its
+    doubler, the forged front and rear attach fittings with clevis lugs (one bolt sheared), the armament-harness receptacle with
+    a frayed cable stub. 'Part' (rides the wing, inside the fuselage): upper and lower skin petals peeled open round the root
+    rib, front and rear spar stubs with root lugs (one bolt sheared), the harness torn out at the root, dangling with its
+    cannon plug."""
+    body = side == "Body"; seed = (31 if body else 47) + (sd > 0); g = np.random.default_rng(seed + 100)
+    X = lambda x: sd * x; spec = []
+    if q == 1:       # closure only (LOD1 triangle budget): a quad inside the root
+        L = _wing_offset(_wing_loop(0.44 if body else 0.36, 24), -0.008 if body else 0.004)
+        idx = [int(np.argmax(L[:, 1])), int(np.argmax(L[:, 0])), int(np.argmin(L[:, 1])), int(np.argmin(L[:, 0]))]
+        L = L[idx]
+        x = np.array([abs(_skin_x(z, y, sd)) + 0.003 for y, z in L]) if body else np.full(4, 0.3575)
+        return [(_poly(np.c_[X(x), L], (sd if body else -sd, 0, 0)), "zc")]
+    n = Lq(q, 30, 22, 12)
+    if body:
+        d = 0.004; L = _sub_loop(_wing_offset(_wing_loop(0.44, n), -d), 2)
+        xs = np.array([abs(_skin_x(z, y, sd)) for y, z in L])
+    else:
+        L = _sub_loop(_wing_offset(_wing_loop(0.40, n), 0.003), 2)
+        xs = np.array([abs(_skin_x(z, y, sd)) for y, z in L])
+    m = len(L)
+    if q == 2:
+        h, _, _ = _petals(m, 0.008, 0.03, seed, (2, 3))
+        B = np.c_[X(xs - 0.008 if body else xs - 0.004), L]; T = np.c_[X(xs + h if body else np.maximum(xs - 0.004 - h, 0.37)), L]
+        spec.append((_strip(B, T, _loop_normals(B, 0)), ("soot", np.r_[np.full(m, 0.15), np.full(m, 0.85)])))
+        if body: spec.append((_poly(_sub_loop(np.c_[X(xs + 0.003), _wing_offset(L, -0.002)], 1), (sd, 0, 0)), "zc"))
+        else: spec.append((_poly(np.c_[np.full(m, X(0.3575)), L], (-sd, 0, 0)), "zc"))
+        return spec
+    # ---- torn skin petals
+    h, pid, npk = _petals(m, 0.008 if body else 0.01, 0.05 if body else 0.065, seed, (2, 4))
+    pe = g.random(npk)[pid]; up = L[:, 0] > WING_Y
+    rows = []
+    for u in (0.0, 0.62, 1.0):
+        yz = L.copy()
+        if body:
+            xr = xs - 0.008 if u == 0 else xs + h * u
+            yz[:, 0] = WING_Y + (yz[:, 0] - WING_Y) * (1 - 0.45 * pe * u * u)            # crumpled in toward the chord plane
+        else:
+            xr = xs - 0.004 if u == 0 else np.maximum(xs - 0.004 - h * u, 0.37)
+            yz[:, 0] += np.where(up, 1, -1) * np.where(pe > 0.35, 0.03 * (pe - 0.35), 0.0) * u * u   # upper peeled up, lower down
+        rows.append(np.c_[X(xr), yz])
+    O = [_loop_normals(r_, 0) for r_ in rows]
+    spec += _torn(rows, O, 0.0012, (0.1 + 0.12 * pe, 0.6 + 0.3 * pe, 1.0), inner_rows=(0, 2))
+    Lw = _wing_loop(0.44 if body else 0.40, n)
+    if body:
+        # ---- root frame (zinc chromate) with a doubler ring, attach fittings, harness receptacle
+        Lp = _wing_offset(L, -0.0025); xp = xs + 0.003
+        F = np.c_[X(xp), Lp]; cF = F.mean(0)
+        Fi = cF + (F - cF) * np.array((1.0, 0.72, 0.86)); Fi[:, 0] = X(xp + 0.003)
+        spec.append((_strip(F, Fi, (sd, 0, 0)), "zc"))
+        spec.append((_fan(Fi, cF + (X(0.003) * 1.0, 0, 0), (sd, 0, 0)), "zc"))
+        for frac, sheared in ((0.25, True), (0.62, False)):
+            z, yc, tk = _wing_st(Lw, frac); x0 = abs(_skin_x(z, yc, sd))
+            spec.append((_bar((X(x0 - 0.004), yc, z), (X(x0 + 0.02), yc, z), (0, 1, 0), 0.06, 0.6 * tk), "alu"))
+            for dy in (-0.021, 0.021):
+                spec.append((_bar((X(x0 + 0.018), yc + dy, z), (X(x0 + 0.052), yc + dy, z), (0, 1, 0), 0.042, 0.009), "alu"))
+            spec.append((cyl((X(x0 + 0.038), yc - 0.031, z), (X(x0 + 0.038), yc + (0.008 if sheared else 0.031), z), 0.0075, 6), "steel"))
+        z, yc, tk = _wing_st(Lw, 0.44); yh = yc - 0.006; x0 = abs(_skin_x(z, yh, sd))
+        spec.append((cyl((X(x0 - 0.004), yh, z), (X(x0 + 0.022), yh, z), 0.016, 10), "cannon"))
+        cab = np.array([(X(x0 + 0.02), yh, z), (X(x0 + 0.034), yh - 0.004, z + 0.003), (X(x0 + 0.047), yh - 0.012, z + 0.006)])
+        spec.append((_tb(cab, 0.0085, 6), "wire_k"))
+        spec.append((_fray(cab[-1], cab[-1] - cab[-2], 0.0012, 3, 0.022, seed + 5), "wire_w"))
+        spec.append((_fray(cab[-1], cab[-1] - cab[-2], 0.0012, 2, 0.018, seed + 6), "wire_y"))
+    else:
+        # ---- root rib, spar stubs with root lugs, harness torn out and dangling
+        Le = _sub_loop(_wing_offset(_wing_loop(0.36, n), 0.004), 2)
+        spec.append((_fan(np.c_[np.full(len(Le), X(0.3575)), Le], np.r_[X(0.3545), Le.mean(0)], (-sd, 0, 0)), "zc"))
+        for frac, sheared in ((0.25, False), (0.62, True)):
+            z, yc, tk = _wing_st(Lw, frac); xe = 0.335 - 0.02 * g.random(); tl = (g.random() - 0.5) * 0.02
+            spec.append((_bar((X(0.40), yc, z), (X(xe), yc + tl, z + 0.5 * tl), (0, 1, 0), 0.008, 0.7 * tk), "alu"))
+            for dy in (-0.02, 0.02):
+                spec.append((_bar((X(xe + 0.012), yc + tl + dy, z), (X(xe - 0.03), yc + tl + dy, z), (0, 1, 0), 0.04, 0.009), "alu"))
+            spec.append((cyl((X(xe - 0.016), yc + tl - 0.03, z), (X(xe - 0.016), yc + tl + (0.008 if sheared else 0.03), z), 0.0075, 6), "steel"))
+        z, yc, tk = _wing_st(Lw, 0.44); yh = yc - 0.006
+        cab = np.array([(X(0.43), yh, z), (X(0.352), yh - 0.004, z + 0.004), (X(0.328), yh - 0.04, z + 0.012),
+                        (X(0.318), yh - 0.10, z + 0.02), (X(0.316), yh - 0.15, z + 0.016)])
+        spec.append((_tb(cab, 0.0092, 6), "wire_k"))
+        tdir = cab[-1] - cab[-2]; tdir /= np.linalg.norm(tdir)
+        spec.append((cyl(cab[-1] - tdir * 0.004, cab[-1] + tdir * 0.022, 0.0125, 8, r1=0.0145), "cannon"))     # backshell
+        spec.append((cyl(cab[-1] + tdir * 0.022, cab[-1] + tdir * 0.05, 0.0165, 10), "cannon"))                 # torn-off plug
+    return spec
+
+def _cap_exhaust(q, side):
+    """LOD1: none (triangle budget). 'Body': ragged stub of the stack wall standing out of the deck (inside the wall annulus 0.186-0.215 of the intact stack).
+    'Part': ragged extension of the stack root below the flange (inside the fuselage), closing the open wall annulus."""
+    n = Lq(q, 24, 10, 10); th = np.linspace(0, 2 * math.pi, n, endpoint=False); seed = 61 if side == "Body" else 67
+    spec = []
+    if side == "Body":
+        ro, ri = 0.2085, 0.1915
+        sc = _exh_cross(th); h = _jag(n, 0.008, Lq(q, 0.045, 0.035, 0.02), seed)
+        s0 = np.maximum(sc - 0.025, -0.045); s1 = np.minimum(sc + h, 0.29)
+        B = _exh_pt(th, ro, s0); T = _exh_pt(th, ro, s1); O = (B - EXH_C0) - np.outer((B - EXH_C0) @ EXH_AX, EXH_AX)
+        O /= np.linalg.norm(O, axis=1, keepdims=True)
+        lip = _lip(B, T, O, ro - ri, edge=q == 0, inner=q == 0)
+    else:
+        ro, ri = 0.205, 0.1855
+        h = _jag(n, 0.006, Lq(q, 0.032, 0.025, 0.015), seed)
+        B = _exh_pt(th, ro, np.full(n, EXH_S0)); T = _exh_pt(th, ro, EXH_S0 - h)
+        O = (B - EXH_C0) - np.outer((B - EXH_C0) @ EXH_AX, EXH_AX); O /= np.linalg.norm(O, axis=1, keepdims=True)
+        lip = _lip(B, T, O, ro - ri, edge=True, inner=q == 0)
+    spec.append((lip["outer"], "skin:exhaust"))
+    if "inner" in lip: spec.append((lip["inner"], ("soot", 0.92)))
+    if "edge" in lip: spec.append((lip["edge"], "skin:exhaust"))          # heat-blued bare metal at the torn ring
+    return spec
+
+
+# ------------------------------------------------------------------ oil-cooler grille: seated on the deck, its caps
+GRILLE_PARTS = ("grille_frame", "grille_louvre", "grille_floor")
+GRILLE_W, GRILLE_D = 0.20, 0.30      # half width / half length of the grille box (engine())
+
+def _grille_frame():
+    """Grille-local frame: origin on the deck skin at the panel centre, tilted to the deck slope (chord over the box length)."""
+    if "gframe" not in _CACHE:
+        zg = COWL_Z; yg = float(ftop(zg)); a = math.atan((float(ftop(zg + GRILLE_D)) - float(ftop(zg - GRILLE_D))) / (2 * GRILLE_D))
+        _CACHE["gframe"] = (zg, yg, a)
+    return _CACHE["gframe"]
+
+def _gl2w(xl, yl, zl):
+    zg, yg, a = _grille_frame(); c, s = math.cos(a), math.sin(a)
+    return np.array((xl, yg + yl * c + zl * s, zg - yl * s + zl * c))
+
+def _arch(z):
+    """Upper arch of the fuselage section at station z, sorted by x (cached)."""
+    k = round(float(z), 4); C = _CACHE.setdefault("arch", {})
+    if k not in C:
+        nl = 201; u = fus_section(k, nl, 151)[nl - 1:]; o = np.argsort(u[:, 0]); C[k] = (u[o, 0], u[o, 1])
+    return C[k]
+
+def _deck_y(x, z):
+    z0 = math.floor(z * 1e4) / 1e4; z1 = z0 + 1e-4; f = (z - z0) / 1e-4
+    a0, a1 = _arch(z0), _arch(z1)
+    return (1 - f) * float(np.interp(x, *a0)) + f * float(np.interp(x, *a1))
+
+def _deck(xl, zl, h=0.0):
+    """World point on the deck skin under grille-local (xl, zl), h above the skin."""
+    zg, yg, a = _grille_frame(); c, s = math.cos(a), math.sin(a); yl = 0.0
+    for _ in range(4):
+        p = _gl2w(xl, yl, zl); yl = (_deck_y(xl, p[2]) - yg - zl * s) / c
+    p = _gl2w(xl, yl, zl); p[1] = _deck_y(xl, p[2]) + h
+    return p
+
+def seat_grille(m):
+    """engine() builds the grille box level on the sloped deck (rear ~8 cm proud, front buried): tilt it onto the deck about its
+    centre on the skin and deepen its buried bottom so the side walls reach the cambered deck everywhere. Applied after UV
+    mapping, so the atlas layout is unchanged."""
+    zg, yg, a = _grille_frame(); c, s = math.cos(a), math.sin(a); m = m.copy(); m.P = seat_pts(m.P)
+    N = m.N; m.N = np.c_[N[:, 0], N[:, 1] * c + N[:, 2] * s, -N[:, 1] * s + N[:, 2] * c]
+    return m
+
+def seat_pts(P):
+    zg, yg, a = _grille_frame(); c, s = math.cos(a), math.sin(a)
+    L = np.asarray(P, float) - (0.0, yg, zg); L[:, 1] = np.where(L[:, 1] < 0, L[:, 1] * 1.7, L[:, 1])
+    return np.c_[L[:, 0], yg + L[:, 1] * c + L[:, 2] * s, zg - L[:, 1] * s + L[:, 2] * c]
+
+def _rect_loop(w, d, nx, nz):
+    """Closed CCW (seen from above) loop round a w x d half-size rectangle in grille-local (x, z), with outward normals."""
+    P, N = [], []
+    for (x0, z0, x1, z1, nn, k) in ((w, -d, w, d, (1, 0), nz), (w, d, -w, d, (0, 1), nx), (-w, d, -w, -d, (-1, 0), nz), (-w, -d, w, -d, (0, -1), nx)):
+        for t in np.linspace(0, 1, k + 1)[:-1]:
+            P.append((x0 + (x1 - x0) * t, z0 + (z1 - z0) * t)); N.append(nn)
+    P = np.array(P, float); N = np.array(N, float)
+    cor = (np.abs(np.abs(P[:, 0]) - w) < 1e-9) & (np.abs(np.abs(P[:, 1]) - d) < 1e-9)
+    N[cor] = np.sign(P[cor]) / math.sqrt(2)
+    return P, N
+
+def grille_flange(q):
+    """Base flange of the seated grille panel: a 24 mm rim lying on the cambered deck all round the box (none at LOD1, budget)."""
+    if q == 1 or q >= 3: return []
+    nx, nz = Lq(q, 4, 1, 1), Lq(q, 6, 1, 1)
+    P, N = _rect_loop(GRILLE_W - 0.0015, GRILLE_D - 0.0015, nx, nz)
+    In = np.array([_deck(x, z, 0.005) for x, z in P])
+    Q = P + N * 0.024; Out = np.array([_deck(x, z, 0.003) for x, z in Q]); Bot = np.array([_deck(x, z, -0.002) for x, z in Q])
+    up = np.tile((0.0, 1.0, 0.0), (len(P), 1))
+    ms = [_strip(In, Out, up)]
+    if q == 0:
+        o3 = np.array([_gl2w(nx_, 0, nz_) - _gl2w(0, 0, 0) for nx_, nz_ in N])
+        ms.append(_strip(Out, Bot, o3))
+    return [_skin_uv(m, "grille_frame") for m in ms]
+
+def _cap_cowl(q, side):
+    """Oil-cooler grille panel (seated on the deck). 'Body' (deck, inside the panel box and under its flange): scorched paint
+    fading out to the flange line, a torn opening with its skin bent up round it (bare-metal edges, primer inside), a glimpse of
+    the engine-bay top through it (dark bay, a frame and two pipes), the deck mounting rails with torn fastener holes and the
+    ripped-off flange tabs still bolted to them. 'Part' (under the panel): flange strips torn off and bent down, bolt shanks
+    sticking out of the flange. LOD1: none (budget); LOD2: the scorched patch only."""
+    body = side == "Body"; g = np.random.default_rng(71 if body else 73); spec = []
+    if q == 1: return spec
+    hc = np.array((0.0, -0.02))
+    if body:
+        K = Lq(q, 16, 8, 8); ang = np.linspace(-math.pi, math.pi, K, endpoint=False) + 0.05
+        dirs = np.c_[np.cos(ang), np.sin(ang)]
+        jag = 0.72 + 0.28 * g.random(K)
+        r0 = hc + dirs * np.c_[0.10 * jag, 0.15 * jag]
+        def to_rect(dv):   # ray from hc to the flange outline (box + 22 mm)
+            tx = (GRILLE_W + 0.022 - np.sign(dv[0]) * hc[0]) / max(abs(dv[0]), 1e-9)
+            tz = (GRILLE_D + 0.022 - np.sign(dv[1]) * hc[1]) / max(abs(dv[1]), 1e-9)
+            return hc + dv * min(tx, tz)
+        r2 = np.array([to_rect(dv) for dv in dirs]); r1 = r0 + (r2 - r0) * (0.35 + 0.15 * g.random((K, 1)))
+        R0 = np.array([_deck(x, z, 0.0016) for x, z in r0]); R1 = np.array([_deck(x, z, 0.0012) for x, z in r1])
+        R2 = np.array([_deck(x, z, 0.0012) for x, z in r2]); up = np.tile((0.0, 1.0, 0.0), (K, 1))
+        if q == 2:
+            spec.append((_fan(R1, _deck(*hc, 0.0014), (0, 1, 0)), ("soot", 0.85)))
+            return spec
+        spec.append((_strip(R0, R1, up), ("soot", np.r_[np.full(K, 1.0), np.full(K, 0.55)])))
+        spec.append((_strip(R1, R2, up), ("soot", np.r_[np.full(K, 0.55), np.full(K, 0.0)])))
+        # torn opening: skin bent up and in round it
+        pk = g.random(K); inn = 0.006 + 0.014 * pk; hh = 0.007 + 0.012 * pk
+        rm = r0 - dirs * (inn * 0.45)[:, None]; rt = r0 - dirs * inn[:, None]
+        Rm = np.array([_deck(x, z, 0.0016 + 0.55 * h_) for (x, z), h_ in zip(rm, hh)])
+        Rt = np.array([_deck(x, z, 0.0016 + h_) for (x, z), h_ in zip(rt, hh)])
+        o_ = lambda Pp: (lambda v: v / np.linalg.norm(v, axis=1, keepdims=True))((Pp - _deck(*hc)) * (1, 0, 1) + (0, 0.35, 0))
+        rows = [R0, Rm, Rt]; O = [o_(r_) for r_ in rows]
+        spec += _torn(rows, O, 0.0012, (0.95, 1.0, 1.0))
+        # the bay under it: dark floor, a frame across, two pipes
+        spec.append((_fan(R0 - (0, 0.0006, 0), _deck(*hc, 0.001), (0, 1, 0)), "grey"))
+        zf = hc[1] - 0.05
+        spec.append((_bar(_deck(-0.085, zf, 0.004), _deck(0.0, zf, 0.005), (0, 1, 0), 0.018, 0.010), "zc"))
+        spec.append((_bar(_deck(0.0, zf, 0.005), _deck(0.085, zf, 0.004), (0, 1, 0), 0.018, 0.010), "zc"))
+        for xp_, rp, tx in ((-0.035, 0.011, "steel"), (0.042, 0.008, "alu")):
+            spec.append((cyl(_deck(xp_, hc[1] - 0.10, 0.003), _deck(xp_, hc[1] + 0.085, 0.003), rp, 8), tx))
+        # mounting rails inside the box walls, torn fastener holes, ripped flange tabs
+        wr, dr = GRILLE_W - 0.017, GRILLE_D - 0.017
+        segs = [((wr, -dr), (wr, dr)), ((-wr, -dr), (-wr, dr)), ((-wr, dr), (0, dr)), ((0, dr), (wr, dr)), ((-wr, -dr), (0, -dr)), ((0, -dr), (wr, -dr))]
+        for a_, b_ in segs:
+            spec.append((_bar(_deck(*a_, 0.004), _deck(*b_, 0.004), (0, 1, 0), 0.016, 0.009), "zc"))
+        holes = [(wr, -0.2), (wr, 0.0), (wr, 0.2), (-wr, -0.1), (-wr, 0.1), (-0.1, dr), (0.1, dr), (0.0, -dr)]
+        for k_, (x_, z_) in enumerate(holes):
+            c3 = _deck(x_, z_, 0.0094); rr = 0.0032 + 0.0015 * g.random()
+            ring = np.array([c3 + rr * np.array((math.cos(t), 0, math.sin(t))) for t in np.linspace(0, 2 * math.pi, 6, endpoint=False)])
+            spec.append((_poly(ring, (0, 1, 0)), ("soot", 1.0)))
+            if k_ % 2 == 0:      # a ripped-off flange tab still under the fastener, bent up
+                c4 = _deck(x_, z_, 0.009); dv = np.array((-np.sign(x_) if abs(x_) > 0.15 else 0.0, 0.0, -np.sign(z_) if abs(x_) <= 0.15 else 0.0))
+                tip = c4 + dv * (0.008 + 0.008 * g.random()) + (0, 0.008 + 0.005 * g.random(), 0)
+                spec.append((_bar(c4, tip, (0, 1, 0), 0.018, 0.0016), "alu"))
+    else:
+        if q == 2: return spec
+        # flange strips torn off and bent down under the panel, bolt shanks out of the flange
+        for k_, (x_, z_) in enumerate(((GRILLE_W - 0.02, -0.18), (GRILLE_W - 0.02, 0.12), (-GRILLE_W + 0.02, -0.05),
+                                       (-GRILLE_W + 0.02, 0.2), (0.08, GRILLE_D - 0.02), (-0.1, -GRILLE_D + 0.02))):
+            a3 = _gl2w(x_, -0.050, z_); dv = np.array((np.sign(x_) * 0.4 if abs(x_) > 0.15 else 0.0, -1.0, np.sign(z_) * 0.4 if abs(x_) <= 0.15 else 0.0))
+            b3 = a3 + dv / np.linalg.norm(dv) * (0.025 + 0.02 * g.random())
+            spec.append((_bar(a3, b3, (1, 0, 0) if abs(x_) <= 0.15 else (0, 0, 1), 0.03, 0.0018), "alu"))
+        for x_, z_ in ((GRILLE_W + 0.012, -0.2), (GRILLE_W + 0.012, 0.05), (-GRILLE_W - 0.012, -0.05), (-GRILLE_W - 0.012, 0.2),
+                       (0.0, GRILLE_D + 0.012), (0.1, -GRILLE_D - 0.012)):
+            top = _deck(x_, z_, -0.0025); spec.append((cyl(top, top - (0, 0.022, 0), 0.004, 6), "steel"))
+    return spec
+
+def break_caps(q):
+    """Hidden break caps for LOD q (LOD3: none; LOD1: boom and wing closures only, triangle budget; LOD2 simple; LOD0 full)."""
+    if q >= 3: return []
+    piv = break_pivots(); out = []
+    for part, fn in (("TailBoom", lambda sd: _cap_boom(q, sd)), ("StubWing_L", lambda sd: _cap_wing(q, 1, sd)),
+                     ("StubWing_R", lambda sd: _cap_wing(q, -1, sd)), ("Exhaust", lambda sd: _cap_exhaust(q, sd) if q != 1 else []),
+                     ("EngineCowl", lambda sd: _cap_cowl(q, sd))):
+        for sd in ("Body", "Part"):
+            nd = f"BreakCap_{part}_{sd}"
+            for m in _cap_meshes(fn(sd), nd): m.pivot = piv[nd]; out.append(m)
+    return out
+
+BREAK_PARENTS = {"TailRotor": "TailBoom", "Elevator": "TailBoom",
+                 **{f"BreakCap_{k}_Part": k for k in BREAK_PARTS}}
 
 
 # =================================================================== texture baking helpers (metres)
@@ -4069,19 +4783,27 @@ def _hull_src():
 def _sub(P, step):
     return P[::max(1, len(P) // step)] if len(P) > step else P
 
+def _on(h, node):
+    """Tag a hull with the breakable / moving node it rides (written under that node's holder)."""
+    if h is not None: h.node = node
+    return h
+
 def gunship_hulls():
+    """Convex hulls. None spans a break joint: the boom hulls end at the Z_JOINT station, wings/racks/exhaust/grille have their
+    own, and each breakable part's hulls carry .node (moving_hulls) so they leave with it."""
     H = []
-    for (z0, z1) in ((3.30, Z_TIP - 0.002), (0.88, 3.30), (-1.35, 0.88), (-2.9, -1.35), (-5.6, -2.9), (Z_END + 0.001, -5.6)):
-        H.append(chull(_fus_pts(z0, z1)))
+    for (z0, z1) in ((3.30, Z_TIP - 0.002), (0.88, 3.30), (-1.35, 0.88), (Z_JOINT, -1.35), (-5.6, Z_JOINT), (Z_END + 0.001, -5.6)):
+        H.append(_on(chull(_fus_pts(z0, z1)), "TailBoom" if z1 <= Z_JOINT else None))
     src = _hull_src()
     def pts(pred): return np.vstack([it.m.P for it in src if pred(it)])
-    H.append(chull(_sub(pts(lambda it: it.part == "fin"), 300)))
-    H.append(chull(_sub(pts(lambda it: it.part == "tailskid"), 200)) if any(it.part == "tailskid" for it in src) else None)
-    H.append(chull(_sub(pts(lambda it: it.part == "elevator"), 300)))
-    for nm in ("wing_L", "wing_R"):
-        H.append(chull(_sub(pts(lambda it, nm=nm: it.part == nm), 300)))
+    H.append(_on(chull(_sub(pts(lambda it: it.part == "fin"), 300)), "TailBoom"))
+    H.append(_on(chull(_sub(pts(lambda it: it.part == "tailskid"), 200)), "TailBoom") if any(it.part == "tailskid" for it in src) else None)
+    H.append(_on(chull(_sub(pts(lambda it: it.part == "elevator"), 300)), "Elevator"))
+    for nm, nd in (("wing_L", "StubWing_L"), ("wing_R", "StubWing_R")):
+        H.append(_on(chull(_sub(pts(lambda it, nm=nm: it.part == nm), 300)), nd))
     for xh in (HP_X[0], HP_X[1], -HP_X[1], -HP_X[0]):
-        H.append(chull(_sub(pts(lambda it, xh=xh: it.part == "rack" and abs(it.m.P[:, 0].mean() - xh) < 0.2), 200)))
+        H.append(_on(chull(_sub(pts(lambda it, xh=xh: it.part == "rack" and abs(it.m.P[:, 0].mean() - xh) < 0.2), 200)),
+                     "StubWing_L" if xh > 0 else "StubWing_R"))
     # skids: straight tube and upturned toe per side; cross tubes in three pieces each
     for side in (1, -1):
         x = side * SKID_X
@@ -4096,9 +4818,11 @@ def gunship_hulls():
     mh = pts(lambda it: it.part in ("mast", "yoke", "mastnut", "swash_up", "swash_lo", "mastboot", "trunnion"))
     H.append(chull(_sub(mh, 300)))
     gb = pts(lambda it: it.part in ("gearbox90",))
-    H.append(chull(_sub(gb, 200)))
+    H.append(_on(chull(_sub(gb, 200)), "TailBoom"))
     from core import hull_prism
     H.append(hull_prism(0.0, TURRET[2], 0.31, 0.31, TURRET[1] - 0.42, TURRET[1], 12))
+    H.append(_on(chull(_sub(pts(lambda it: it.part == "exhaust"), 200)), "Exhaust"))
+    H.append(_on(chull(_sub(seat_pts(pts(lambda it: it.part in ("grille_frame", "grille_louvre"))), 200)), "EngineCowl"))
     return [h for h in H if h is not None]
 
 
@@ -4118,8 +4842,8 @@ def _sockets():
     xf = surf_x(-0.95, 1.55, 1)
     zg = 0.5 * (Z_WS + Z_GD); zp = 0.5 * (Z_CA + Z_PD)
     S = [_sock("Turret", TURRET),
-         _sock("HP_LO", (HP_X[0], RACK_Y0, HP_Z)), _sock("HP_LI", (HP_X[1], RACK_Y0, HP_Z)),
-         _sock("HP_RI", (-HP_X[1], RACK_Y0, HP_Z)), _sock("HP_RO", (-HP_X[0], RACK_Y0, HP_Z)),
+         _sock("HP_LO", (HP_X[0], RACK_Y0, HP_Z), parent="StubWing_L"), _sock("HP_LI", (HP_X[1], RACK_Y0, HP_Z), parent="StubWing_L"),
+         _sock("HP_RI", (-HP_X[1], RACK_Y0, HP_Z), parent="StubWing_R"), _sock("HP_RO", (-HP_X[0], RACK_Y0, HP_Z), parent="StubWing_R"),
          _sock("GHW_L", (SKID_X, SKID_Y, GHW_Z)), _sock("GHW_R", (-SKID_X, SKID_Y, GHW_Z)),
          _sock("Seat_Gunner", H_GUN), _sock("Seat_Pilot", H_PIL),
          _sock("Eye_Gunner", EYE_GUN), _sock("Eye_Pilot", EYE_PIL),
@@ -4135,9 +4859,9 @@ def _lights():
     K = lambda c: c
     flood_p = (0.0, PANEL_P["c"][1] + 0.15, PANEL_P["c"][2] - 0.08); flood_g = (0.12, PANEL_G["c"][1] + 0.07, PANEL_G["c"][2] - 0.07)
     yb_s = float(stv(TB_YB, 2.95)); yb_b = float(ftop(-1.15))
-    return [dict(type="point", name="Nav_Red_Port", pos=(1.665, WING_Y, 0.18), color=(1.0, 0.10, 0.05), lumens=40, range_m=8.0),
-            dict(type="point", name="Nav_Green_Stbd", pos=(-1.665, WING_Y, 0.18), color=(0.10, 1.0, 0.35), lumens=40, range_m=8.0),
-            dict(type="point", name="Tail_White", pos=(0.0, 1.60, -8.42), color=(1.0, 0.86, 0.68), kelvin=2800, lumens=40, range_m=8.0),
+    return [dict(type="point", name="Nav_Red_Port", pos=(1.665, WING_Y, 0.18), color=(1.0, 0.10, 0.05), lumens=40, range_m=8.0, node="StubWing_L"),
+            dict(type="point", name="Nav_Green_Stbd", pos=(-1.665, WING_Y, 0.18), color=(0.10, 1.0, 0.35), lumens=40, range_m=8.0, node="StubWing_R"),
+            dict(type="point", name="Tail_White", pos=(0.0, 1.60, -8.42), color=(1.0, 0.86, 0.68), kelvin=2800, lumens=40, range_m=8.0, node="TailBoom"),
             dict(type="spot", name="AntiCollision_Beacon", pos=(0.0, yb_b + 0.075, -1.15), dir=(0, 0, 1), inner_deg=8, outer_deg=22,
                  color=(1.0, 0.08, 0.04), lumens=400, range_m=40.0, node="Beacon"),
             dict(type="spot", name="Search_Landing", pos=(0.0, yb_s - 0.03, 2.95), dir=(0, -0.94, 0.34), inner_deg=6, outer_deg=16,
@@ -4169,7 +4893,7 @@ def prototype_gunship(q):
     return gunship_meshes(q), (gunship_hulls() if q == 0 else [])
 
 def _desc():
-    ha = hinge_axes(); pv = node_pivots()
+    ha = hinge_axes(); pv = node_pivots(); bp = break_pivots()
     f = lambda v: "(" + ", ".join(f"{x:.3f}" for x in v) + ")"
     return ("1962 experimental single-engine tandem-seat attack helicopter (Cobra-type gunship test article, invented maker Argent Rotorcraft, "
             "fin serial 62-4371, XH- designation painted out). OD matte with chalky fade, unfaded replaced panels, bare-aluminium and primer-edged "
@@ -4184,26 +4908,55 @@ def _desc():
             "SearchLight (retracts about X at its forward hinge); Beacon (rotating reflector, spin +Y); Cyclic_Pilot, Collective_Pilot (twist grip), "
             "Pedals_Pilot, Cyclic_Gunner (side arm), Collective_Gunner, Pedals_Gunner, Sight_Gunner (swing arm); needles Needle_Airspeed, Needle_Altimeter, "
             "Needle_EngineTach, Needle_RotorTach, Needle_Torque, Needle_Fuel rotate about their dial normals (pivot = dial centre). "
+            f"Breakable parts for the crash system (pivot on the joint each breaks from; same geometry as the intact aircraft, only regrouped): "
+            f"TailBoom {f(bp['TailBoom'])} (joint station z {Z_JOINT:.2f}, centreline; boom skin aft of the joint, fin, tail skid, tail light, "
+            "drive-shaft cover, 42 and 90 degree gearboxes, instrumentation conduit, clamps and accelerometer, VHF whip, boom markings and "
+            "stencils), with TailRotor and Elevator re-parented under it; "
+            f"StubWing_L {f(bp['StubWing_L'])} and StubWing_R {f(bp['StubWing_R'])} (root rib at the fuselage skin, root-chord midpoint; wing, "
+            "root fittings and bolts, both pylons and racks, wing-tip nav light and lens, Day-Glo tip and walkway stencil; SOCKET_HP_LO/LI ride "
+            "StubWing_L, HP_RI/RO ride StubWing_R, so stores fall with the wing); "
+            f"Exhaust {f(bp['Exhaust'])} (stack and soot liner, pivot at the mounting flange on the stack axis; the turbine tail cone stays); "
+            f"EngineCowl {f(bp['EngineCowl'])} (bolt-on oil-cooler grille panel on the cowl top, seated on the sloped deck with a 24 mm "
+            "base flange, pivot at its centre on the skin; not in LOD3). "
+            "Break caps: each joint has BreakCap_<Part>_Body (child of the root, stays on the airframe) and BreakCap_<Part>_Part (child of the "
+            "part node, leaves with it), pivot = the joint pivot. Tail boom: torn skin petals (fuselage edge crumpled in, boom edge peeled "
+            "out) with soot fading in from the tear and bare metal at the torn edge, primer inside, zinc-chromate bulkhead with a flanged "
+            "central opening and lightening holes, bent stringers, two snapped frayed control cables, a cut white/yellow/black wire bundle, "
+            "the tail-rotor drive shaft (stub and coupling on the deck; sheared section hanging out of the shaft cover) and the torn "
+            "instrumentation conduit. Wing roots: torn skin, zinc-chromate root frame and rib, front and rear spar stubs and forged attach "
+            "fittings with clevis lugs and sheared bolts, armament harness torn out at its cannon plug (receptacle and frayed stub on the "
+            "fuselage, cable and plug dangling from the wing). Exhaust: ragged stack wall with heat-blued torn ring. Grille: scorched deck "
+            "fading out to the flange line, torn opening with a glimpse of the engine bay (frame, two pipes), mounting rails with torn "
+            "fastener holes and ripped flange tabs; torn flange strips and bolt shanks under the panel. All textured from existing atlas "
+            "texels (soot ramp across the deck exhaust stain, bare aluminium, steel, zinc chromate, interior grey, cockpit wiring and "
+            "cannon-plug texels; no new texture). HIDDEN BY DEFAULT: every node named BreakCap_* (also tagged with glTF node extras "
+            "hidden=true, break_cap=<Part>, side=Body|Part) is hidden at load; when a part detaches, show both of its caps. Caps sit inside "
+            "the intact skin (boom, fuselage, shaft cover, conduit, wing root, exhaust wall, grille box and flange), so a viewer that "
+            "ignores the convention still draws the intact aircraft unchanged. LOD0 full caps; LOD1 one closure polygon per boom and wing "
+            "cap only (triangle budget; no exhaust or grille caps); LOD2 torn lip and closure plate (boom, wings, exhaust) and the "
+            "scorched deck patch; LOD3 the same part nodes without caps. "
             "Sockets SOCKET_* identity rotation unless noted: Turret (top centre of the 0.60 ring in the 0.62 recess), HP_LO/LI/RI/RO (rack bottom, lug "
-            "midpoint, lugs 0.356 m apart), GHW_L/R (skid-tube centreline at the jack fitting), Seat_/Eye_ Gunner/Pilot (+Z forward), Cat_Pilot "
+            "midpoint, lugs 0.356 m apart; parented to StubWing_L / StubWing_R), GHW_L/R (skid-tube centreline at the jack fitting), Seat_/Eye_ Gunner/Pilot (+Z forward), Cat_Pilot "
             "(pilot cushion), Door_Gunner/Door_Pilot (ground enter points, +Z toward the cockpit), Refuel (+Z out of the filler cap), RotorBlurMain/"
             "RotorBlurTail (hub centres, parented to MainRotor / TailRotor; attach Prototype_RotorBlur_Main/_Tail), ReflectionProbe (cockpit "
             f"reflection-probe centre {f(PROBE)} between the stations at eye height; box influence half-extents {f(PROBE_EXT)} m; use its cube "
             "map as the canopy envMap). Transparencies are 6 mm two-surface acrylic sheets (outer skin normals out, inner skin normals in; "
             "M_Proto_Canopy: KHR_materials_transmission 1.0, KHR_materials_ior 1.49, roughness map 0.02 with scratches, wiper arcs and edge haze, "
-            "blue-grey tint, BLEND alpha 0.08-0.12 rising at the hazy edges). Lights in _lights.glb: red/green wing-tip nav, white tail, red beacon spot (node "
+            "blue-grey tint, BLEND alpha 0.08-0.12 rising at the hazy edges). Lights in _lights.glb: red/green wing-tip nav (nodes StubWing_L / StubWing_R), white tail (node TailBoom), red beacon spot (node "
             "Beacon), search/landing spot (node SearchLight), dim red-white cockpit flood and instrument lights, all incandescent. "
             "Teetering Bell-type hub: dog-bone yoke, grips with blade bolts and root doublers, pitch horns and links to a rotating/stationary "
             "swashplate, drive scissors, mast collar fairing. Stub-wing hardpoints: streamlined pylon, rack with 14 in hooks, sway-brace pads. "
             "LOD0 full first-person cockpit (instrument-black crinkle panels and consoles with engraved legends, dark-grey walls with frames, "
             "stringers, wiring bundles and P-clamps, zinc-chromate lower tub, worn tread-plate floors, armoured seats with OD cushions and webbing, "
             "padded coaming, reflex sight, gunner's sight with hand grips, map case, kneeboard, data card, glazed gauges; AO baked in the ORM maps), "
-            "LOD1 simplified cockpit, LOD2 tub, LOD3 opaque canopy. Colliders: convex hulls for fuselage, canopy, "
-            "boom, fin, elevator, wings, racks, skids, cross tubes, mast/hub, tail gearbox and chin-turret volume; rotor blades are excluded, stores "
-            "bring their own colliders.")
+            "LOD1 simplified cockpit, LOD2 tub, LOD3 opaque canopy. Colliders: 30 convex hulls for fuselage, canopy, "
+            "boom, fin, elevator, wings, racks, skids, cross tubes, mast/hub, tail gearbox, exhaust stack, grille panel and chin-turret volume; "
+            "no hull spans a break joint; the hulls of each breakable part sit under a holder node of the same name (moving_hulls: TailBoom 5, "
+            "Elevator 1 (under TailBoom), StubWing_L 3, StubWing_R 3, Exhaust 1, EngineCowl 1) so they leave with the part; rotor blades are "
+            "excluded, stores bring their own colliders.")
 
 SOCKETS = {"Prototype_Gunship": _sockets()}
-PARENTS = {"Prototype_Gunship": {"MainRotor_Teeter": "MainRotor"}}
+PARENTS = {"Prototype_Gunship": {"MainRotor_Teeter": "MainRotor", **BREAK_PARENTS}}
 LIGHTS = {"Prototype_Gunship": _lights()}
 AO = {"Prototype_Gunship": dict(off=True),   # 6 cm AO voxels self-shadow 2-3 cm canopy frames and cockpit parts; occlusion is in the ORM maps
       "Prototype_RotorBlur_Main": dict(off=True), "Prototype_RotorBlur_Tail": dict(off=True)}

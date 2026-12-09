@@ -42,6 +42,7 @@ class Mesh:
     def copy(self, mat=None):
         m = Mesh(self.P.copy(), self.N.copy(), self.UV.copy(), self.I.copy(), mat or self.mat)
         m.node, m.pivot = self.node, self.pivot
+        if getattr(self, "COL", None) is not None: m.COL = self.COL.copy()   # optional per-vertex RGB tint -> COLOR_0
         return m
     def xf(self, M):
         m = self.copy()
@@ -61,7 +62,10 @@ def merge(meshes):
     P, N, UV, I, off = [], [], [], [], 0
     for m in meshes:
         P.append(m.P); N.append(m.N); UV.append(m.UV); I.append(m.I + off); off += len(m.P)
-    return Mesh(np.vstack(P), np.vstack(N), np.vstack(UV), np.vstack(I), meshes[0].mat)
+    out = Mesh(np.vstack(P), np.vstack(N), np.vstack(UV), np.vstack(I), meshes[0].mat)
+    if any(getattr(m, "COL", None) is not None for m in meshes):   # optional tint: meshes without one are white
+        out.COL = np.vstack([m.COL if getattr(m, "COL", None) is not None else np.ones((len(m.P), 3)) for m in meshes])
+    return out
 
 def fix_winding(m):
     """Make every triangle CCW as seen from the side its vertex normals point to."""

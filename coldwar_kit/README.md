@@ -1,18 +1,18 @@
 # Living room asset kit: early-1960s USA
 
-108 game-ready assets: a 1960–62 American middle-class living room, plus the cat bowl set, a military range target, the M1911A1 and M14 service-weapon kits, a 1962 prototype gunship with its turret, stores and ground equipment, street traffic signals, a railroad grade crossing and two telephone poles. Everything is generated from code in `tools/`. Every file is glTF 2.0 binary (`.glb`). The kit is assembled into a finished room in `room/`.
+125 game-ready assets: a 1960–62 American middle-class living room, plus the cat bowl set, a military range target, the M1911A1 and M14 service-weapon kits, the M60 machine gun with its M151 jeep pedestal mount and ammunition can, a 1962 prototype gunship (breakable for crashes) with its turret, stores and ground equipment, sandbags, sandbag walls and a sandbagged gun pit, street traffic signals, a railroad grade crossing and two telephone poles. Everything is generated from code in `tools/`. Every file is glTF 2.0 binary (`.glb`). The kit is assembled into a finished room in `room/`.
 
 Brand names on objects are invented. Weapons and ordnance are visual models only: externally visible parts, with no internal mechanism.
 
 ## Layout
 
 ```
-assets/<Id>/<Id>_LOD0.glb … _LODn.glb   render meshes (3 LODs; weapons, gunship, stores and street pieces 4)
+assets/<Id>/<Id>_LOD0.glb … _LODn.glb   render meshes (3 LODs; weapons, gunship, stores, street pieces and sandbag walls 4)
 assets/<Id>/<Id>_collider.glb           convex collision hulls (UCX_<Id>_NN)
 assets/<Id>/<Id>_LOD0_UCX.glb           LOD0 + hulls in one file (Unreal collision-by-name)
 assets/<Id>/<Id>_lights.glb             KHR_lights_punctual lights, only for assets that emit light
 assets/<Id>/<Id>_zones.json             target scoring polygons (Target_Cardboard_*)
-textures/                               139 shared textures (37 MB), referenced as ../../textures/<file>
+textures/                               151 shared textures (40 MB), referenced as ../../textures/<file>
 catalog.json                            per asset: category, placement, description, LOD tris and KB, bounds, materials, collider, nodes, sockets, lights
 materials.json                          the shared material library
 room/                                   assembled room: scene.json, LivingRoom_LOD0.glb, _collider.glb, _lights.glb
@@ -25,7 +25,7 @@ tools/                                  generators (Python + numpy + Pillow)
 ```
 cd tools
 python3 textures.py ../textures     # all textures, about 2 min
-python3 build.py --ucx              # all 108 assets, about 50 s on 4 cores (476 GLBs)
+python3 build.py --ucx              # all 125 assets, about 3.5 min on 4 cores (570 GLBs)
 python3 validate.py                 # structural check of every GLB: 0 issues at ship
 python3 room.py                     # assemble the room (about 12 s)
 python3 room_check.py --no-renders  # shell / collision / support / nav / lights checks
@@ -42,7 +42,7 @@ The kit is held to 1960–62:
 - ivory Bakelite two-prong outlets and toggle switches, round dial thermostat;
 - zip cord with molded two-prong plugs, incandescent lamps (2700 K), pinch-pleat drapery, a rubber plant.
 
-The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detectors. The outdoor families keep the same years: incandescent signal lamps behind glass roundels, lettered WALK / DONT WALK glass, a creosoted pole with glass insulators, and a 1962 helicopter test article.
+The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detectors. The outdoor families keep the same years: incandescent signal lamps behind glass roundels, lettered WALK / DONT WALK glass, a creosoted pole with glass insulators, jute burlap sandbags (no polypropylene), the early-pattern M60, and a 1962 helicopter test article.
 
 ## Conventions
 
@@ -61,6 +61,8 @@ The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detec
   - lamp bulbs (material swap for the off state);
   - Slide, Hammer, Trigger, Magazine, Bolt and OpRod on the weapons;
   - rotors, canopies, turret yaw and pitch, the crossing gate arm, the controller cabinet door, crossarms and insulators;
+  - the gunship's breakable parts (see [Breakable gunship](#breakable-gunship-crash-parts));
+  - the M60's feed cover, barrel, bipod legs and sights, the pedestal mount's yaw and pitch, and the ammo can lid;
   - signal lamps as `_On` / `_Off` node pairs (see [Street signals](#street-signals-and-grade-crossing-toolsextstreetsignalspy)).
 
   Nodes can nest (`PARENTS`): a child's translation is relative to its parent's pivot, and each catalog node record gives `pivot` in asset space plus `parent` when nested. Each asset's description in catalog.json gives the motion values.
@@ -76,8 +78,9 @@ The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detec
   - `COLOR_0` holds baked per-vertex ambient occlusion in the RGB channels.
   - In Unreal, multiply Base Color (or AO) by Vertex Color in the master material. In Unity, use a vertex-colour-aware shader.
   - Engines that ignore COLOR_0 still render correctly.
+  - The sandbags use COLOR_0 for a per-bag tint (RGB multiplier) instead, with no baked AO.
 - **Extensions used.**
-  - `KHR_materials_emissive_strength`, `KHR_materials_unlit`, `KHR_materials_sheen` (textiles, canvas), `KHR_materials_clearcoat` (lacquer, glaze), `KHR_materials_transmission` and `KHR_materials_ior` (canopy acrylic, glass insulators), `KHR_texture_transform` and `KHR_lights_punctual`, the last in the lights files only.
+  - `KHR_materials_emissive_strength`, `KHR_materials_unlit`, `KHR_materials_sheen` (textiles, canvas), `KHR_materials_clearcoat` (lacquer, glaze), `KHR_materials_transmission` and `KHR_materials_ior` (canopy acrylic, glass insulators), `KHR_materials_variants` (sandbag conditions), `KHR_texture_transform` and `KHR_lights_punctual`, the last in the lights files only.
   - Transmission materials are also flagged `BLEND`. In three.js, set `transparent = false` and `depthWrite = true` on them so the transmission pass refracts, and render with an environment map.
   - Every material still looks right if an extension is ignored.
 - **Lights.**
@@ -94,7 +97,7 @@ The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detec
 | LOD0 | 100% | under about 4 m (weapons: first person) |
 | LOD1 | about 50% | 4–10 m (weapons: third person) |
 | LOD2 | about 15–25% | beyond 10 m |
-| LOD3 | weapons, gunship, stores and street pieces, about 1–8% | far |
+| LOD3 | weapons, gunship, stores, street pieces and sandbag walls, about 1–8% | far |
 
 ## Collision
 
@@ -130,7 +133,7 @@ The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detec
 - A parent that has no mesh in some LOD (a lower LOD drops the part) is written as an empty transform at its LOD0 pivot, so the chain is the same in every LOD. A parent with no pivot at all falls back to the asset origin with a warning. A parent cycle stops the build.
 - Sockets and lights parented to a nested node stay relative to that node's pivot. `<Id>_lights.glb` repeats the same hierarchy of empty nodes, so a light re-parented in-engine lands in the right place.
 - catalog.json lists each node with `pivot` (asset space) and, when nested, `parent`.
-- In use: Prototype_Gunship (MainRotor > MainRotor_Teeter), Turret_Proto_Minigun (Turret_Yaw > Turret_Pitch > Barrels), TrafficController_Cabinet (Door > PolicePanel), RRCrossing_Gate (GateArm > ArmLamp_*_On/_Off) and both telephone poles (Pole > Crossarm_* > Insulator_*).
+- In use: Prototype_Gunship (MainRotor > MainRotor_Teeter, TailBoom > TailRotor / Elevator, each breakable part > its BreakCap_<Part>_Part), Turret_Proto_Minigun (Turret_Yaw > Turret_Pitch > Barrels), TrafficController_Cabinet (Door > PolicePanel), RRCrossing_Gate (GateArm > ArmLamp_*_On/_Off), both telephone poles (Pole > Crossarm_* > Insulator_*), MG_M60 (BarrelAssembly > CarryHandle / Bipod_L / Bipod_R), Mount_M151_Pedestal (Yaw > Pitch), AmmoCan_762 (Lid > Latch) and Gun_M60_Pedestal_Assembled (Yaw > Pitch > Gun / AmmoCan > …).
 
 ### Moving-part colliders
 
@@ -141,23 +144,73 @@ The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detec
 - In an engine, drive each holder from the mesh node of the same name (copy its local transform every frame, or parent the collider to it). The gallery viewer's collider overlay does exactly that.
 - ConsoleTable (Drawer_1, Drawer_2) and MediaBuiltin (Door_1 to Door_4) already tagged their hulls, so their colliders now use holders too. The hulls' world positions are unchanged, and `room.py` and `room_check.py` read colliders through world transforms, so the assembled room is unaffected.
 
+### Writer features: node extras, material variants, vertex colour
+
+These are optional. A file whose builder does not use them is written byte for byte as before.
+
+- **Node extras.** A builder can set `Mesh.extras` (a dict). On a tagged mesh (one with `Mesh.node`) it becomes that glTF node's `extras`, for example `{"hidden": true}` on the gunship's break caps. On an untagged mesh it goes to the root node's `extras`, for example the sandbag walls' `sandbag_layout`.
+- **Material variants.** `MATS[name]["variants"] = {"VariantName": "M_Other", …}` writes `KHR_materials_variants`. The listed materials are added to the file after the ones in use, the variant names go in the file's extension block, and every primitive that uses `M_name` maps each variant to its material. `validate.py` allows the extension.
+- **Vertex colour.** `Mesh.COL` (n × 3, 0–1) is written as `COLOR_0` (RGBA8, normalised). When a baked AO also exists the two are multiplied, and the AO edge refinement is skipped. `core.Mesh.copy` and `core.merge` carry COL; merged meshes without one get white.
+- **Lightmap packing.** The lightmap packer tries the default 256-cell grid first and retries on a 512- and then a 1024-cell grid only when the charts do not all fit. The catalog's `lightmap` record notes the `grid` when it is not 256.
+
 ## Prototype gunship (`tools/ext/aircraft.py`)
 
-- **Ids.** `Prototype_Gunship` (LOD0 to LOD3: 89,847 / 34,973 / 8,615 / 2,160 triangles), `Prototype_RotorBlur_Main` and `Prototype_RotorBlur_Tail` (translucent motion-blur discs, no collider).
+- **Ids.** `Prototype_Gunship` (LOD0 to LOD3: 94,895 / 34,993 / 8,829 / 2,160 triangles), `Prototype_RotorBlur_Main` and `Prototype_RotorBlur_Tail` (translucent motion-blur discs, no collider).
 - **Frame.** A 1962 tandem-seat test article (invented maker Argent Rotorcraft). Origin on the ground under the mast, skid bottoms at y = 0, nose +Z, port (left) = +X. Fuselage 13.6 m, main rotor 13.41 m, tail rotor 2.59 m on the port side.
 - **Nodes.**
   - MainRotor, pivot (0, 3.98, 0): spin about +Y. Its child MainRotor_Teeter teeters about X at the same pivot.
-  - TailRotor, pivot (0.375, 2.86, −8.19): spin about +X.
-  - Elevator, pitch about X. SearchLight retracts about X. Beacon spins about +Y.
+  - TailRotor, pivot (0.375, 2.86, −8.19): spin about +X. It is a child of TailBoom.
+  - Elevator, pivot (0, 1.40, −5.27): pitch about X. It is a child of TailBoom.
+  - SearchLight retracts about X. Beacon spins about +Y.
   - Canopy_Gunner hinges on the left (port) sill and Canopy_Pilot on the right sill. Their hinge axes are given in the description: about (−0.002, −0.139, 0.990) and (0, −0.167, 0.986). Open each by the sign that lifts its free edge: negative for the gunner, positive for the pilot.
   - Cockpit controls (Cyclic_, Collective_, Pedals_ for both stations, Sight_Gunner) and six gauge needles that rotate about their dial normals.
   - Cockpit_Pilot, Cockpit_Gunner, Cockpit_PilotSide and Airframe_Fittings are static grouping nodes at the origin, split off so each lightmap stays packable.
-- **Sockets.** Turret, HP_LO / LI / RI / RO (stub-wing hardpoints, lugs 0.356 m apart), GHW_L / R (ground-handling wheels), Seat_ and Eye_ for both stations, Cat_Pilot, Door_Gunner / Door_Pilot, Refuel, RotorBlurMain / RotorBlurTail (on MainRotor / TailRotor), and ReflectionProbe.
+  - TailBoom, StubWing_L, StubWing_R, Exhaust and EngineCowl are the breakable parts, and BreakCap_* are their hidden break caps; see [Breakable gunship](#breakable-gunship-crash-parts).
+- **Sockets.** Turret, HP_LO / LI / RI / RO (stub-wing hardpoints, lugs 0.356 m apart; HP_LO / LI ride StubWing_L and HP_RI / RO ride StubWing_R), GHW_L / R (ground-handling wheels), Seat_ and Eye_ for both stations, Cat_Pilot, Door_Gunner / Door_Pilot, Refuel, RotorBlurMain / RotorBlurTail (on MainRotor / TailRotor), and ReflectionProbe.
 - **Glass.**
   - The canopy is two-surface 6 mm acrylic in `M_Proto_Canopy`: transmission 1.0, IOR 1.49, a scratch and haze roughness map and a light blue-grey tint. LOD3 swaps it for an opaque canopy.
   - SOCKET_ReflectionProbe sits at the cockpit, (0, 2.04, 2.04), with box half-extents 0.55 × 0.60 × 1.60 m. Use its capture as the canopy's environment map. The gallery viewer does this with a box-projected cube capture taken once per load.
-- **Lights.** Nine in `_lights.glb`: wing-tip nav (red and green), the white tail light, the red beacon (node Beacon), the search/landing spot (node SearchLight, casts shadows), and dim red-white cockpit floods and instrument lights.
-- **Colliders.** 28 hulls: fuselage, canopy, boom, fin, elevator, wings, racks, skids, cross tubes, mast and hub, tail gearbox and the chin-turret volume. Rotor blades have none, and stores bring their own.
+- **Lights.** Nine in `_lights.glb`: wing-tip nav (red and green, nodes StubWing_L / StubWing_R), the white tail light (node TailBoom), the red beacon (node Beacon), the search/landing spot (node SearchLight, casts shadows), and dim red-white cockpit floods and instrument lights.
+- **Colliders.** 30 hulls: fuselage, canopy, boom, fin, elevator, wings, racks, skids, cross tubes, mast and hub, tail gearbox, exhaust stack, grille panel and the chin-turret volume. No hull spans a break joint. Rotor blades have none, and stores bring their own.
+
+### Breakable gunship (crash parts)
+
+The crash system can throw off the tail boom, both stub wings, the exhaust stack and the oil-cooler grille panel. Each is its own node with its pivot on the joint it breaks from. The intact aircraft is the same geometry as before, only regrouped.
+
+```
+Prototype_Gunship                      root
+├─ TailBoom          (0, 1.314, −2.900)   boom aft of station z −2.90, fin, tail skid, tail light, gearboxes, whip
+│  ├─ TailRotor      (0.375, 2.86, −8.19)
+│  ├─ Elevator       (0, 1.40, −5.27)
+│  └─ BreakCap_TailBoom_Part
+├─ StubWing_L        (0.439, 1.42, −0.045)  wing, pylons, racks, nav light; SOCKET_HP_LO, HP_LI
+│  └─ BreakCap_StubWing_L_Part
+├─ StubWing_R        (−0.439, 1.42, −0.045) SOCKET_HP_RI, HP_RO
+│  └─ BreakCap_StubWing_R_Part
+├─ Exhaust           (0, 2.318, −2.312)   stack and soot liner, pivot at the mounting flange
+│  └─ BreakCap_Exhaust_Part
+├─ EngineCowl        (0, 2.846, −1.950)   bolt-on grille panel on the cowl top (not in LOD3)
+│  └─ BreakCap_EngineCowl_Part
+├─ BreakCap_TailBoom_Body, BreakCap_StubWing_L_Body, BreakCap_StubWing_R_Body,
+│  BreakCap_Exhaust_Body, BreakCap_EngineCowl_Body   (at the root, at the same joint pivots)
+└─ MainRotor, canopies, cockpit nodes, … as above
+```
+
+- **Pivots.** The wing pivots are on the root rib at the fuselage skin, at the root-chord midpoint. The boom pivot is on the centreline at the joint station. Each cap node sits at its part's pivot, so a `_Part` cap has zero translation under its part.
+- **Break caps.** Every joint has two closed caps: torn skin, bent stringers, exposed frame and a scorched interior. `BreakCap_<Part>_Body` stays on the airframe and `BreakCap_<Part>_Part` leaves with the part. They reuse texels of the existing atlases, so they add no texture. The caps sit inside the intact skin, so a viewer that ignores the convention still draws the intact aircraft.
+- **Extras convention.** Each cap node carries glTF node extras:
+  ```json
+  {"hidden": true, "break_cap": "TailBoom", "side": "Body"}
+  ```
+  `break_cap` names the part and `side` is `Body` or `Part`. Treat `hidden: true` as "start hidden". Engines that drop extras can match by name instead: every node named `BreakCap_*` starts hidden.
+- **Per LOD.** LOD0 has the full caps. LOD1 has one closure polygon per boom and wing cap (no exhaust or grille caps). LOD2 has a torn lip and closure plate for the boom, wings and exhaust, plus a scorched deck patch. LOD3 has the same part nodes and no caps.
+- **Colliders.** The hulls of each part sit under a holder of the same name in `_collider.glb` (`moving_hulls`: TailBoom 5, Elevator 1 under TailBoom, StubWing_L 3, StubWing_R 3, Exhaust 1, EngineCowl 1). No hull spans a joint.
+- **In a game.**
+  1. At load, hide every node whose extras say `hidden: true` (or whose name starts with `BreakCap_`).
+  2. When a part breaks, detach its node keeping its world transform, and give it a rigid body built from the hulls under the holder of the same name.
+  3. Show both caps of that joint: `BreakCap_<Part>_Body` on the airframe and `BreakCap_<Part>_Part` on the part.
+  4. Everything under the part goes with it: TailRotor and Elevator with the boom, the stores on SOCKET_HP_* with their wing, and the nav and tail lights once re-parented onto their nodes.
+- The gallery viewer's **Break apart** toggle does this: the parts drift off their joints with a small tumble and the caps appear.
 
 ## Ordnance and ground equipment (`tools/ext/ordnance.py`)
 
@@ -176,6 +229,124 @@ The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detec
 - **RotorTieDown_Proto and IntakeCovers_Proto** are authored in Prototype_Gunship space: give them the airframe's transform.
   - The tie-down fits the default rotor pose.
   - The intake covers have nodes IntakeCover_L / _R; hide or animate them away to remove the covers.
+
+## M60 machine gun, pedestal mount and ammo can (`tools/ext/mg.py`)
+
+- **Ids.** All are in the Weapons category.
+  - `MG_M60`: the US 7.62 mm M60, early-1960s pattern, 1105 mm long. 4 LODs (first person, third person, world, far).
+  - `Mount_M151_Pedestal`: the pintle-post mount for the M151 jeep's rear bed. 3 LODs.
+  - `AmmoCan_762`: a steel 7.62 mm ammunition can (M19A1 class), lid open, with a short belt hanging out. 3 LODs.
+  - `Gun_M60_Pedestal_Assembled`: the three put together at the socket transforms, in the mount's frame. 4 LODs.
+- **Materials.** Two unique-UV atlases at 2048: `M_MG_Gun` (parkerized steel and fibreglass furniture, `T_MG_Gun_BC/N/ORM`) and `M_MG_OD` (Army OD paint, brass, links, `T_MG_OD_BC/N/ORM`). The gun is one draw call, the mount and can one each, the assembly two. Maker, serial and lot markings are invented.
+
+### MG_M60
+
+The weapon frame: bore +Z, +Y up, +X is the gun's left (feed side). The origin is the Grip_R socket. Nodes translate only, so rotate each in place about its pivot.
+
+```
+MG_M60
+├─ FeedCover        about +X at its front hinge; +85° opens
+├─ BarrelAssembly   slides +Z out of the receiver (barrel change)
+│  ├─ CarryHandle   about +Z (the bore axis); +60° raises it from its folded-left rest
+│  ├─ Bipod_L       +90° about SOCKET_Bipod_L_Axis local +X = (cos 14°, sin 14°, 0) deploys it
+│  └─ Bipod_R       +90° about SOCKET_Bipod_R_Axis local +X = (cos 14°, −sin 14°, 0) deploys it
+├─ ChargingHandle   slides −Z, 120 mm
+├─ Trigger          about +X
+├─ RearSight        leaf, about +X; −90° folds it forward
+├─ ShoulderRest     about +X; +90° flips it up
+└─ EjectCover       dust cover over the ejection port, hinged along its bottom edge (axis parallel to +Z); positive swings it open outward
+```
+
+- **Rest pose.** Feed cover closed, bipod legs folded forward under the barrel, carry handle folded left, rear sight up.
+- **Sockets.** Grip_R (origin), Support_L, Trigger_Finger (on Trigger), Shoulder, Cheek_Weld, Muzzle and Sight_Front (on BarrelAssembly), Sight (rear aperture, on RearSight), Eject (+Z is the ejection direction), FeedIn (belt entry on the feed-tray lip, +Z is belt travel), Mount (front mounting-lug pin), Sling_Front, Sling_Rear, and Bipod_L_Axis / Bipod_R_Axis (on the legs).
+- **Colliders.** 8 hulls; FeedCover, BarrelAssembly, Bipod_L and Bipod_R have one each under holders.
+
+### Mount_M151_Pedestal
+
+```
+Mount_M151_Pedestal        origin = base-plate centre on the bed floor
+└─ Yaw     (0, 1.010, 0)   traverse about +Y at the post top
+   └─ Pitch (0, 1.160, 0)  elevation about +X; a negative rotation raises the muzzle
+```
+
+- Elevation clears about −20° to +45° (node rotation about +20° to −45° about +X).
+- **Sockets.** Gun (on Pitch, takes MG_M60's SOCKET_Mount), AmmoCan (on Pitch, takes AmmoCan_762's SOCKET_Tray), Base (the origin) and Gunner_Feet (0.56 m behind the post).
+- **Colliders.** 7 hulls: 3 under Yaw and 2 under Pitch.
+
+### AmmoCan_762
+
+```
+AmmoCan_762                     origin = bottom centre, long axis X
+├─ Lid   (0.143, 0.172, 0)      about +Z at the hinge (+X end); authored open 112°, +112° closes
+│  └─ Latch                     about +Z
+└─ Belt                         hide it when the can is empty
+```
+
+- **Sockets.** BeltOut (+Z is belt travel), Tray (the origin; matches the mount's SOCKET_AmmoCan) and Handle (on Lid).
+- **Colliders.** 3 hulls, one under Lid and one under Belt.
+
+### Assembly
+
+- To mount the gun yourself, put MG_M60 so that its SOCKET_Mount coincides with the mount's SOCKET_Gun, with identity rotation between the two sockets: gun transform = SOCKET_Gun (world) × inverse(SOCKET_Mount local). Do the same for the can with SOCKET_Tray onto SOCKET_AmmoCan. Parent both to Pitch so they traverse and elevate with it.
+- `Gun_M60_Pedestal_Assembled` is that result, ready made. All node names are the source assets' names:
+  ```
+  Yaw > Pitch > Gun > FeedCover, BarrelAssembly > (CarryHandle, Bipod_L, Bipod_R), ChargingHandle, Trigger, RearSight, ShoulderRest, EjectCover
+              > AmmoCan > Lid > Latch
+                        > Belt
+  ```
+  Gun and AmmoCan sit at SOCKET_Gun and SOCKET_AmmoCan. The belt runs from the can up the mount's guide lip into the feed tray. The sockets are the mount's, the gun's (without Mount) and the can's as Can_BeltOut and Can_Handle. 17 hulls, 16 of them under holders (Yaw, Pitch, Gun, AmmoCan and the moving parts).
+- `Sandbag_GunPit_Ring`'s SOCKET_MG_Base takes the mount's SOCKET_Base; the bore then sits 1.27 m above grade and clears the parapet.
+
+## Sandbags (`tools/ext/sandbags.py`)
+
+- **Ids.** All are in the Fortification category.
+  - Single bags (3 LODs, the last a 20-triangle box): `Sandbag_Filled` (neck tied), `Sandbag_Filled_Laid` (the standard wall bag), `Sandbag_Filled_Slumped` (older, bottom-course shape), `Sandbag_Empty`, `Sandbag_Torn` (split, with spilt sand).
+  - `Sandbag_Pile`: ten bags tipped off a truck (3 LODs, LOD2 one box per bag).
+  - Walls (4 LODs): `Sandbag_Wall_1m` and `_2m` (1.13 m chest high), `Sandbag_Wall_Low` (0.63 m, 2 m long), `Sandbag_Wall_Corner` (90° outside corner), `Sandbag_Wall_FiringSlot` (2 m with a loophole), `Sandbag_Wall_Damaged` (Wall_2m after a blast, same frame), and `Sandbag_GunPit_Ring` (a 2.5 m machine-gun pit with a rear entrance).
+- **Frame.** Origin at the bottom centre of the footprint, wall along X, front (enemy side) +Z. Single bags: origin at the bag's bottom centre, length along X.
+- **Build.** Each wall or stack is one merged mesh with one material, so one draw call. Running bond, with headers and stretchers alternating. The front face is battered 1:4 and the back 1:10. LOD2 is a ridged prism and LOD3 a plain battered prism, both carrying a baked bag pattern.
+
+### Conditions
+
+- Four materials share the same mesh and UVs: `M_Sandbag_New` (the default in every file), `M_Sandbag_Weathered`, `M_Sandbag_Wet` and `M_Sandbag_Rot`.
+- Every sandbag GLB lists all four through `KHR_materials_variants`, with variants named New, Weathered, Wet and Rot. Select a variant to swap the material.
+- **Fallback.** Engines without the extension swap by material name: replace `M_Sandbag_New` with `M_Sandbag_Weathered`, `_Wet` or `_Rot`. The three extra materials are in every file and in `materials.json`.
+- **Texture cost.** One shared 1024 atlas set:
+  - `T_Sandbag_N` (1024) and `T_Sandbag_ORM` (512) serve every condition;
+  - each condition adds only its base colour, `T_Sandbag_<Cond>_BC` (1024, 120–155 KB as JPEG; about 0.7 MB on the GPU as BC1 with mips);
+  - one condition loaded costs three maps; all four cost six.
+- The conditions also differ in factors: Wet has roughness 0.62 and normal strength 1.1, Weathered and Rot have weaker normals.
+
+### Destruction layout (`sandbag_layout`)
+
+The pile, walls and gun pit draw as one merged mesh. On a hit, the game swaps it for individual physics bags. The root node of every LOD file carries the layout in its glTF extras:
+
+```json
+{"sandbag_layout": {
+  "format": ["variant", "x", "y", "z", "yaw_deg", "pitch_deg", "roll_deg", "sx", "sy", "sz", "tint"],
+  "transform": "asset space; M = T(x,y,z) * Ry(yaw) * Rz(pitch) * Rx(roll) * S(sx,sy,sz) …",
+  "variants": ["Sandbag_Filled_Laid", "Sandbag_Filled_Slumped"],
+  "count": 88,
+  "bags": [[0, -1.001, -0.012, 0.213, 92.7, -1.3, 1.6, 0.917, 1.088, 1.229, 0.97], …],
+  "hidden": [ … row indices … ]}}
+```
+
+- One row per bag. `variant` indexes this file's own `variants` list of asset ids, so the order can differ between files.
+- Position is the bag's local origin (bottom centre) in asset space. Rotation is yaw about +Y, then pitch about the bag's +Z, then roll about its +X, in degrees: R = Ry(yaw) · Rz(pitch) · Rx(roll). Scale is non-uniform, in the bag's own frame (length x, height y, width z).
+- `tint` is the bag's COLOR_0 brightness in the merged mesh; apply it to the physics bag so it matches.
+- `hidden` lists core bags that have no triangle in that LOD's merged mesh. They are still real bags, so spawn them too.
+- Counts: Wall_1m 44, Wall_2m 88, Wall_Low 34, Corner 87, FiringSlot 88, Damaged 79, GunPit_Ring 334, Pile 10.
+- **The swap.** Hide or remove the merged mesh and its hulls, then spawn the variant asset (Sandbag_Filled_Laid and so on) at M for each row, as a rigid body of about 15 kg. Sandbag_Wall_Damaged can also replace Sandbag_Wall_2m at the same transform after a blast.
+
+### Tiling and sockets
+
+- **End_L / End_R** on the straight walls, the firing slot, the damaged wall and the corner. Put SOCKET_End_L of the next segment on SOCKET_End_R of the last. Alternate courses overhang End_L by half a bag and leave the matching gap at End_R, so the bond continues across the joint. The corner's End_R is rotated +90° about Y, so the next segment runs toward −Z with its front +X.
+- **Loophole** (Sandbag_Wall_FiringSlot): at the sill centre, 0.875 m up, looking +Z.
+- **MG_Base** and **Entrance** (Sandbag_GunPit_Ring): MG_Base takes Mount_M151_Pedestal's SOCKET_Base; Entrance is at the rear gap.
+
+### Shadows
+
+The merged walls keep only the triangles that can be seen from above the ground. Bag faces underneath and inside are culled, so the shells are open. Render their shadows from front faces or two-sided. If shadow casting uses back faces only, light leaks through the walls.
 
 ## Street signals and grade crossing (`tools/ext/streetsignals.py`)
 
@@ -216,13 +387,16 @@ The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detec
 
 ## Gallery viewer
 
-- `viewer/index.html` loads `viewer/data/<id>.json` in a Web Worker, falling back to the main thread, with a progress bar, so the 9 MB gunship never blocks the page. It then uploads textures a few at a time and compiles shaders asynchronously before showing the asset.
+- `viewer/index.html` loads `viewer/data/<id>.json` in a Web Worker, falling back to the main thread, with a progress bar, so the 10 MB gunship never blocks the page. It then uploads textures a few at a time and compiles shaders asynchronously before showing the asset.
 - Transmission materials are switched to `transparent = false`, `depthWrite = true` so three.js refracts them, under a PMREM room environment. The gunship's canopy also gets the ReflectionProbe capture.
 - Asset-specific controls appear on the stage:
   - **Lamps** cycles the traffic signals red, green, yellow with WALK / DONT WALK, and alternates the crossing flashers and arm lamps. Lights under `_On` nodes are shown only while on.
   - **Gate arm** raises RRCrossing_Gate from 0° to 90°.
   - **Canopy open** opens the gunship canopy.
   - **Spin rotors** spins the gunship's rotors.
+  - **Break apart** throws off the gunship's breakable parts and shows their break caps. Nodes whose extras say `hidden: true` start hidden.
+  - **Feed cover**, **Bipod**, **Dust cover** and **Traverse** work the M60 and its mount; **Lid closed** closes the ammo can and hides the belt.
+  - A condition picker switches the sandbags between New, Weathered, Wet and Rot through `KHR_materials_variants`.
 - The collider overlay follows moving nodes.
 
 ## Assets
@@ -246,6 +420,19 @@ The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detec
 | TV_Table_21 | Electronics | 5318 / 2864 / 652 | 64.0 × 44.9 × 85.2 | 3 | 2 nodes | media builtin niche |
 | TV_Table_21_ScreenOn | Electronics | 384 | 44.0 × 1.3 × 33.5 | 0 | 1 nodes, 1 light | media builtin niche |
 | FireplaceFire | FX | 10 | 46.0 × 18.0 × 34.0 | 0 | 2 lights | fire |
+| Sandbag_Empty | Fortification | 202 / 84 / 12 | 41.8 × 35.6 × 2.6 | 1 | – | ground, bale or truck bed |
+| Sandbag_Filled | Fortification | 392 / 184 / 20 | 55.8 × 32.4 × 14.8 | 1 | – | ground or on other bags; physics prop (~15 kg) |
+| Sandbag_Filled_Laid | Fortification | 280 / 140 / 20 | 50.0 × 34.0 × 12.8 | 1 | – | ground / wall course; physics prop (~15 kg) |
+| Sandbag_Filled_Slumped | Fortification | 280 / 140 / 20 | 52.0 × 37.6 × 10.7 | 1 | – | ground / wall course; physics prop (~15 kg) |
+| Sandbag_GunPit_Ring | Fortification | 9455 / 4386 / 1410 / 306 | 431.4 × 424.5 × 90.0 | 14 | 2 sockets | ground (level pad), field of fire +Z |
+| Sandbag_Pile | Fortification | 2527 / 1136 / 200 | 115.6 × 110.4 × 54.3 | 2 | – | ground |
+| Sandbag_Torn | Fortification | 724 / 350 / 25 | 50.0 × 46.8 × 11.3 | 1 | – | ground / wall course (blast debris) |
+| Sandbag_Wall_1m | Fortification | 2670 / 1136 / 146 / 26 | 127.9 × 92.0 × 114.2 | 1 | 2 sockets | ground; snaps by SOCKET_End_L / End_R |
+| Sandbag_Wall_2m | Fortification | 4384 / 1880 / 220 / 40 | 228.1 × 92.5 × 114.5 | 2 | 2 sockets | ground; snaps by SOCKET_End_L / End_R |
+| Sandbag_Wall_Corner | Fortification | 4290 / 1849 / 414 / 66 | 174.2 × 147.3 × 114.3 | 2 | 2 sockets | ground; snaps by SOCKET_End_L / End_R |
+| Sandbag_Wall_Damaged | Fortification | 4803 / 1989 / 474 / 196 | 230.4 × 247.2 × 113.4 | 7 | 2 sockets | ground; replaces Sandbag_Wall_2m after a blast (same transform) |
+| Sandbag_Wall_FiringSlot | Fortification | 4553 / 1939 / 234 / 62 | 227.2 × 92.0 × 114.9 | 4 | 3 sockets | ground; snaps by SOCKET_End_L / End_R |
+| Sandbag_Wall_Low | Fortification | 2148 / 911 / 124 / 28 | 226.9 × 67.2 × 64.7 | 2 | 2 sockets | ground; snaps by SOCKET_End_L / End_R |
 | CoffeeTable | Furniture | 2446 / 1218 / 284 | 130.0 × 65.0 × 40.0 | 5 | – | coffee |
 | ConsoleTable | Furniture | 4874 / 2250 / 522 | 180.0 × 35.0 × 72.0 | 8 | 2 nodes | console |
 | LoungeChair | Furniture | 10324 / 5914 / 1306 | 85.5 × 81.7 × 87.7 | 4 | – | chairA, chairB |
@@ -281,7 +468,6 @@ The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detec
 | Bowl | Props | 4080 / 1408 / 482 | 23.9 × 23.9 × 6.9 | 1 | – | console |
 | BudVase | Props | 3434 / 1286 / 437 | 14.9 × 12.7 × 42.2 | 1 | 1 nodes | builtin shelf |
 | Candle | Props | 2899 / 1496 / 642 | 9.0 × 9.0 × 20.3 | 2 | 1 nodes, 1 light | console |
-| Cartridge_762NATO | Weapons | 1008 / 576 / 128 | 1.2 × 1.2 × 7.1 | 1 | – | pickup |
 | CatBowl | Props | 3760 / 2136 / 932 | 15.4 × 15.4 × 6.5 | 2 | – | floor (pet corner) |
 | CatKibble_100 | Props | 4736 / 2352 / 256 | 12.7 × 12.8 × 3.5 | 0 | – | with CatBowl |
 | CatKibble_20 | Props | 3554 / 2136 / 284 | 27.3 × 23.5 × 5.6 | 0 | – | with CatBowl |
@@ -296,15 +482,12 @@ The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detec
 | Fireplace_ToolSet | Props | 3590 / 1706 / 822 | 22.4 × 22.4 × 73.1 | 2 | – | hearth |
 | Firewood_Basket | Props | 2824 / 938 / 496 | 36.1 × 45.1 × 35.9 | 1 | – | hearth |
 | Magazine | Props | 1112 | 21.3 × 27.5 × 1.3 | 1 | – | coffee |
-| Magazine_M14 | Weapons | 2820 / 456 / 24 | 3.0 × 9.0 × 14.4 | 1 | – | pickup (floor, table, ammo pouch) |
 | Mug_Coffee | Props | 3578 / 1384 / 528 | 11.4 × 8.7 × 9.3 | 1 | – | coffee |
 | Mug_Empty | Props | 3096 / 1216 / 486 | 11.4 × 8.7 × 9.3 | 1 | – | coffee |
 | RecordPlayer | Props | 6213 / 3183 / 1166 | 42.0 × 34.0 × 16.3 | 2 | – | builtin |
 | RecordSleeve | Props | 36 | 31.4 × 31.4 × 0.4 | 1 | – | builtin |
 | Remote | Props | 2786 / 916 / 222 | 5.0 × 15.0 × 4.0 | 1 | – | coffee |
-| Rifle_M14 | Weapons | 24830 / 6728 / 1964 / 628 | 6.4 × 112.8 × 29.6 | 5 | 9 nodes, 13 sockets | hand / weapon (first- and third-person); rack or floor when dropped |
 | Rocket_275 | Props | 1040 / 456 / 174 | 15.0 × 132.1 × 15.0 | 2 | 4 nodes, 1 sockets | spawned projectile (launch from a pod SOCKET_Tube_NN) |
-| Sling_M1 | Weapons | 2196 / 388 / 160 | 3.6 × 71.4 × 21.0 | 0 | – | attach to Rifle_M14 (same transform) |
 | Target_Cardboard_Fresh | Props | 3628 / 1333 / 326 | 61.0 × 3.7 × 155.0 | 3 | – | range |
 | Target_Cardboard_Used | Props | 5103 / 2174 / 363 | 61.0 × 3.7 × 155.8 | 3 | – | range |
 | Target_OnStand | Props | 6296 / 2501 / 926 | 80.0 × 66.0 × 163.2 | 18 | 1 nodes | range |
@@ -327,15 +510,23 @@ The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detec
 | Throw_Folded | Textiles | 5014 / 1610 / 256 | 52.8 × 42.2 × 6.3 | 1 | – | chairB / hearth |
 | GroundHandlingWheels_Proto | Vehicles | 2432 / 1196 / 528 | 33.2 × 91.5 × 79.8 | 3 | 1 nodes | attach to Prototype_Gunship SOCKET_GHW_L and SOCKET_GHW_R (identity rotation) |
 | IntakeCovers_Proto | Vehicles | 2524 / 870 | 101.4 × 82.7 × 108.6 | 2 | 2 nodes | Prototype_Gunship space (same transform as the airframe) |
-| Prototype_Gunship | Vehicles | 89847 / 34973 / 8615 / 2160 | 334.2 × 1618.0 × 407.8 | 28 | 25 nodes, 9 lights, 18 sockets | ground (skids on the floor plane) or in flight |
+| Prototype_Gunship | Vehicles | 94895 / 34993 / 8829 / 2160 | 334.2 × 1618.0 × 407.8 | 30 | 40 nodes, 9 lights, 18 sockets | ground (skids on the floor plane) or in flight |
 | Prototype_RotorBlur_Main | Vehicles | 1008 / 192 | 1341.0 × 1341.0 × 27.5 | 0 | – | attach at SOCKET_RotorBlurMain of Prototype_Gunship |
 | Prototype_RotorBlur_Tail | Vehicles | 1008 / 192 | 0.0 × 259.0 × 259.0 | 0 | – | attach at SOCKET_RotorBlurTail of Prototype_Gunship |
 | RocketPod_19 | Vehicles | 3932 / 1696 / 480 / 32 | 42.6 × 160.0 × 44.5 | 2 | 19 sockets | attach to Prototype_Gunship SOCKET_HP_LO/LI/RI/RO (identity rotation) |
 | RocketPod_7 | Vehicles | 2264 / 1056 / 432 / 32 | 28.8 × 136.0 × 29.8 | 2 | 7 sockets | attach to Prototype_Gunship SOCKET_HP_LO/LI/RI/RO (identity rotation) |
 | RotorTieDown_Proto | Vehicles | 2602 / 1260 / 524 | 167.1 × 130.9 × 406.3 | 1 | – | Prototype_Gunship space (same transform as the airframe) |
 | Turret_Proto_Minigun | Vehicles | 6914 / 3504 / 1314 / 424 | 63.1 × 127.0 × 30.0 | 3 | 3 nodes, 2 sockets | attach to Prototype_Gunship SOCKET_Turret (identity rotation) |
+| AmmoCan_762 | Weapons | 3950 / 3030 / 1506 | 41.9 × 9.7 × 48.0 | 3 | 3 nodes, 3 sockets | Mount_M151_Pedestal SOCKET_AmmoCan / floor / pickup |
 | Cartridge_45ACP | Weapons | 648 / 384 / 160 | 1.2 × 3.2 × 1.2 | 1 | – | table / pickup |
+| Cartridge_762NATO | Weapons | 1008 / 576 / 128 | 1.2 × 1.2 × 7.1 | 1 | – | pickup |
+| Gun_M60_Pedestal_Assembled | Weapons | 38714 / 24222 / 8554 / 6498 | 64.0 × 111.8 × 151.5 | 17 | 17 nodes, 20 sockets | M151 rear bed, centre line (origin on the bed floor) |
+| MG_M60 | Weapons | 24872 / 13764 / 3792 / 1736 | 11.5 × 111.8 × 24.1 | 8 | 10 nodes, 15 sockets | hand / weapon (first- and third-person); Mount_M151_Pedestal SOCKET_Gun |
 | Magazine_1911 | Weapons | 564 / 300 / 60 | 1.5 × 3.5 × 11.3 | 1 | – | table / pickup |
+| Magazine_M14 | Weapons | 2820 / 456 / 24 | 3.0 × 9.0 × 14.4 | 1 | – | pickup (floor, table, ammo pouch) |
+| Mount_M151_Pedestal | Weapons | 8988 / 6708 / 2736 | 52.8 × 32.0 × 126.8 | 7 | 2 nodes, 4 sockets | M151 rear bed, centre line (origin on the bed floor) |
 | Pistol_M1911A1 | Weapons | 12889 / 4703 / 1414 / 389 | 3.3 × 21.6 × 13.4 | 3 | 7 nodes, 10 sockets | hand (Grip_R socket) / holster / table |
+| Rifle_M14 | Weapons | 24830 / 6728 / 1964 / 628 | 6.4 × 112.8 × 29.6 | 5 | 9 nodes, 13 sockets | hand / weapon (first- and third-person); rack or floor when dropped |
+| Sling_M1 | Weapons | 2196 / 388 / 160 | 3.6 × 71.4 × 21.0 | 0 | – | attach to Rifle_M14 (same transform) |
 
 DinnerPlate is the earlier plate deliverable brought into the set. Its textures are embedded and its material is `M_Porcelain_GoldRim`.
