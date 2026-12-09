@@ -1,0 +1,353 @@
+{
+ "M_Walnut": {
+  "bc": "T_Walnut_BC.jpg",
+  "n": "T_Walnut_N.jpg",
+  "tile": 0.8,
+  "rough": 0.48,
+  "nscale": 0.6
+ },
+ "M_OakFloor": {
+  "bc": "T_OakFloor_BC.jpg",
+  "n": "T_OakFloor_N.jpg",
+  "tile": 2.0,
+  "rough": 0.38
+ },
+ "M_Limestone": {
+  "bc": "T_Limestone_BC.jpg",
+  "n": "T_Limestone_N.jpg",
+  "tile": 0.6,
+  "rough": 0.62,
+  "nscale": 0.5
+ },
+ "M_LimestoneBlocks": {
+  "bc": "T_LimestoneBlocks_BC.jpg",
+  "n": "T_LimestoneBlocks_N.jpg",
+  "tile": 1.2,
+  "rough": 0.62,
+  "nscale": 0.7
+ },
+ "M_Plaster": {
+  "bc": "T_Plaster_BC.jpg",
+  "n": "T_Plaster_N.jpg",
+  "tile": 1.0,
+  "rough": 0.88,
+  "nscale": 0.5
+ },
+ "M_WoolTeal": {
+  "bc": "T_Weave_BC.jpg",
+  "n": "T_Weave_N.jpg",
+  "tile": 0.25,
+  "rough": 0.93,
+  "nscale": 0.8,
+  "color": [
+   0.0954,
+   0.2279,
+   0.2477
+  ]
+ },
+ "M_WoolRust": {
+  "bc": "T_Weave_BC.jpg",
+  "n": "T_Weave_N.jpg",
+  "tile": 0.25,
+  "rough": 0.93,
+  "nscale": 0.8,
+  "color": [
+   0.6546,
+   0.1351,
+   0.0379
+  ]
+ },
+ "M_VelvetMustard": {
+  "bc": "T_Weave_BC.jpg",
+  "n": "T_Weave_N.jpg",
+  "tile": 0.18,
+  "rough": 0.72,
+  "nscale": 0.4,
+  "color": [
+   1.0,
+   0.588,
+   0.0631
+  ]
+ },
+ "M_LinenOat": {
+  "bc": "T_Weave_BC.jpg",
+  "n": "T_Weave_N.jpg",
+  "tile": 0.12,
+  "rough": 0.9,
+  "nscale": 0.6,
+  "color": [
+   0.9189,
+   0.7807,
+   0.5561
+  ]
+ },
+ "M_LinenShade": {
+  "bc": "T_Weave_BC.jpg",
+  "n": "T_Weave_N.jpg",
+  "tile": 0.12,
+  "rough": 0.9,
+  "nscale": 0.5,
+  "color": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "double": true
+ },
+ "M_KnitOat": {
+  "bc": "T_Knit_BC.jpg",
+  "n": "T_Knit_N.jpg",
+  "tile": 0.4,
+  "rough": 0.95,
+  "nscale": 1.0,
+  "color": [
+   0.9516,
+   0.7645,
+   0.5251
+  ],
+  "double": true
+ },
+ "M_LeatherCognac": {
+  "bc": "T_Leather_BC.jpg",
+  "n": "T_Leather_N.jpg",
+  "tile": 0.3,
+  "rough": 0.42,
+  "nscale": 0.7,
+  "color": [
+   0.2992,
+   0.0676,
+   0.0158
+  ]
+ },
+ "M_Rug": {
+  "bc": "T_Rug_BC.jpg",
+  "n": "T_Rug_N.jpg",
+  "rough": 0.96,
+  "nscale": 0.8
+ },
+ "M_Books": {
+  "bc": "T_Books_BC.jpg",
+  "rough": 0.72
+ },
+ "M_Art": {
+  "bc": "T_Art_BC.jpg",
+  "rough": 0.62
+ },
+ "M_Leaf": {
+  "bc": "T_Leaf_BC.jpg",
+  "n": "T_Leaf_N.jpg",
+  "rough": 0.4,
+  "nscale": 0.8,
+  "double": true
+ },
+ "M_Fire": {
+  "bc": "T_Fire_BC.png",
+  "unlit": true,
+  "blend": true,
+  "double": true
+ },
+ "M_Embers": {
+  "bc": "T_Embers_BC.jpg",
+  "emit_tex": "T_Embers_BC.jpg",
+  "emit": [
+   1,
+   1,
+   1
+  ],
+  "emit_strength": 3.0,
+  "rough": 0.9
+ },
+ "M_Brass": {
+  "color": [
+   0.86,
+   0.66,
+   0.34
+  ],
+  "metal": 1.0,
+  "rough": 0.32
+ },
+ "M_Aluminium": {
+  "color": [
+   0.91,
+   0.92,
+   0.92
+  ],
+  "metal": 1.0,
+  "rough": 0.3
+ },
+ "M_BlackSteel": {
+  "color": [
+   0.03,
+   0.03,
+   0.03
+  ],
+  "metal": 0.75,
+  "rough": 0.42
+ },
+ "M_PaintBlack": {
+  "color": [
+   0.0078,
+   0.0072,
+   0.0066
+  ],
+  "rough": 0.5
+ },
+ "M_PlasticBlack": {
+  "color": [
+   0.0037,
+   0.0037,
+   0.0037
+  ],
+  "rough": 0.45
+ },
+ "M_PlasticWarmWhite": {
+  "color": [
+   0.8434,
+   0.8122,
+   0.7372
+  ],
+  "rough": 0.38
+ },
+ "M_TrimPaint": {
+  "color": [
+   0.8913,
+   0.8592,
+   0.7969
+  ],
+  "rough": 0.35
+ },
+ "M_TVScreen": {
+  "color": [
+   0.004,
+   0.004,
+   0.005
+  ],
+  "rough": 0.06
+ },
+ "M_Glass": {
+  "color": [
+   0.92,
+   0.96,
+   0.96
+  ],
+  "alpha": 0.12,
+  "rough": 0.03,
+  "blend": true
+ },
+ "M_BulbOn": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "emit": [
+   1.0,
+   0.8,
+   0.55
+  ],
+  "emit_strength": 6.0,
+  "rough": 0.2
+ },
+ "M_LEDStrip": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "emit": [
+   1.0,
+   0.82,
+   0.6
+  ],
+  "emit_strength": 3.0,
+  "rough": 0.5
+ },
+ "M_CeramicOchre": {
+  "color": [
+   0.6253,
+   0.3021,
+   0.0385
+  ],
+  "rough": 0.22
+ },
+ "M_CeramicTeal": {
+  "color": [
+   0.0385,
+   0.139,
+   0.1511
+  ],
+  "rough": 0.22
+ },
+ "M_CeramicWhite": {
+  "color": [
+   0.8592,
+   0.8277,
+   0.7667
+  ],
+  "rough": 0.24
+ },
+ "M_CeramicMatteWhite": {
+  "color": [
+   0.8122,
+   0.7818,
+   0.7227
+  ],
+  "rough": 0.62
+ },
+ "M_Bark": {
+  "color": [
+   0.139,
+   0.0915,
+   0.0478
+  ],
+  "rough": 0.9
+ },
+ "M_Soil": {
+  "color": [
+   0.0356,
+   0.0189,
+   0.0104
+  ],
+  "rough": 1.0
+ },
+ "M_MatBoard": {
+  "color": [
+   0.8913,
+   0.8592,
+   0.7818
+  ],
+  "rough": 0.9
+ },
+ "M_Paper": {
+  "color": [
+   0.8277,
+   0.7818,
+   0.68
+  ],
+  "rough": 0.85
+ },
+ "M_Vinyl": {
+  "color": [
+   0.008,
+   0.008,
+   0.008
+  ],
+  "rough": 0.25
+ },
+ "M_Coffee": {
+  "color": [
+   0.021,
+   0.0066,
+   0.0023
+  ],
+  "rough": 0.08
+ },
+ "M_Wax": {
+  "color": [
+   0.8913,
+   0.8277,
+   0.6941
+  ],
+  "rough": 0.55
+ }
+}

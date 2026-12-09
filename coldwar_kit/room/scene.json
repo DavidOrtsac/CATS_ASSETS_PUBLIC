@@ -1,0 +1,10572 @@
+{
+ "header": {
+  "name": "LivingRoom_1961",
+  "units": "metres",
+  "up": "+Y",
+  "frame": "glTF: +Y up, right-handed; asset fronts face +Z",
+  "layout_mapping": "layout.json (x east, y north, z up; origin south-west inner corner) -> world (x, z, -y): north = -Z, east = +X",
+  "rotation": "rotation_quat [x, y, z, w]; yaw about +Y (0: front faces south, 90 east, -90 west, 180 north)",
+  "transform_order": "world = T * R * S per instance; node_states replace the named asset node's local TRS",
+  "room": {
+   "inner_w_x": 5.5,
+   "inner_d_y": 4.5,
+   "ceiling": 2.8,
+   "wall_thickness": 0.15
+  },
+  "era": "USA 1960-62",
+  "asset_root": "../assets/<asset>/<asset>_LOD<n>.glb (room-only assets: ./<asset>_LOD0.glb)",
+  "files": {
+   "lod0": "LivingRoom_LOD0.glb",
+   "collider": "LivingRoom_collider.glb",
+   "lights": "LivingRoom_lights.glb",
+   "room_assets": [
+    "Room_Cords_LOD0.glb",
+    "Room_Materials.glb"
+   ]
+  },
+  "uv_note": "Walls (exact unscaled pieces) and trim: uv_affine (uv' = uv*scale + offset; wall u offset = distance along the run, trim v rescaled to metric). Floor/ceiling: uv_world describes the world-space mapping. Both are baked into LivingRoom_LOD0.glb; material_overrides.uv_transform is the equivalent per-instance KHR_texture_transform (uv' = uv*scale + offset).",
+  "trim_note": "clip.start/end = mitre_inside: shift local-x=0 vertices by +z/scale_x and local-x=1 vertices by -z/scale_x (45-degree cut).",
+  "stats": {
+   "instances": 149,
+   "default_instances": 143,
+   "lod0_tris_drawn": 249239,
+   "lod0_tris_stored": 226529,
+   "meshes": 168,
+   "materials": 78,
+   "hulls": 178,
+   "lights": 17
+  }
+ },
+ "instances": [
+  {
+   "instance": "Wall_S_00_Wall_Door_150",
+   "asset": "Wall_Door_150",
+   "position": [
+    5.6,
+    0.0,
+    -0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     0.0,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    5.6,
+    0.0
+   ]
+  },
+  {
+   "instance": "Wall_S_01_Wall_050",
+   "asset": "Wall_050",
+   "position": [
+    4.1,
+    0.0,
+    -0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      1.5,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     1.5,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    4.1,
+    0.0
+   ]
+  },
+  {
+   "instance": "Wall_S_02_Wall_025",
+   "asset": "Wall_025",
+   "position": [
+    3.6,
+    0.0,
+    -0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      2.0,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     2.0,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    3.6,
+    0.0
+   ]
+  },
+  {
+   "instance": "Wall_S_03_Wall_010",
+   "asset": "Wall_010",
+   "position": [
+    3.35,
+    0.0,
+    -0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      2.25,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     2.25,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    3.35,
+    0.0
+   ]
+  },
+  {
+   "instance": "Wall_S_04_Wall_010",
+   "asset": "Wall_010",
+   "position": [
+    3.25,
+    0.0,
+    -0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      2.35,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     2.35,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    3.25,
+    0.0
+   ]
+  },
+  {
+   "instance": "Wall_S_05_Wall_Window_250",
+   "asset": "Wall_Window_250",
+   "position": [
+    3.15,
+    0.0,
+    -0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      2.45,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     2.45,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    3.15,
+    0.0
+   ]
+  },
+  {
+   "instance": "Wall_S_06_Wall_050",
+   "asset": "Wall_050",
+   "position": [
+    0.65,
+    0.0,
+    -0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      4.95,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     4.95,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    0.65,
+    0.0
+   ]
+  },
+  {
+   "instance": "Wall_S_07_Wall_010",
+   "asset": "Wall_010",
+   "position": [
+    0.15,
+    0.0,
+    -0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      5.45,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     5.45,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    0.15,
+    0.0
+   ]
+  },
+  {
+   "instance": "Wall_S_08_Wall_010",
+   "asset": "Wall_010",
+   "position": [
+    0.05,
+    0.0,
+    -0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      5.55,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     5.55,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "instance": "Wall_S_09_Wall_010",
+   "asset": "Wall_010",
+   "position": [
+    -0.05,
+    0.0,
+    -0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      5.65,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     5.65,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "instance": "Wall_N_00_Wall_100",
+   "asset": "Wall_100",
+   "position": [
+    -0.15,
+    0.0,
+    -4.5
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     0.0,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    -0.15,
+    4.5
+   ]
+  },
+  {
+   "instance": "Wall_N_01_Wall_025",
+   "asset": "Wall_025",
+   "position": [
+    0.85,
+    0.0,
+    -4.5
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      1.0,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     1.0,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    0.85,
+    4.5
+   ]
+  },
+  {
+   "instance": "Wall_N_02_Wall_010",
+   "asset": "Wall_010",
+   "position": [
+    1.1,
+    0.0,
+    -4.5
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      1.25,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     1.25,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    1.1,
+    4.5
+   ]
+  },
+  {
+   "instance": "Wall_N_03_Wall_Window_200",
+   "asset": "Wall_Window_200",
+   "position": [
+    1.2,
+    0.0,
+    -4.5
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      1.35,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     1.35,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    1.2,
+    4.5
+   ]
+  },
+  {
+   "instance": "Wall_N_04_Wall_050",
+   "asset": "Wall_050",
+   "position": [
+    3.2,
+    0.0,
+    -4.5
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      3.35,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     3.35,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    3.2,
+    4.5
+   ]
+  },
+  {
+   "instance": "Wall_N_05_Wall_010",
+   "asset": "Wall_010",
+   "position": [
+    3.7,
+    0.0,
+    -4.5
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      3.85,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     3.85,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    3.7,
+    4.5
+   ]
+  },
+  {
+   "instance": "Wall_N_06_Wall_010",
+   "asset": "Wall_010",
+   "position": [
+    3.8,
+    0.0,
+    -4.5
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      3.95,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     3.95,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    3.8,
+    4.5
+   ]
+  },
+  {
+   "instance": "Wall_N_07_Wall_010",
+   "asset": "Wall_010",
+   "position": [
+    3.9,
+    0.0,
+    -4.5
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      4.05,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     4.05,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    3.9,
+    4.5
+   ]
+  },
+  {
+   "instance": "Wall_N_08_Wall_010",
+   "asset": "Wall_010",
+   "position": [
+    4.0,
+    0.0,
+    -4.5
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      4.15,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     4.15,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    4.0,
+    4.5
+   ]
+  },
+  {
+   "instance": "Wall_N_09_Wall_Opening_150",
+   "asset": "Wall_Opening_150",
+   "position": [
+    4.1,
+    0.0,
+    -4.5
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      4.25,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     4.25,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    4.1,
+    4.5
+   ]
+  },
+  {
+   "instance": "Wall_W_00_Wall_200",
+   "asset": "Wall_200",
+   "position": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     0.0,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "instance": "Wall_W_01_Wall_200",
+   "asset": "Wall_200",
+   "position": [
+    0.0,
+    0.0,
+    -2.0
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      2.0,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     2.0,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    0.0,
+    2.0
+   ]
+  },
+  {
+   "instance": "Wall_W_02_Wall_050",
+   "asset": "Wall_050",
+   "position": [
+    0.0,
+    0.0,
+    -4.0
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      4.0,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     4.0,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    0.0,
+    4.0
+   ]
+  },
+  {
+   "instance": "Wall_E_00_Wall_200",
+   "asset": "Wall_200",
+   "position": [
+    5.5,
+    0.0,
+    -4.65
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     0.0,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    5.5,
+    4.65
+   ]
+  },
+  {
+   "instance": "Wall_E_01_Wall_200",
+   "asset": "Wall_200",
+   "position": [
+    5.5,
+    0.0,
+    -2.65
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      2.0,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     2.0,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    5.5,
+    2.65
+   ]
+  },
+  {
+   "instance": "Wall_E_02_Wall_050",
+   "asset": "Wall_050",
+   "position": [
+    5.5,
+    0.0,
+    -0.65
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      4.0,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     4.0,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    5.5,
+    0.65
+   ]
+  },
+  {
+   "instance": "Wall_E_03_Wall_010",
+   "asset": "Wall_010",
+   "position": [
+    5.5,
+    0.0,
+    -0.15
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      4.5,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     4.5,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    5.5,
+    0.15
+   ]
+  },
+  {
+   "instance": "Wall_E_04_Wall_010",
+   "asset": "Wall_010",
+   "position": [
+    5.5,
+    0.0,
+    -0.05
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      4.6,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     4.6,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    5.5,
+    0.05
+   ]
+  },
+  {
+   "instance": "Wall_E_05_Wall_010",
+   "asset": "Wall_010",
+   "position": [
+    5.5,
+    0.0,
+    0.05
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      4.7,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     4.7,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    5.5,
+    -0.05
+   ]
+  },
+  {
+   "instance": "Window_S",
+   "asset": "Window_220",
+   "position": [
+    3.15,
+    0.0,
+    0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "Wall_S_05_Wall_Window_250",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "XO slider in the south wall, opening layout x 0.8-3.0; Sash_L slides +X local (= west).",
+   "layout_xy": [
+    3.15,
+    -0.0
+   ]
+  },
+  {
+   "instance": "Window_N",
+   "asset": "Window_180",
+   "position": [
+    1.2,
+    0.0,
+    -4.5
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "Wall_N_03_Wall_Window_200",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "XO slider in the north wall, opening layout x 1.3-3.1.",
+   "layout_xy": [
+    1.2,
+    4.5
+   ]
+  },
+  {
+   "instance": "DoorFrame_S",
+   "asset": "DoorFrame_110",
+   "position": [
+    4.1,
+    0.0,
+    0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    -1.0
+   ],
+   "kind": "arch",
+   "support": "Wall_S_00_Wall_Door_150",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Mirrored (scale z -1) so the hinge jamb is east and the stop faces the room (in-swing). Origin = mirrored Wall_Door_150 space origin.",
+   "layout_xy": [
+    4.1,
+    -0.0
+   ]
+  },
+  {
+   "instance": "Door_S_Leaf",
+   "asset": "Door_110_Leaf",
+   "position": [
+    5.373,
+    0.0,
+    0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    -1.0
+   ],
+   "kind": "arch",
+   "support": "DoorFrame_S",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Hinge axis at (1.273, 0, 0) of the mirrored frame space; rotate the root about +Y (positive = into the room). Closed by default.",
+   "group": "door",
+   "layout_xy": [
+    5.373,
+    -0.0
+   ]
+  },
+  {
+   "instance": "Casing_N",
+   "asset": "OpeningCasing_110",
+   "position": [
+    4.1,
+    0.0,
+    -4.5
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "Wall_N_09_Wall_Opening_150",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Cased opening to the dining room, layout x 4.3-5.4.",
+   "layout_xy": [
+    4.1,
+    4.5
+   ]
+  },
+  {
+   "instance": "Dining_W_00_Wall_200",
+   "asset": "Wall_200",
+   "position": [
+    3.5,
+    0.0,
+    -4.65
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     0.0,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    3.5,
+    4.65
+   ]
+  },
+  {
+   "instance": "Dining_E_00_Wall_200",
+   "asset": "Wall_200",
+   "position": [
+    5.5,
+    0.0,
+    -6.65
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     0.0,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    5.5,
+    6.65
+   ]
+  },
+  {
+   "instance": "Dining_N_00_Wall_200",
+   "asset": "Wall_200",
+   "position": [
+    3.35,
+    0.0,
+    -6.65
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     0.0,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    3.35,
+    6.65
+   ]
+  },
+  {
+   "instance": "Dining_N_01_Wall_010",
+   "asset": "Wall_010",
+   "position": [
+    5.35,
+    0.0,
+    -6.65
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      2.0,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     2.0,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    5.35,
+    6.65
+   ]
+  },
+  {
+   "instance": "Dining_N_02_Wall_010",
+   "asset": "Wall_010",
+   "position": [
+    5.45,
+    0.0,
+    -6.65
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      2.1,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     2.1,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    5.45,
+    6.65
+   ]
+  },
+  {
+   "instance": "Dining_N_03_Wall_010",
+   "asset": "Wall_010",
+   "position": [
+    5.55,
+    0.0,
+    -6.65
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      2.2,
+      0.0
+     ],
+     "note": "u offset = distance along the run (plaster repeats every 1.0 m); baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "uv_affine": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "offset": [
+     2.2,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    5.55,
+    6.65
+   ]
+  },
+  {
+   "instance": "Floor_0_00",
+   "asset": "Floor_Oak_200",
+   "position": [
+    0.0,
+    0.0,
+    0.15
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "note": "u across the strips (layout y), v along them (layout x); whole-strip u shift per band"
+    }
+   },
+   "notes": "",
+   "uv_world": {
+    "mode": "floor_bands",
+    "tile": 2.0,
+    "band_y0": -0.15,
+    "du": 0.0,
+    "dv": 0.0
+   },
+   "layout_xy": [
+    0.0,
+    -0.15
+   ]
+  },
+  {
+   "instance": "Floor_0_20",
+   "asset": "Floor_Oak_200",
+   "position": [
+    2.0,
+    0.0,
+    0.15
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    0.75
+   ],
+   "kind": "arch",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      0.75
+     ],
+     "offset": [
+      0.0,
+      1.0
+     ],
+     "note": "u across the strips (layout y), v along them (layout x); whole-strip u shift per band"
+    }
+   },
+   "notes": "",
+   "uv_world": {
+    "mode": "floor_bands",
+    "tile": 2.0,
+    "band_y0": -0.15,
+    "du": 0.0,
+    "dv": 0.0
+   },
+   "layout_xy": [
+    2.0,
+    -0.15
+   ]
+  },
+  {
+   "instance": "Floor_0_35",
+   "asset": "Floor_Oak_200",
+   "position": [
+    3.5,
+    0.0,
+    0.15
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      1.75
+     ],
+     "note": "u across the strips (layout y), v along them (layout x); whole-strip u shift per band"
+    }
+   },
+   "notes": "",
+   "uv_world": {
+    "mode": "floor_bands",
+    "tile": 2.0,
+    "band_y0": -0.15,
+    "du": 0.0,
+    "dv": 0.0
+   },
+   "layout_xy": [
+    3.5,
+    -0.15
+   ]
+  },
+  {
+   "instance": "Floor_1_00",
+   "asset": "Floor_Oak_200",
+   "position": [
+    0.0,
+    0.0,
+    -1.85
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.31429,
+      0.437
+     ],
+     "note": "u across the strips (layout y), v along them (layout x); whole-strip u shift per band"
+    }
+   },
+   "notes": "",
+   "uv_world": {
+    "mode": "floor_bands",
+    "tile": 2.0,
+    "band_y0": 1.85,
+    "du": 0.3142857142857143,
+    "dv": 0.437
+   },
+   "layout_xy": [
+    0.0,
+    1.85
+   ]
+  },
+  {
+   "instance": "Floor_1_20",
+   "asset": "Floor_Oak_200",
+   "position": [
+    2.0,
+    0.0,
+    -1.85
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    0.75
+   ],
+   "kind": "arch",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      0.75
+     ],
+     "offset": [
+      0.31429,
+      1.437
+     ],
+     "note": "u across the strips (layout y), v along them (layout x); whole-strip u shift per band"
+    }
+   },
+   "notes": "",
+   "uv_world": {
+    "mode": "floor_bands",
+    "tile": 2.0,
+    "band_y0": 1.85,
+    "du": 0.3142857142857143,
+    "dv": 0.437
+   },
+   "layout_xy": [
+    2.0,
+    1.85
+   ]
+  },
+  {
+   "instance": "Floor_1_35",
+   "asset": "Floor_Oak_200",
+   "position": [
+    3.5,
+    0.0,
+    -1.85
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.31429,
+      2.187
+     ],
+     "note": "u across the strips (layout y), v along them (layout x); whole-strip u shift per band"
+    }
+   },
+   "notes": "",
+   "uv_world": {
+    "mode": "floor_bands",
+    "tile": 2.0,
+    "band_y0": 1.85,
+    "du": 0.3142857142857143,
+    "dv": 0.437
+   },
+   "layout_xy": [
+    3.5,
+    1.85
+   ]
+  },
+  {
+   "instance": "Floor_2_00",
+   "asset": "Floor_Oak_200",
+   "position": [
+    0.0,
+    0.0,
+    -3.85
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    0.4,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      0.4,
+      1.0
+     ],
+     "offset": [
+      0.65714,
+      0.811
+     ],
+     "note": "u across the strips (layout y), v along them (layout x); whole-strip u shift per band"
+    }
+   },
+   "notes": "",
+   "uv_world": {
+    "mode": "floor_bands",
+    "tile": 2.0,
+    "band_y0": 3.85,
+    "du": 0.6571428571428571,
+    "dv": 0.811
+   },
+   "layout_xy": [
+    0.0,
+    3.85
+   ]
+  },
+  {
+   "instance": "Floor_2_20",
+   "asset": "Floor_Oak_200",
+   "position": [
+    2.0,
+    0.0,
+    -3.85
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    0.4,
+    1.0,
+    0.75
+   ],
+   "kind": "arch",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      0.4,
+      0.75
+     ],
+     "offset": [
+      0.65714,
+      1.811
+     ],
+     "note": "u across the strips (layout y), v along them (layout x); whole-strip u shift per band"
+    }
+   },
+   "notes": "",
+   "uv_world": {
+    "mode": "floor_bands",
+    "tile": 2.0,
+    "band_y0": 3.85,
+    "du": 0.6571428571428571,
+    "dv": 0.811
+   },
+   "layout_xy": [
+    2.0,
+    3.85
+   ]
+  },
+  {
+   "instance": "Floor_2_35",
+   "asset": "Floor_Oak_200",
+   "position": [
+    3.5,
+    0.0,
+    -3.85
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.65714,
+      2.561
+     ],
+     "note": "u across the strips (layout y), v along them (layout x); whole-strip u shift per band"
+    }
+   },
+   "notes": "",
+   "uv_world": {
+    "mode": "floor_bands",
+    "tile": 2.0,
+    "band_y0": 3.85,
+    "du": 0.6571428571428571,
+    "dv": 0.811
+   },
+   "layout_xy": [
+    3.5,
+    3.85
+   ]
+  },
+  {
+   "instance": "Floor_3_35",
+   "asset": "Floor_Oak_200",
+   "position": [
+    3.5,
+    0.0,
+    -5.85
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    0.4,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      0.4,
+      1.0
+     ],
+     "offset": [
+      0.14286,
+      2.013
+     ],
+     "note": "u across the strips (layout y), v along them (layout x); whole-strip u shift per band"
+    }
+   },
+   "notes": "",
+   "uv_world": {
+    "mode": "floor_bands",
+    "tile": 2.0,
+    "band_y0": 5.85,
+    "du": 0.14285714285714285,
+    "dv": 0.263
+   },
+   "layout_xy": [
+    3.5,
+    5.85
+   ]
+  },
+  {
+   "instance": "Ceiling_00_00",
+   "asset": "Ceiling_200",
+   "position": [
+    0.0,
+    2.8,
+    -1.85
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      -1.85
+     ]
+    }
+   },
+   "notes": "",
+   "uv_world": {
+    "mode": "world_box",
+    "tile": 1.0
+   },
+   "layout_xy": [
+    0.0,
+    1.85
+   ]
+  },
+  {
+   "instance": "Ceiling_00_20",
+   "asset": "Ceiling_200",
+   "position": [
+    0.0,
+    2.8,
+    -3.85
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      -3.85
+     ]
+    }
+   },
+   "notes": "",
+   "uv_world": {
+    "mode": "world_box",
+    "tile": 1.0
+   },
+   "layout_xy": [
+    0.0,
+    3.85
+   ]
+  },
+  {
+   "instance": "Ceiling_00_40",
+   "asset": "Ceiling_200",
+   "position": [
+    0.0,
+    2.8,
+    -4.65
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    0.4
+   ],
+   "kind": "arch",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      0.40000000000000013
+     ],
+     "offset": [
+      0.0,
+      -4.65
+     ]
+    }
+   },
+   "notes": "",
+   "uv_world": {
+    "mode": "world_box",
+    "tile": 1.0
+   },
+   "layout_xy": [
+    0.0,
+    4.65
+   ]
+  },
+  {
+   "instance": "Ceiling_20_00",
+   "asset": "Ceiling_200",
+   "position": [
+    2.0,
+    2.8,
+    -1.85
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    0.75,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      0.75,
+      1.0
+     ],
+     "offset": [
+      2.0,
+      -1.85
+     ]
+    }
+   },
+   "notes": "",
+   "uv_world": {
+    "mode": "world_box",
+    "tile": 1.0
+   },
+   "layout_xy": [
+    2.0,
+    1.85
+   ]
+  },
+  {
+   "instance": "Ceiling_20_20",
+   "asset": "Ceiling_200",
+   "position": [
+    2.0,
+    2.8,
+    -3.85
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    0.75,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      0.75,
+      1.0
+     ],
+     "offset": [
+      2.0,
+      -3.85
+     ]
+    }
+   },
+   "notes": "",
+   "uv_world": {
+    "mode": "world_box",
+    "tile": 1.0
+   },
+   "layout_xy": [
+    2.0,
+    3.85
+   ]
+  },
+  {
+   "instance": "Ceiling_20_40",
+   "asset": "Ceiling_200",
+   "position": [
+    2.0,
+    2.8,
+    -4.65
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    0.75,
+    1.0,
+    0.4
+   ],
+   "kind": "arch",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      0.75,
+      0.40000000000000013
+     ],
+     "offset": [
+      2.0,
+      -4.65
+     ]
+    }
+   },
+   "notes": "",
+   "uv_world": {
+    "mode": "world_box",
+    "tile": 1.0
+   },
+   "layout_xy": [
+    2.0,
+    4.65
+   ]
+  },
+  {
+   "instance": "Ceiling_35_00",
+   "asset": "Ceiling_200",
+   "position": [
+    3.5,
+    2.8,
+    -1.85
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      3.5,
+      -1.85
+     ]
+    }
+   },
+   "notes": "",
+   "uv_world": {
+    "mode": "world_box",
+    "tile": 1.0
+   },
+   "layout_xy": [
+    3.5,
+    1.85
+   ]
+  },
+  {
+   "instance": "Ceiling_35_20",
+   "asset": "Ceiling_200",
+   "position": [
+    3.5,
+    2.8,
+    -3.85
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "arch",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      3.5,
+      -3.85
+     ]
+    }
+   },
+   "notes": "",
+   "uv_world": {
+    "mode": "world_box",
+    "tile": 1.0
+   },
+   "layout_xy": [
+    3.5,
+    3.85
+   ]
+  },
+  {
+   "instance": "Ceiling_35_40",
+   "asset": "Ceiling_200",
+   "position": [
+    3.5,
+    2.8,
+    -6.65
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.4
+   ],
+   "kind": "arch",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      1.4000000000000001
+     ],
+     "offset": [
+      3.5,
+      -6.65
+     ]
+    }
+   },
+   "notes": "",
+   "uv_world": {
+    "mode": "world_box",
+    "tile": 1.0
+   },
+   "layout_xy": [
+    3.5,
+    6.65
+   ]
+  },
+  {
+   "instance": "Base_S_1",
+   "asset": "Baseboard_100",
+   "position": [
+    4.23,
+    0.0,
+    -0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    4.23,
+    1.0,
+    1.0
+   ],
+   "kind": "trim",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      4.23
+     ],
+     "offset": [
+      0.0,
+      35.25
+     ],
+     "note": "v along the run back to metric (8.333 per m) after the length scale; baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "clip": {
+    "start": "square",
+    "end": "mitre_inside",
+    "rule": "vertices at local x=0 move +z/scale_x, at x=1 move -z/scale_x (45-degree inside mitre)"
+   },
+   "uv_affine": {
+    "scale": [
+     1.0,
+     4.23
+    ],
+    "offset": [
+     0.0,
+     35.25
+    ]
+   },
+   "layout_xy": [
+    4.23,
+    0.0
+   ]
+  },
+  {
+   "instance": "Base_S_2",
+   "asset": "Baseboard_100",
+   "position": [
+    5.5,
+    0.0,
+    -0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.03,
+    1.0,
+    1.0
+   ],
+   "kind": "trim",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      0.03
+     ],
+     "offset": [
+      0.0,
+      45.83333
+     ],
+     "note": "v along the run back to metric (8.333 per m) after the length scale; baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "clip": {
+    "start": "mitre_inside",
+    "end": "square",
+    "rule": "vertices at local x=0 move +z/scale_x, at x=1 move -z/scale_x (45-degree inside mitre)"
+   },
+   "uv_affine": {
+    "scale": [
+     1.0,
+     0.03
+    ],
+    "offset": [
+     0.0,
+     45.83333
+    ]
+   },
+   "layout_xy": [
+    5.5,
+    0.0
+   ]
+  },
+  {
+   "instance": "Base_N_1",
+   "asset": "Baseboard_100",
+   "position": [
+    0.0,
+    0.0,
+    -4.5
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    4.23,
+    1.0,
+    1.0
+   ],
+   "kind": "trim",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      4.23
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "note": "v along the run back to metric (8.333 per m) after the length scale; baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "clip": {
+    "start": "mitre_inside",
+    "end": "square",
+    "rule": "vertices at local x=0 move +z/scale_x, at x=1 move -z/scale_x (45-degree inside mitre)"
+   },
+   "uv_affine": {
+    "scale": [
+     1.0,
+     4.23
+    ],
+    "offset": [
+     0.0,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    0.0,
+    4.5
+   ]
+  },
+  {
+   "instance": "Base_N_2",
+   "asset": "Baseboard_100",
+   "position": [
+    5.47,
+    0.0,
+    -4.5
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    0.03,
+    1.0,
+    1.0
+   ],
+   "kind": "trim",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      0.03
+     ],
+     "offset": [
+      0.0,
+      45.58333
+     ],
+     "note": "v along the run back to metric (8.333 per m) after the length scale; baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "clip": {
+    "start": "square",
+    "end": "mitre_inside",
+    "rule": "vertices at local x=0 move +z/scale_x, at x=1 move -z/scale_x (45-degree inside mitre)"
+   },
+   "uv_affine": {
+    "scale": [
+     1.0,
+     0.03
+    ],
+    "offset": [
+     0.0,
+     45.58333
+    ]
+   },
+   "layout_xy": [
+    5.47,
+    4.5
+   ]
+  },
+  {
+   "instance": "Base_E",
+   "asset": "Baseboard_100",
+   "position": [
+    5.5,
+    0.0,
+    -4.5
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    4.5,
+    1.0,
+    1.0
+   ],
+   "kind": "trim",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      4.5
+     ],
+     "offset": [
+      0.0,
+      37.5
+     ],
+     "note": "v along the run back to metric (8.333 per m) after the length scale; baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "clip": {
+    "start": "mitre_inside",
+    "end": "mitre_inside",
+    "rule": "vertices at local x=0 move +z/scale_x, at x=1 move -z/scale_x (45-degree inside mitre)"
+   },
+   "uv_affine": {
+    "scale": [
+     1.0,
+     4.5
+    ],
+    "offset": [
+     0.0,
+     37.5
+    ]
+   },
+   "layout_xy": [
+    5.5,
+    4.5
+   ]
+  },
+  {
+   "instance": "Base_W_1",
+   "asset": "Baseboard_100",
+   "position": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    0.2,
+    1.0,
+    1.0
+   ],
+   "kind": "trim",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      0.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "note": "v along the run back to metric (8.333 per m) after the length scale; baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "clip": {
+    "start": "mitre_inside",
+    "end": "square",
+    "rule": "vertices at local x=0 move +z/scale_x, at x=1 move -z/scale_x (45-degree inside mitre)"
+   },
+   "uv_affine": {
+    "scale": [
+     1.0,
+     0.2
+    ],
+    "offset": [
+     0.0,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "instance": "Base_W_2",
+   "asset": "Baseboard_100",
+   "position": [
+    0.0,
+    0.0,
+    -4.3
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    0.2,
+    1.0,
+    1.0
+   ],
+   "kind": "trim",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      0.2
+     ],
+     "offset": [
+      0.0,
+      35.83333
+     ],
+     "note": "v along the run back to metric (8.333 per m) after the length scale; baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "clip": {
+    "start": "square",
+    "end": "mitre_inside",
+    "rule": "vertices at local x=0 move +z/scale_x, at x=1 move -z/scale_x (45-degree inside mitre)"
+   },
+   "uv_affine": {
+    "scale": [
+     1.0,
+     0.2
+    ],
+    "offset": [
+     0.0,
+     35.83333
+    ]
+   },
+   "layout_xy": [
+    0.0,
+    4.3
+   ]
+  },
+  {
+   "instance": "Base_D_S1",
+   "asset": "Baseboard_100",
+   "position": [
+    4.23,
+    0.0,
+    -4.65
+   ],
+   "rotation_quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.73,
+    1.0,
+    1.0
+   ],
+   "kind": "trim",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      0.73
+     ],
+     "offset": [
+      0.0,
+      35.25
+     ],
+     "note": "v along the run back to metric (8.333 per m) after the length scale; baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "clip": {
+    "start": "square",
+    "end": "mitre_inside",
+    "rule": "vertices at local x=0 move +z/scale_x, at x=1 move -z/scale_x (45-degree inside mitre)"
+   },
+   "uv_affine": {
+    "scale": [
+     1.0,
+     0.73
+    ],
+    "offset": [
+     0.0,
+     35.25
+    ]
+   },
+   "layout_xy": [
+    4.23,
+    4.65
+   ]
+  },
+  {
+   "instance": "Base_D_S2",
+   "asset": "Baseboard_100",
+   "position": [
+    5.5,
+    0.0,
+    -4.65
+   ],
+   "rotation_quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.03,
+    1.0,
+    1.0
+   ],
+   "kind": "trim",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      0.03
+     ],
+     "offset": [
+      0.0,
+      45.83333
+     ],
+     "note": "v along the run back to metric (8.333 per m) after the length scale; baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "clip": {
+    "start": "mitre_inside",
+    "end": "square",
+    "rule": "vertices at local x=0 move +z/scale_x, at x=1 move -z/scale_x (45-degree inside mitre)"
+   },
+   "uv_affine": {
+    "scale": [
+     1.0,
+     0.03
+    ],
+    "offset": [
+     0.0,
+     45.83333
+    ]
+   },
+   "layout_xy": [
+    5.5,
+    4.65
+   ]
+  },
+  {
+   "instance": "Base_D_W",
+   "asset": "Baseboard_100",
+   "position": [
+    3.5,
+    0.0,
+    -4.65
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "kind": "trim",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      2.0
+     ],
+     "offset": [
+      0.0,
+      38.75
+     ],
+     "note": "v along the run back to metric (8.333 per m) after the length scale; baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "clip": {
+    "start": "mitre_inside",
+    "end": "mitre_inside",
+    "rule": "vertices at local x=0 move +z/scale_x, at x=1 move -z/scale_x (45-degree inside mitre)"
+   },
+   "uv_affine": {
+    "scale": [
+     1.0,
+     2.0
+    ],
+    "offset": [
+     0.0,
+     38.75
+    ]
+   },
+   "layout_xy": [
+    3.5,
+    4.65
+   ]
+  },
+  {
+   "instance": "Base_D_E",
+   "asset": "Baseboard_100",
+   "position": [
+    5.5,
+    0.0,
+    -6.65
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "kind": "trim",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      2.0
+     ],
+     "offset": [
+      0.0,
+      55.41667
+     ],
+     "note": "v along the run back to metric (8.333 per m) after the length scale; baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "clip": {
+    "start": "mitre_inside",
+    "end": "mitre_inside",
+    "rule": "vertices at local x=0 move +z/scale_x, at x=1 move -z/scale_x (45-degree inside mitre)"
+   },
+   "uv_affine": {
+    "scale": [
+     1.0,
+     2.0
+    ],
+    "offset": [
+     0.0,
+     55.41667
+    ]
+   },
+   "layout_xy": [
+    5.5,
+    6.65
+   ]
+  },
+  {
+   "instance": "Base_D_N",
+   "asset": "Baseboard_100",
+   "position": [
+    3.5,
+    0.0,
+    -6.65
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "kind": "trim",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      2.0
+     ],
+     "offset": [
+      0.0,
+      29.16667
+     ],
+     "note": "v along the run back to metric (8.333 per m) after the length scale; baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "clip": {
+    "start": "mitre_inside",
+    "end": "mitre_inside",
+    "rule": "vertices at local x=0 move +z/scale_x, at x=1 move -z/scale_x (45-degree inside mitre)"
+   },
+   "uv_affine": {
+    "scale": [
+     1.0,
+     2.0
+    ],
+    "offset": [
+     0.0,
+     29.16667
+    ]
+   },
+   "layout_xy": [
+    3.5,
+    6.65
+   ]
+  },
+  {
+   "instance": "Crown_S",
+   "asset": "Crown_100",
+   "position": [
+    5.5,
+    2.8,
+    -0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    5.5,
+    1.0,
+    1.0
+   ],
+   "kind": "trim",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      5.5
+     ],
+     "offset": [
+      0.0,
+      45.83333
+     ],
+     "note": "v along the run back to metric (8.333 per m) after the length scale; baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "clip": {
+    "start": "mitre_inside",
+    "end": "mitre_inside",
+    "rule": "vertices at local x=0 move +z/scale_x, at x=1 move -z/scale_x (45-degree inside mitre)"
+   },
+   "uv_affine": {
+    "scale": [
+     1.0,
+     5.5
+    ],
+    "offset": [
+     0.0,
+     45.83333
+    ]
+   },
+   "layout_xy": [
+    5.5,
+    0.0
+   ]
+  },
+  {
+   "instance": "Crown_N",
+   "asset": "Crown_100",
+   "position": [
+    0.0,
+    2.8,
+    -4.5
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    5.5,
+    1.0,
+    1.0
+   ],
+   "kind": "trim",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      5.5
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "note": "v along the run back to metric (8.333 per m) after the length scale; baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "clip": {
+    "start": "mitre_inside",
+    "end": "mitre_inside",
+    "rule": "vertices at local x=0 move +z/scale_x, at x=1 move -z/scale_x (45-degree inside mitre)"
+   },
+   "uv_affine": {
+    "scale": [
+     1.0,
+     5.5
+    ],
+    "offset": [
+     0.0,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    0.0,
+    4.5
+   ]
+  },
+  {
+   "instance": "Crown_E",
+   "asset": "Crown_100",
+   "position": [
+    5.5,
+    2.8,
+    -4.5
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    4.5,
+    1.0,
+    1.0
+   ],
+   "kind": "trim",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      4.5
+     ],
+     "offset": [
+      0.0,
+      37.5
+     ],
+     "note": "v along the run back to metric (8.333 per m) after the length scale; baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "clip": {
+    "start": "mitre_inside",
+    "end": "mitre_inside",
+    "rule": "vertices at local x=0 move +z/scale_x, at x=1 move -z/scale_x (45-degree inside mitre)"
+   },
+   "uv_affine": {
+    "scale": [
+     1.0,
+     4.5
+    ],
+    "offset": [
+     0.0,
+     37.5
+    ]
+   },
+   "layout_xy": [
+    5.5,
+    4.5
+   ]
+  },
+  {
+   "instance": "Crown_W_1",
+   "asset": "Crown_100",
+   "position": [
+    0.0,
+    2.8,
+    -0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    0.6,
+    1.0,
+    1.0
+   ],
+   "kind": "trim",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      0.6
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "note": "v along the run back to metric (8.333 per m) after the length scale; baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "clip": {
+    "start": "mitre_inside",
+    "end": "square",
+    "rule": "vertices at local x=0 move +z/scale_x, at x=1 move -z/scale_x (45-degree inside mitre)"
+   },
+   "uv_affine": {
+    "scale": [
+     1.0,
+     0.6
+    ],
+    "offset": [
+     0.0,
+     0.0
+    ]
+   },
+   "layout_xy": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "instance": "Crown_W_2",
+   "asset": "Crown_100",
+   "position": [
+    0.0,
+    2.8,
+    -2.3
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    2.2,
+    1.0,
+    1.0
+   ],
+   "kind": "trim",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      2.2
+     ],
+     "offset": [
+      0.0,
+      19.16667
+     ],
+     "note": "v along the run back to metric (8.333 per m) after the length scale; baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "clip": {
+    "start": "square",
+    "end": "mitre_inside",
+    "rule": "vertices at local x=0 move +z/scale_x, at x=1 move -z/scale_x (45-degree inside mitre)"
+   },
+   "uv_affine": {
+    "scale": [
+     1.0,
+     2.2
+    ],
+    "offset": [
+     0.0,
+     19.16667
+    ]
+   },
+   "layout_xy": [
+    0.0,
+    2.3
+   ]
+  },
+  {
+   "instance": "Crown_D_W",
+   "asset": "Crown_100",
+   "position": [
+    3.5,
+    2.8,
+    -4.65
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "kind": "trim",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      2.0
+     ],
+     "offset": [
+      0.0,
+      38.75
+     ],
+     "note": "v along the run back to metric (8.333 per m) after the length scale; baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "clip": {
+    "start": "mitre_inside",
+    "end": "mitre_inside",
+    "rule": "vertices at local x=0 move +z/scale_x, at x=1 move -z/scale_x (45-degree inside mitre)"
+   },
+   "uv_affine": {
+    "scale": [
+     1.0,
+     2.0
+    ],
+    "offset": [
+     0.0,
+     38.75
+    ]
+   },
+   "layout_xy": [
+    3.5,
+    4.65
+   ]
+  },
+  {
+   "instance": "Crown_D_E",
+   "asset": "Crown_100",
+   "position": [
+    5.5,
+    2.8,
+    -6.65
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "kind": "trim",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      2.0
+     ],
+     "offset": [
+      0.0,
+      55.41667
+     ],
+     "note": "v along the run back to metric (8.333 per m) after the length scale; baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "clip": {
+    "start": "mitre_inside",
+    "end": "mitre_inside",
+    "rule": "vertices at local x=0 move +z/scale_x, at x=1 move -z/scale_x (45-degree inside mitre)"
+   },
+   "uv_affine": {
+    "scale": [
+     1.0,
+     2.0
+    ],
+    "offset": [
+     0.0,
+     55.41667
+    ]
+   },
+   "layout_xy": [
+    5.5,
+    6.65
+   ]
+  },
+  {
+   "instance": "Crown_D_N",
+   "asset": "Crown_100",
+   "position": [
+    3.5,
+    2.8,
+    -6.65
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "kind": "trim",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      2.0
+     ],
+     "offset": [
+      0.0,
+      29.16667
+     ],
+     "note": "v along the run back to metric (8.333 per m) after the length scale; baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "clip": {
+    "start": "mitre_inside",
+    "end": "mitre_inside",
+    "rule": "vertices at local x=0 move +z/scale_x, at x=1 move -z/scale_x (45-degree inside mitre)"
+   },
+   "uv_affine": {
+    "scale": [
+     1.0,
+     2.0
+    ],
+    "offset": [
+     0.0,
+     29.16667
+    ]
+   },
+   "layout_xy": [
+    3.5,
+    6.65
+   ]
+  },
+  {
+   "instance": "Crown_D_S",
+   "asset": "Crown_100",
+   "position": [
+    5.5,
+    2.8,
+    -4.65
+   ],
+   "rotation_quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "kind": "trim",
+   "support": null,
+   "node_states": {},
+   "material_overrides": {
+    "uv_transform": {
+     "scale": [
+      1.0,
+      2.0
+     ],
+     "offset": [
+      0.0,
+      45.83333
+     ],
+     "note": "v along the run back to metric (8.333 per m) after the length scale; baked into LivingRoom_LOD0.glb"
+    }
+   },
+   "notes": "",
+   "clip": {
+    "start": "mitre_inside",
+    "end": "mitre_inside",
+    "rule": "vertices at local x=0 move +z/scale_x, at x=1 move -z/scale_x (45-degree inside mitre)"
+   },
+   "uv_affine": {
+    "scale": [
+     1.0,
+     2.0
+    ],
+    "offset": [
+     0.0,
+     45.83333
+    ]
+   },
+   "layout_xy": [
+    5.5,
+    4.65
+   ]
+  },
+  {
+   "instance": "Hearth",
+   "asset": "HearthBench",
+   "position": [
+    0.225,
+    0.0,
+    -1.4
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "architecture",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Layout 'hearth' box 0-0.45 x 0.2-2.6 (back on the west wall).",
+   "layout_xy": [
+    0.225,
+    1.4
+   ]
+  },
+  {
+   "instance": "FireplaceBreast",
+   "asset": "FireplaceBreast",
+   "position": [
+    0.15,
+    0.38,
+    -1.45
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "architecture",
+   "support": "Hearth",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Layout 'fire' box 0-0.3 x 0.6-2.3; back on the wall, sits on the hearth top (0.38), top at the ceiling.",
+   "layout_xy": [
+    0.15,
+    1.45
+   ]
+  },
+  {
+   "instance": "Fire_Grate",
+   "asset": "Fireplace_Grate_Logs",
+   "position": [
+    0.15,
+    0.55,
+    -1.45
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": "FireplaceBreast",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Breast transform x T(0, 0.17, 0).",
+   "group": "fire",
+   "layout_xy": [
+    0.15,
+    1.45
+   ]
+  },
+  {
+   "instance": "Fire_Flames",
+   "asset": "FireplaceFire",
+   "position": [
+    0.15,
+    0.55,
+    -1.45
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "fx",
+   "support": "FireplaceBreast",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Same origin as the grate; unlit flame cards + FireFlicker (wide 1200 lm spot into the room, shadows) + FireGlow (90 lm point lighting the firebox, no shadows); both in the 'fire' toggle.",
+   "group": "fire",
+   "layout_xy": [
+    0.15,
+    1.45
+   ]
+  },
+  {
+   "instance": "Fire_Screen",
+   "asset": "Fireplace_Screen",
+   "position": [
+    0.39,
+    0.37946,
+    -1.45
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": [
+    "Hearth"
+   ],
+   "node_states": {},
+   "material_overrides": {
+    "cast_shadow": false
+   },
+   "notes": "z = breast face (0.15) + 0.09 on the hearth ledge. Mesh must not cast shadows (castShadow off).",
+   "layout_xy": [
+    0.39,
+    1.45
+   ]
+  },
+  {
+   "instance": "Fire_ToolSet",
+   "asset": "Fireplace_ToolSet",
+   "position": [
+    0.225,
+    0.38,
+    -2.45
+   ],
+   "rotation_quat": [
+    0.0,
+    0.819152,
+    0.0,
+    0.5735764
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": [
+    "Hearth"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "On the north hearth wing.",
+   "layout_xy": [
+    0.225,
+    2.45
+   ]
+  },
+  {
+   "instance": "Firewood",
+   "asset": "Firewood_Basket",
+   "position": [
+    0.68,
+    0.0,
+    -2.45
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": [
+    "floor"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Floor, against the hearth front below the tool set, end grain toward the room.",
+   "layout_xy": [
+    0.68,
+    2.45
+   ]
+  },
+  {
+   "instance": "MediaBuiltin",
+   "asset": "MediaBuiltin",
+   "position": [
+    0.225,
+    0.0,
+    -3.475
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "furniture",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Layout 'builtin' 0-0.45 x 2.65-4.3; back panel on the wall, pulls proud to 0.475.",
+   "layout_xy": [
+    0.225,
+    3.475
+   ]
+  },
+  {
+   "instance": "TV",
+   "asset": "TV_Table_21",
+   "position": [
+    0.23,
+    0.625,
+    -3.475
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "electronics",
+   "support": "MediaBuiltin",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "REG offset (0, 0.625, 0.005) in MediaBuiltin space: on the niche deck, centred. Replaces the layout's 55-inch TV box.",
+   "layout_xy": [
+    0.23,
+    3.475
+   ]
+  },
+  {
+   "instance": "TV_ScreenOn",
+   "asset": "TV_Table_21_ScreenOn",
+   "position": [
+    0.23,
+    0.625,
+    -3.475
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "electronics",
+   "support": "TV",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Screen-on swap (toggle 'tv'); hidden by default.",
+   "group": "tv",
+   "default_visible": false,
+   "layout_xy": [
+    0.23,
+    3.475
+   ]
+  },
+  {
+   "instance": "RecordPlayer",
+   "asset": "RecordPlayer",
+   "position": [
+    0.255,
+    0.625,
+    -2.91
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "electronics",
+   "support": [
+    "MediaBuiltin"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "",
+   "layout_xy": [
+    0.255,
+    2.91
+   ]
+  },
+  {
+   "instance": "Receiver",
+   "asset": "HiFi_TubeReceiver",
+   "position": [
+    0.225,
+    0.625,
+    -4.04
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "electronics",
+   "support": [
+    "MediaBuiltin"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Over the niche cord hole (x 0.65, y 0.665).",
+   "group": "hifi",
+   "layout_xy": [
+    0.225,
+    4.04
+   ]
+  },
+  {
+   "instance": "RecordSleeve",
+   "asset": "RecordSleeve",
+   "position": [
+    0.03656,
+    0.78007,
+    -2.915
+   ],
+   "rotation_quat": [
+    0.4592291,
+    0.5376882,
+    -0.4592291,
+    0.5376882
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": [
+    "MediaBuiltin"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Standing on the niche deck, leaning on the V-grooved back panel behind the turntable.",
+   "layout_xy": [
+    0.0366,
+    2.915
+   ]
+  },
+  {
+   "instance": "Speaker_L",
+   "asset": "Speaker_Bookshelf",
+   "position": [
+    0.225,
+    2.2,
+    -2.855
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7547096,
+    0.0,
+    0.656059
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "electronics",
+   "support": [
+    "MediaBuiltin"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "On top of the built-in: the 0.302 m cabinet does not fit the 0.275 m shelf gaps (asset/carcass mismatch).",
+   "layout_xy": [
+    0.225,
+    2.855
+   ]
+  },
+  {
+   "instance": "Speaker_R",
+   "asset": "Speaker_Bookshelf",
+   "position": [
+    0.225,
+    2.2,
+    -4.095
+   ],
+   "rotation_quat": [
+    0.0,
+    0.656059,
+    0.0,
+    0.7547096
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "electronics",
+   "support": [
+    "MediaBuiltin"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "On top of the built-in: the 0.302 m cabinet does not fit the 0.275 m shelf gaps (asset/carcass mismatch).",
+   "layout_xy": [
+    0.225,
+    4.095
+   ]
+  },
+  {
+   "instance": "Books_Row75",
+   "asset": "BookRow_75",
+   "position": [
+    0.41,
+    1.6,
+    -3.055
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": [
+    "MediaBuiltin"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "",
+   "layout_xy": [
+    0.41,
+    3.055
+   ]
+  },
+  {
+   "instance": "Books_Row60",
+   "asset": "BookRow_60",
+   "position": [
+    0.41,
+    1.6,
+    -3.954
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": [
+    "MediaBuiltin"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "",
+   "layout_xy": [
+    0.41,
+    3.954
+   ]
+  },
+  {
+   "instance": "PictureFrame",
+   "asset": "PictureFrame_Tabletop",
+   "position": [
+    0.35,
+    1.6,
+    -3.56
+   ],
+   "rotation_quat": [
+    0.0,
+    0.6691306,
+    0.0,
+    0.7431448
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": [
+    "MediaBuiltin"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "",
+   "layout_xy": [
+    0.35,
+    3.56
+   ]
+  },
+  {
+   "instance": "Books_Stack",
+   "asset": "BookStack_3",
+   "position": [
+    0.245,
+    1.9,
+    -2.915
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7313537,
+    0.0,
+    0.6819984
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": [
+    "MediaBuiltin"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "",
+   "layout_xy": [
+    0.245,
+    2.915
+   ]
+  },
+  {
+   "instance": "Shelf2_Book_B",
+   "asset": "Book_B",
+   "position": [
+    0.405,
+    1.9,
+    -3.26
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": [
+    "MediaBuiltin"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "",
+   "layout_xy": [
+    0.405,
+    3.26
+   ]
+  },
+  {
+   "instance": "Shelf2_Book_A",
+   "asset": "Book_A",
+   "position": [
+    0.405,
+    1.9,
+    -3.292
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": [
+    "MediaBuiltin"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "",
+   "layout_xy": [
+    0.405,
+    3.292
+   ]
+  },
+  {
+   "instance": "Shelf2_Book_C",
+   "asset": "Book_C",
+   "position": [
+    0.405,
+    1.9,
+    -3.316
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": [
+    "MediaBuiltin"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "",
+   "layout_xy": [
+    0.405,
+    3.316
+   ]
+  },
+  {
+   "instance": "Throw_Folded",
+   "asset": "Throw_Folded",
+   "position": [
+    0.21,
+    1.9,
+    -3.975
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "soft",
+   "support": [
+    "MediaBuiltin"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Folded on the top shelf (0.42 deep): the only flat support that takes its 0.53 x 0.42 footprint.",
+   "layout_xy": [
+    0.21,
+    3.975
+   ]
+  },
+  {
+   "instance": "Rug",
+   "asset": "Rug_9x12",
+   "position": [
+    2.37,
+    0.0,
+    -1.98
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "soft",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Layout 'rug' 1.0-3.74 x 0.42-4.08, moved -0.27 m in y with the conversation group (north walkway).",
+   "layout_xy": [
+    2.37,
+    1.98
+   ]
+  },
+  {
+   "instance": "CoffeeTable",
+   "asset": "CoffeeTable",
+   "position": [
+    2.425,
+    0.01301,
+    -1.98
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "furniture",
+   "support": [
+    "Rug"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Layout 'coffee' moved -0.27 m in y; long axis north-south, under the pendant.",
+   "layout_xy": [
+    2.425,
+    1.98
+   ]
+  },
+  {
+   "instance": "Sofa",
+   "asset": "Sofa_3Seat",
+   "position": [
+    3.65,
+    0.0,
+    -2.25
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "furniture",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Layout 'sofa' 3.2-4.1 x 1.15-3.35 facing west; front legs stand in the rug pile (soft covering).",
+   "layout_xy": [
+    3.65,
+    2.25
+   ]
+  },
+  {
+   "instance": "Console",
+   "asset": "ConsoleTable",
+   "position": [
+    4.295,
+    0.0,
+    -2.25
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "furniture",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Layout 'console' 4.12-4.47; drawers face the hall path (east), back 2 cm off the sofa back.",
+   "layout_xy": [
+    4.295,
+    2.25
+   ]
+  },
+  {
+   "instance": "ChairA",
+   "asset": "LoungeChair",
+   "position": [
+    2.17,
+    0.01263,
+    -3.36
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "furniture",
+   "support": [
+    "Rug"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "",
+   "layout_xy": [
+    2.17,
+    3.36
+   ]
+  },
+  {
+   "instance": "ChairB",
+   "asset": "LoungeChair",
+   "position": [
+    2.17,
+    0.01299,
+    -0.61
+   ],
+   "rotation_quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "furniture",
+   "support": [
+    "Rug"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "",
+   "layout_xy": [
+    2.17,
+    0.61
+   ]
+  },
+  {
+   "instance": "SideTable",
+   "asset": "SideTable",
+   "position": [
+    3.5,
+    0.01331,
+    -0.8
+   ],
+   "rotation_quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "furniture",
+   "support": [
+    "Rug"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "All three feet on the rug pile.",
+   "layout_xy": [
+    3.5,
+    0.8
+   ]
+  },
+  {
+   "instance": "ReadingLamp",
+   "asset": "ReadingFloorLamp",
+   "position": [
+    2.85,
+    0.01205,
+    -3.55
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.6045227,
+    0.0,
+    0.7965879
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "lighting",
+   "support": [
+    "Rug"
+   ],
+   "node_states": {
+    "Cord": {
+     "visible": false
+    }
+   },
+   "material_overrides": {},
+   "notes": "Beside chair A (its right hand), crook arm over the chair; authored cord hidden, room cord dressed to the north outlet.",
+   "group": "lamps",
+   "layout_xy": [
+    2.85,
+    3.55
+   ]
+  },
+  {
+   "instance": "RubberPlant",
+   "asset": "RubberPlant_Stand",
+   "position": [
+    0.78,
+    0.0,
+    -4.12
+   ],
+   "rotation_quat": [
+    0.0,
+    0.1736482,
+    0.0,
+    0.9848078
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "decor",
+   "support": [
+    "floor"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "At the layout 'plant' spot (fiddle-leaf fig is out: 2010s).",
+   "layout_xy": [
+    0.78,
+    4.12
+   ]
+  },
+  {
+   "instance": "GalleryWall",
+   "asset": "GalleryWall",
+   "position": [
+    5.5,
+    0.0,
+    -2.275
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "decor",
+   "support": "wall",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "East wall over the console line, group centred on the sofa (y 2.25).",
+   "layout_xy": [
+    5.5,
+    2.275
+   ]
+  },
+  {
+   "instance": "Pendant",
+   "asset": "SputnikPendant",
+   "position": [
+    2.42,
+    2.8,
+    -1.98
+   ],
+   "rotation_quat": [
+    0.0,
+    0.1305262,
+    0.0,
+    0.9914449
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "lighting",
+   "support": "ceiling",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Hung from the ceiling over the coffee table centre (layout point 2.42, 2.25 moved -0.27 m with the group); bottom at 2.13 m.",
+   "group": "lamps",
+   "layout_xy": [
+    2.42,
+    1.98
+   ]
+  },
+  {
+   "instance": "Lamp_Console_S",
+   "asset": "TableLamp_Ochre",
+   "position": [
+    4.295,
+    0.72,
+    -1.75
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "lighting",
+   "support": [
+    "Console"
+   ],
+   "node_states": {
+    "Cord": {
+     "visible": false
+    }
+   },
+   "material_overrides": {},
+   "notes": "Console lamp; back (cord exit) toward the sofa.",
+   "group": "lamps",
+   "layout_xy": [
+    4.295,
+    1.75
+   ]
+  },
+  {
+   "instance": "Lamp_Console_N",
+   "asset": "TableLamp_Ochre",
+   "position": [
+    4.295,
+    0.72,
+    -2.75
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "lighting",
+   "support": [
+    "Console"
+   ],
+   "node_states": {
+    "Cord": {
+     "visible": false
+    }
+   },
+   "material_overrides": {},
+   "notes": "Console lamp; back (cord exit) toward the sofa.",
+   "group": "lamps",
+   "layout_xy": [
+    4.295,
+    2.75
+   ]
+  },
+  {
+   "instance": "Lamp_Side",
+   "asset": "TableLamp_Teal",
+   "position": [
+    3.5,
+    0.59331,
+    -0.8
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.9972303,
+    0.0,
+    0.0743762
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "lighting",
+   "support": [
+    "SideTable"
+   ],
+   "node_states": {
+    "Cord": {
+     "visible": false
+    }
+   },
+   "material_overrides": {},
+   "notes": "Side table lamp; cord exits toward the south outlet.",
+   "group": "lamps",
+   "layout_xy": [
+    3.5,
+    0.8
+   ]
+  },
+  {
+   "instance": "Throw_Draped",
+   "asset": "Throw_Draped_SofaArm",
+   "position": [
+    3.65,
+    0.001,
+    -2.25
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "soft",
+   "support": [
+    "Sofa"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Authored in sofa space: placed with the sofa transform (south arm), then lifted off the arm (asset sits 1.0 mm inside it).",
+   "layout_xy": [
+    3.65,
+    2.25
+   ]
+  },
+  {
+   "instance": "Pillow_Sofa_N",
+   "asset": "Pillow_Square_Mustard",
+   "position": [
+    3.70127,
+    0.6005,
+    -2.99
+   ],
+   "rotation_quat": [
+    -0.091976,
+    -0.6511689,
+    -0.0799535,
+    0.7490841
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "soft",
+   "support": [
+    "Sofa"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "",
+   "layout_xy": [
+    3.7013,
+    2.99
+   ]
+  },
+  {
+   "instance": "Pillow_Sofa_S",
+   "asset": "Pillow_Square_Rust",
+   "position": [
+    3.6711,
+    0.54972,
+    -1.79
+   ],
+   "rotation_quat": [
+    -0.0950101,
+    -0.7576301,
+    -0.1132286,
+    0.6357271
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "soft",
+   "support": [
+    "Sofa"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "",
+   "layout_xy": [
+    3.6711,
+    1.79
+   ]
+  },
+  {
+   "instance": "Pillow_ChairA",
+   "asset": "Pillow_Lumbar_Oat",
+   "position": [
+    2.17,
+    0.52206,
+    -3.47578
+   ],
+   "rotation_quat": [
+    -0.1562201,
+    0.0516916,
+    0.0081871,
+    0.9863347
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "soft",
+   "support": [
+    "ChairA"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "",
+   "layout_xy": [
+    2.17,
+    3.4758
+   ]
+  },
+  {
+   "instance": "Pillow_ChairB",
+   "asset": "Pillow_Lumbar_Oat",
+   "position": [
+    2.17,
+    0.52271,
+    -0.50017
+   ],
+   "rotation_quat": [
+    -0.0075744,
+    0.9838704,
+    0.1734829,
+    0.0429567
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "soft",
+   "support": [
+    "ChairB"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "",
+   "layout_xy": [
+    2.17,
+    0.5002
+   ]
+  },
+  {
+   "instance": "Curtains_S",
+   "asset": "Curtains_220",
+   "position": [
+    3.15,
+    0.0,
+    0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "soft",
+   "support": "wall",
+   "node_states": {
+    "Panel_L": {
+     "scale": [
+      0.45,
+      1,
+      1
+     ]
+    },
+    "Panel_R": {
+     "scale": [
+      0.45,
+      1,
+      1
+     ]
+    }
+   },
+   "material_overrides": {},
+   "notes": "Origin = Window_220 origin. Panels drawn open, sheers closed by default.",
+   "group": "curtains",
+   "layout_xy": [
+    3.15,
+    -0.0
+   ]
+  },
+  {
+   "instance": "Curtains_N",
+   "asset": "Curtains_180",
+   "position": [
+    1.2,
+    0.0,
+    -4.5
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "soft",
+   "support": "wall",
+   "node_states": {
+    "Panel_L": {
+     "scale": [
+      0.45,
+      1,
+      1
+     ]
+    },
+    "Panel_R": {
+     "scale": [
+      0.45,
+      1,
+      1
+     ]
+    }
+   },
+   "material_overrides": {},
+   "notes": "Origin = Window_180 origin.",
+   "group": "curtains",
+   "layout_xy": [
+    1.2,
+    4.5
+   ]
+  },
+  {
+   "instance": "Tray",
+   "asset": "Tray_Walnut",
+   "position": [
+    2.455,
+    0.41301,
+    -1.66
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7313537,
+    0.0,
+    0.6819984
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": [
+    "CoffeeTable"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "",
+   "layout_xy": [
+    2.455,
+    1.66
+   ]
+  },
+  {
+   "instance": "Mug_Coffee",
+   "asset": "Mug_Coffee",
+   "position": [
+    2.5,
+    0.42451,
+    -1.56
+   ],
+   "rotation_quat": [
+    0.0,
+    0.6087614,
+    0.0,
+    0.7933533
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": [
+    "Tray"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "In the tray, handle toward the sofa.",
+   "layout_xy": [
+    2.5,
+    1.56
+   ]
+  },
+  {
+   "instance": "Coasters",
+   "asset": "Coasters_Set",
+   "position": [
+    2.38,
+    0.42451,
+    -1.76
+   ],
+   "rotation_quat": [
+    0.0,
+    0.258819,
+    0.0,
+    0.9659258
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": [
+    "Tray"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "",
+   "layout_xy": [
+    2.38,
+    1.76
+   ]
+  },
+  {
+   "instance": "Bowl",
+   "asset": "Bowl",
+   "position": [
+    2.41,
+    0.41301,
+    -2.35
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": [
+    "CoffeeTable"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "",
+   "layout_xy": [
+    2.41,
+    2.35
+   ]
+  },
+  {
+   "instance": "Magazine",
+   "asset": "Magazine",
+   "position": [
+    2.6,
+    0.41301,
+    -2.03
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.6293204,
+    0.0,
+    0.777146
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": [
+    "CoffeeTable"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Near the sofa edge, slightly askew.",
+   "layout_xy": [
+    2.6,
+    2.03
+   ]
+  },
+  {
+   "instance": "Remote",
+   "asset": "Remote",
+   "position": [
+    2.27,
+    0.41301,
+    -2.06
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.7547096,
+    0.0,
+    0.656059
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": [
+    "CoffeeTable"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Sound-port end toward the TV.",
+   "layout_xy": [
+    2.27,
+    2.06
+   ]
+  },
+  {
+   "instance": "BudVase",
+   "asset": "BudVase",
+   "position": [
+    4.3,
+    0.72,
+    -2.4
+   ],
+   "rotation_quat": [
+    0.0,
+    0.1736482,
+    0.0,
+    0.9848078
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": [
+    "Console"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Console centre, stems up (42 cm).",
+   "layout_xy": [
+    4.3,
+    2.4
+   ]
+  },
+  {
+   "instance": "Candle",
+   "asset": "Candle",
+   "position": [
+    4.3,
+    0.72,
+    -2.1
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": [
+    "Console"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "",
+   "group": "fire",
+   "layout_xy": [
+    4.3,
+    2.1
+   ]
+  },
+  {
+   "instance": "Mug_Empty",
+   "asset": "Mug_Empty",
+   "position": [
+    3.372,
+    0.59331,
+    -0.936
+   ],
+   "rotation_quat": [
+    0.0,
+    0.9396926,
+    0.0,
+    0.3420201
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": [
+    "SideTable"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Side table, beside the lamp.",
+   "layout_xy": [
+    3.372,
+    0.936
+   ]
+  },
+  {
+   "instance": "Book_SideShelf",
+   "asset": "Book_D",
+   "position": [
+    3.32873,
+    0.24631,
+    -0.83602
+   ],
+   "rotation_quat": [
+    0.6903455,
+    0.6903455,
+    -0.1530459,
+    -0.1530459
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": [
+    "SideTable"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Lying on the side table's lower shelf.",
+   "layout_xy": [
+    3.3287,
+    0.836
+   ]
+  },
+  {
+   "instance": "LightSwitch_S",
+   "asset": "LightSwitch",
+   "position": [
+    4.13,
+    0.0,
+    -0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "device",
+   "support": "wall",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "1.20 m, latch side of the in-swinging door (door hinges east). Switched-leg for the pendant.",
+   "layout_xy": [
+    4.13,
+    0.0
+   ]
+  },
+  {
+   "instance": "Outlet_S",
+   "asset": "Outlet",
+   "position": [
+    3.62,
+    0.0,
+    -0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "device",
+   "support": "wall",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "South wall behind the side table: console lamp S (top) + side-table lamp (bottom).",
+   "layout_xy": [
+    3.62,
+    0.0
+   ]
+  },
+  {
+   "instance": "Outlet_S2",
+   "asset": "Outlet",
+   "position": [
+    3.4,
+    0.0,
+    -0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "device",
+   "support": "wall",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "South wall behind the side table: console lamp N (top) + reading lamp (bottom).",
+   "layout_xy": [
+    3.4,
+    0.0
+   ]
+  },
+  {
+   "instance": "Outlet_N",
+   "asset": "Outlet",
+   "position": [
+    3.95,
+    0.0,
+    -4.5
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "device",
+   "support": "wall",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "North wall west of the cased opening: free (vacuum cleaner / radio).",
+   "layout_xy": [
+    3.95,
+    4.5
+   ]
+  },
+  {
+   "instance": "Outlet_W",
+   "asset": "Outlet",
+   "position": [
+    0.0,
+    0.0,
+    -4.4
+   ],
+   "rotation_quat": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "device",
+   "support": "wall",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "West wall beside the built-in: free (TV / hi-fi are wired inside the cabinet).",
+   "layout_xy": [
+    0.0,
+    4.4
+   ]
+  },
+  {
+   "instance": "Thermostat",
+   "asset": "Thermostat",
+   "position": [
+    5.5,
+    0.0,
+    -3.75
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "device",
+   "support": "wall",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Interior (east) wall, centre 1.50 m, clear of the gallery and the door swing.",
+   "layout_xy": [
+    5.5,
+    3.75
+   ]
+  },
+  {
+   "instance": "HVAC_Register",
+   "asset": "HVAC_Register",
+   "position": [
+    5.5,
+    0.0,
+    -0.75
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "device",
+   "support": "wall",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "High sidewall supply, centre 2.30 m, above the open door (leaf top 2.178).",
+   "layout_xy": [
+    5.5,
+    0.75
+   ]
+  },
+  {
+   "instance": "CatBowl",
+   "asset": "CatBowl",
+   "position": [
+    5.4,
+    0.0,
+    -4.3
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.3826834,
+    0.0,
+    0.9238795
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": "floor",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Pet corner beside the cased opening, against the east wall, out of the hall path.",
+   "group": "cat",
+   "layout_xy": [
+    5.4,
+    4.3
+   ]
+  },
+  {
+   "instance": "Cat_CatKibble_100",
+   "asset": "CatKibble_100",
+   "position": [
+    5.4,
+    0.0,
+    -4.3
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.3826834,
+    0.0,
+    0.9238795
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": "CatBowl",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Fill state at the CatBowl transform (toggle 'cat').",
+   "lod_link": "CatBowl",
+   "group": "cat",
+   "default_visible": false,
+   "layout_xy": [
+    5.4,
+    4.3
+   ]
+  },
+  {
+   "instance": "Cat_CatKibble_80",
+   "asset": "CatKibble_80",
+   "position": [
+    5.4,
+    0.0,
+    -4.3
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.3826834,
+    0.0,
+    0.9238795
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": "CatBowl",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Fill state at the CatBowl transform (toggle 'cat').",
+   "lod_link": "CatBowl",
+   "group": "cat",
+   "default_visible": false,
+   "layout_xy": [
+    5.4,
+    4.3
+   ]
+  },
+  {
+   "instance": "Cat_CatKibble_60",
+   "asset": "CatKibble_60",
+   "position": [
+    5.4,
+    0.0,
+    -4.3
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.3826834,
+    0.0,
+    0.9238795
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": "CatBowl",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Fill state at the CatBowl transform (toggle 'cat').",
+   "lod_link": "CatBowl",
+   "group": "cat",
+   "layout_xy": [
+    5.4,
+    4.3
+   ]
+  },
+  {
+   "instance": "Cat_CatKibble_40",
+   "asset": "CatKibble_40",
+   "position": [
+    5.4,
+    0.0,
+    -4.3
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.3826834,
+    0.0,
+    0.9238795
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": "CatBowl",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Fill state at the CatBowl transform (toggle 'cat').",
+   "lod_link": "CatBowl",
+   "group": "cat",
+   "default_visible": false,
+   "layout_xy": [
+    5.4,
+    4.3
+   ]
+  },
+  {
+   "instance": "Cat_CatKibble_20",
+   "asset": "CatKibble_20",
+   "position": [
+    5.4,
+    0.0,
+    -4.3
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.3826834,
+    0.0,
+    0.9238795
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": "CatBowl",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Fill state at the CatBowl transform (toggle 'cat').",
+   "lod_link": "CatBowl",
+   "group": "cat",
+   "default_visible": false,
+   "layout_xy": [
+    5.4,
+    4.3
+   ]
+  },
+  {
+   "instance": "Cat_CatKibble_Crumbs",
+   "asset": "CatKibble_Crumbs",
+   "position": [
+    5.4,
+    0.0,
+    -4.3
+   ],
+   "rotation_quat": [
+    0.0,
+    -0.3826834,
+    0.0,
+    0.9238795
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "prop",
+   "support": "CatBowl",
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Fill state at the CatBowl transform (toggle 'cat').",
+   "lod_link": "CatBowl",
+   "group": "cat",
+   "default_visible": false,
+   "layout_xy": [
+    5.4,
+    4.3
+   ]
+  },
+  {
+   "instance": "Room_Cords",
+   "asset": "Room_Cords",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "kind": "dressing",
+   "support": [
+    "floor",
+    "Rug"
+   ],
+   "node_states": {},
+   "material_overrides": {},
+   "notes": "Room-dressed lamp cords (18 AWG brown rubber zip cord) and molded two-prong plugs seated in the outlets; replaces the kit's hidden Cord nodes.",
+   "layout_xy": [
+    0.0,
+    -0.0
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "name": "Fire_Flames/FireFlicker",
+   "instance": "Fire_Flames",
+   "asset": "FireplaceFire",
+   "type": "spot",
+   "position": [
+    0.26,
+    0.91,
+    -1.45
+   ],
+   "color": [
+    1.0,
+    0.234,
+    0.0
+   ],
+   "intensity_cd": 95.493,
+   "lumens": 1200,
+   "range": 6.0,
+   "shadows": true,
+   "kelvin": 1900,
+   "parent_node": null,
+   "source_radius_m": 0.18,
+   "flicker": {
+    "amp": 0.22,
+    "hz": [
+     4.0,
+     9.0
+    ],
+    "pos_jitter_m": 0.02
+   },
+   "shadow_near_m": null,
+   "direction": [
+    0.9806,
+    -0.1959,
+    0.0
+   ],
+   "inner_cone_rad": 0.7853981633974483,
+   "outer_cone_rad": 1.3962634015954636,
+   "rotation_quat": [
+    -0.7036723552530039,
+    0.0696075890452361,
+    0.7036723552530038,
+    0.06960758904523612
+   ],
+   "group": "fire",
+   "default_on": true
+  },
+  {
+   "name": "Fire_Flames/FireGlow",
+   "instance": "Fire_Flames",
+   "asset": "FireplaceFire",
+   "type": "point",
+   "position": [
+    0.18,
+    0.88,
+    -1.45
+   ],
+   "color": [
+    1.0,
+    0.234,
+    0.0
+   ],
+   "intensity_cd": 7.162,
+   "lumens": 90,
+   "range": 1.2,
+   "shadows": false,
+   "kelvin": 1900,
+   "parent_node": null,
+   "source_radius_m": 0.15,
+   "flicker": {
+    "amp": 0.22,
+    "hz": [
+     4.0,
+     9.0
+    ],
+    "pos_jitter_m": 0.02
+   },
+   "shadow_near_m": null,
+   "rotation_quat": [
+    0.0,
+    0.7071067811865475,
+    0.0,
+    0.7071067811865476
+   ],
+   "group": "fire",
+   "default_on": true
+  },
+  {
+   "name": "MediaBuiltin/Lamp_Niche",
+   "instance": "MediaBuiltin",
+   "asset": "MediaBuiltin",
+   "type": "spot",
+   "position": [
+    0.325,
+    1.541,
+    -3.475
+   ],
+   "color": [
+    1.0,
+    0.72,
+    0.42
+   ],
+   "intensity_cd": 15.915,
+   "lumens": 200,
+   "range": 1.6,
+   "shadows": false,
+   "kelvin": null,
+   "parent_node": null,
+   "source_radius_m": null,
+   "flicker": null,
+   "shadow_near_m": null,
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "inner_cone_rad": 0.4363323129985824,
+   "outer_cone_rad": 0.9599310885968813,
+   "rotation_quat": [
+    -0.5000001547243804,
+    0.4999998452755718,
+    0.5000001547243803,
+    0.4999998452755719
+   ],
+   "group": "lamps",
+   "default_on": true
+  },
+  {
+   "name": "MediaBuiltin/Lamp_Shelf1",
+   "instance": "MediaBuiltin",
+   "asset": "MediaBuiltin",
+   "type": "spot",
+   "position": [
+    0.325,
+    1.841,
+    -3.475
+   ],
+   "color": [
+    1.0,
+    0.72,
+    0.42
+   ],
+   "intensity_cd": 15.915,
+   "lumens": 200,
+   "range": 1.6,
+   "shadows": false,
+   "kelvin": null,
+   "parent_node": null,
+   "source_radius_m": null,
+   "flicker": null,
+   "shadow_near_m": null,
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "inner_cone_rad": 0.4363323129985824,
+   "outer_cone_rad": 0.9599310885968813,
+   "rotation_quat": [
+    -0.5000001547243804,
+    0.4999998452755718,
+    0.5000001547243803,
+    0.4999998452755719
+   ],
+   "group": "lamps",
+   "default_on": true
+  },
+  {
+   "name": "MediaBuiltin/Lamp_Shelf2",
+   "instance": "MediaBuiltin",
+   "asset": "MediaBuiltin",
+   "type": "spot",
+   "position": [
+    0.325,
+    2.141,
+    -3.475
+   ],
+   "color": [
+    1.0,
+    0.72,
+    0.42
+   ],
+   "intensity_cd": 15.915,
+   "lumens": 200,
+   "range": 1.6,
+   "shadows": false,
+   "kelvin": null,
+   "parent_node": null,
+   "source_radius_m": null,
+   "flicker": null,
+   "shadow_near_m": null,
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "inner_cone_rad": 0.4363323129985824,
+   "outer_cone_rad": 0.9599310885968813,
+   "rotation_quat": [
+    -0.5000001547243804,
+    0.4999998452755718,
+    0.5000001547243803,
+    0.4999998452755719
+   ],
+   "group": "lamps",
+   "default_on": true
+  },
+  {
+   "name": "TV_ScreenOn/TV_CRT_Glow",
+   "instance": "TV_ScreenOn",
+   "asset": "TV_Table_21_ScreenOn",
+   "type": "point",
+   "position": [
+    0.676,
+    0.892,
+    -3.43
+   ],
+   "color": [
+    0.74,
+    0.84,
+    1.0
+   ],
+   "intensity_cd": 6.366,
+   "lumens": 80,
+   "range": 3.0,
+   "shadows": false,
+   "kelvin": null,
+   "parent_node": "Screen",
+   "source_radius_m": null,
+   "flicker": {
+    "hz": [
+     0.3,
+     4.0
+    ],
+    "depth": 0.25
+   },
+   "shadow_near_m": null,
+   "rotation_quat": [
+    0.0,
+    0.7071067811865475,
+    0.0,
+    0.7071067811865476
+   ],
+   "group": "tv",
+   "default_on": false
+  },
+  {
+   "name": "Receiver/Receiver_DialLamp",
+   "instance": "Receiver",
+   "asset": "HiFi_TubeReceiver",
+   "type": "point",
+   "position": [
+    0.423,
+    0.713,
+    -4.04
+   ],
+   "color": [
+    1.0,
+    0.7,
+    0.4
+   ],
+   "intensity_cd": 1.592,
+   "lumens": 20,
+   "range": 1.5,
+   "shadows": false,
+   "kelvin": null,
+   "parent_node": "DialLamp",
+   "source_radius_m": null,
+   "flicker": null,
+   "shadow_near_m": null,
+   "rotation_quat": [
+    0.0,
+    0.7071067811865475,
+    0.0,
+    0.7071067811865476
+   ],
+   "group": "hifi",
+   "default_on": true
+  },
+  {
+   "name": "ReadingLamp/ReadingLampSpot",
+   "instance": "ReadingLamp",
+   "asset": "ReadingFloorLamp",
+   "type": "spot",
+   "position": [
+    2.5996,
+    1.412,
+    -3.48
+   ],
+   "color": [
+    1.0,
+    0.3926,
+    0.0948
+   ],
+   "intensity_cd": 63.662,
+   "lumens": 800,
+   "range": 7.0,
+   "shadows": true,
+   "kelvin": 2700,
+   "parent_node": "Bulb",
+   "source_radius_m": 0.03,
+   "flicker": null,
+   "shadow_near_m": null,
+   "direction": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "inner_cone_rad": 0.6108652381980153,
+   "outer_cone_rad": 1.0471975511965976,
+   "rotation_quat": [
+    -0.5632728739917079,
+    -0.42746198977125427,
+    -0.42746225432654306,
+    0.5632725253835762
+   ],
+   "group": "lamps",
+   "default_on": true
+  },
+  {
+   "name": "Pendant/SputnikHub",
+   "instance": "Pendant",
+   "asset": "SputnikPendant",
+   "type": "point",
+   "position": [
+    2.42,
+    2.38,
+    -1.98
+   ],
+   "color": [
+    1.0,
+    0.3926,
+    0.0948
+   ],
+   "intensity_cd": 127.324,
+   "lumens": 1600,
+   "range": 9.0,
+   "shadows": true,
+   "kelvin": 2700,
+   "parent_node": "Bulb",
+   "source_radius_m": 0.3,
+   "flicker": null,
+   "shadow_near_m": 0.4,
+   "rotation_quat": [
+    0.0,
+    0.1305261922200516,
+    0.0,
+    0.9914448613738105
+   ],
+   "group": "lamps",
+   "default_on": true
+  },
+  {
+   "name": "Lamp_Console_S/TableLampBulb",
+   "instance": "Lamp_Console_S",
+   "asset": "TableLamp_Ochre",
+   "type": "point",
+   "position": [
+    4.295,
+    1.25,
+    -1.75
+   ],
+   "color": [
+    1.0,
+    0.3926,
+    0.0948
+   ],
+   "intensity_cd": 35.81,
+   "lumens": 450,
+   "range": 5.0,
+   "shadows": false,
+   "kelvin": 2700,
+   "parent_node": "Bulb",
+   "source_radius_m": 0.03,
+   "flicker": null,
+   "shadow_near_m": null,
+   "rotation_quat": [
+    0.0,
+    0.7071067811865475,
+    0.0,
+    0.7071067811865476
+   ],
+   "group": "lamps",
+   "default_on": true
+  },
+  {
+   "name": "Lamp_Console_N/TableLampBulb",
+   "instance": "Lamp_Console_N",
+   "asset": "TableLamp_Ochre",
+   "type": "point",
+   "position": [
+    4.295,
+    1.25,
+    -2.75
+   ],
+   "color": [
+    1.0,
+    0.3926,
+    0.0948
+   ],
+   "intensity_cd": 35.81,
+   "lumens": 450,
+   "range": 5.0,
+   "shadows": false,
+   "kelvin": 2700,
+   "parent_node": "Bulb",
+   "source_radius_m": 0.03,
+   "flicker": null,
+   "shadow_near_m": null,
+   "rotation_quat": [
+    0.0,
+    0.7071067811865475,
+    0.0,
+    0.7071067811865476
+   ],
+   "group": "lamps",
+   "default_on": true
+  },
+  {
+   "name": "Lamp_Side/TableLampBulb",
+   "instance": "Lamp_Side",
+   "asset": "TableLamp_Teal",
+   "type": "point",
+   "position": [
+    3.5,
+    1.1233,
+    -0.8
+   ],
+   "color": [
+    1.0,
+    0.3926,
+    0.0948
+   ],
+   "intensity_cd": 35.81,
+   "lumens": 450,
+   "range": 5.0,
+   "shadows": false,
+   "kelvin": 2700,
+   "parent_node": "Bulb",
+   "source_radius_m": 0.03,
+   "flicker": null,
+   "shadow_near_m": null,
+   "rotation_quat": [
+    -0.0,
+    -0.9972302524663744,
+    -0.0,
+    0.07437622984429393
+   ],
+   "group": "lamps",
+   "default_on": true
+  },
+  {
+   "name": "Candle/CandleFlame",
+   "instance": "Candle",
+   "asset": "Candle",
+   "type": "point",
+   "position": [
+    4.3,
+    0.906,
+    -2.1
+   ],
+   "color": [
+    1.0,
+    0.58,
+    0.24
+   ],
+   "intensity_cd": 0.955,
+   "lumens": 12,
+   "range": 3.0,
+   "shadows": false,
+   "kelvin": null,
+   "parent_node": "Flame",
+   "source_radius_m": null,
+   "flicker": null,
+   "shadow_near_m": null,
+   "rotation_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "group": "fire",
+   "default_on": true
+  },
+  {
+   "name": "Daylight_Window_S",
+   "instance": null,
+   "asset": null,
+   "type": "rect_area",
+   "position": [
+    1.9,
+    1.4,
+    -0.05
+   ],
+   "width": 2.1,
+   "height": 1.5,
+   "normal": [
+    0,
+    0,
+    -1.0
+   ],
+   "color": [
+    1.0,
+    0.95,
+    0.86
+   ],
+   "luminance_nits": 1400,
+   "lumens": null,
+   "shadows": false,
+   "group": "daylight",
+   "note": "sky/sun light entering through the glazing (south brighter); runtime area light or baked",
+   "default_on": false
+  },
+  {
+   "name": "Daylight_Window_N",
+   "instance": null,
+   "asset": null,
+   "type": "rect_area",
+   "position": [
+    2.2,
+    1.4,
+    -4.45
+   ],
+   "width": 1.7,
+   "height": 1.5,
+   "normal": [
+    0,
+    0,
+    1.0
+   ],
+   "color": [
+    0.86,
+    0.92,
+    1.0
+   ],
+   "luminance_nits": 900,
+   "lumens": null,
+   "shadows": false,
+   "group": "daylight",
+   "note": "sky/sun light entering through the glazing (south brighter); runtime area light or baked",
+   "default_on": false
+  },
+  {
+   "name": "Daylight_Sun",
+   "instance": null,
+   "asset": null,
+   "type": "directional",
+   "direction": [
+    0.2695,
+    -0.6157,
+    -0.7405
+   ],
+   "position": [
+    -0.4842,
+    7.3879,
+    5.4859
+   ],
+   "rotation_quat": [
+    -0.320622042643284,
+    -0.16418757760305305,
+    -0.056534316727870945,
+    0.9311540238672668
+   ],
+   "color": [
+    1.0,
+    0.95,
+    0.88
+   ],
+   "illuminance_lux": 2000.0,
+   "lumens": null,
+   "shadows": true,
+   "shadow_softness": "PCF soft, ~2 cm penumbra",
+   "group": "daylight",
+   "note": "direct sun through the south glazing (azimuth 200.0 deg, elevation 38.0 deg); illuminance kept below real 1e5 lux so the room exposure still holds the sun patch",
+   "default_on": false
+  },
+  {
+   "name": "Daylight_Dining_Spill",
+   "instance": null,
+   "asset": null,
+   "type": "point",
+   "position": [
+    4.5,
+    2.2,
+    -5.7
+   ],
+   "color": [
+    0.95,
+    0.96,
+    1.0
+   ],
+   "intensity_cd": 25.0,
+   "lumens": 314,
+   "range": 5.0,
+   "shadows": false,
+   "group": "daylight",
+   "note": "stand-in for the dining room's own window light seen through the cased opening",
+   "default_on": false
+  }
+ ],
+ "exterior": [
+  {
+   "name": "Exterior_Ground",
+   "kind": "ground",
+   "center": [
+    2.75,
+    -0.2,
+    -2.25
+   ],
+   "size": [
+    70,
+    70
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "look": "mown lawn, faint mowing stripes",
+   "note": "grade 0.2 m below the finished floor"
+  },
+  {
+   "name": "Backdrop_S",
+   "kind": "backdrop",
+   "center": [
+    2.75,
+    6.8,
+    9.0
+   ],
+   "size": [
+    60,
+    14
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "seed": 3,
+   "look": "front lawn, low privet hedge at the lot line, the ranch house across the street, elms, pale afternoon sky"
+  },
+  {
+   "name": "Backdrop_N",
+   "kind": "backdrop",
+   "center": [
+    2.75,
+    6.8,
+    -14.0
+   ],
+   "size": [
+    60,
+    14
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "seed": 7,
+   "look": "back yard: lawn, clothesline posts, board fence, neighbour's trees"
+  }
+ ],
+ "sockets": [],
+ "sit_points": [
+  {
+   "name": "Sofa_S",
+   "on": "Sofa",
+   "layout": [
+    3.6,
+    1.6
+   ],
+   "position": [
+    3.6,
+    0.4243,
+    -1.6
+   ],
+   "facing": [
+    -1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Sofa_C",
+   "on": "Sofa",
+   "layout": [
+    3.6,
+    2.25
+   ],
+   "position": [
+    3.6,
+    0.4235,
+    -2.25
+   ],
+   "facing": [
+    -1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Sofa_N",
+   "on": "Sofa",
+   "layout": [
+    3.6,
+    2.9
+   ],
+   "position": [
+    3.6,
+    0.4243,
+    -2.9
+   ],
+   "facing": [
+    -1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "ChairA",
+   "on": "ChairA",
+   "layout": [
+    2.17,
+    3.33
+   ],
+   "position": [
+    2.17,
+    0.4233,
+    -3.33
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "ChairB",
+   "on": "ChairB",
+   "layout": [
+    2.17,
+    0.64
+   ],
+   "position": [
+    2.17,
+    0.4237,
+    -0.64
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "name": "Hearth_S",
+   "on": "Hearth",
+   "layout": [
+    0.25,
+    0.42
+   ],
+   "position": [
+    0.25,
+    0.38,
+    -0.42
+   ],
+   "facing": [
+    1,
+    0,
+    0
+   ],
+   "note": "South hearth wing. The north wing (layout 2.45) holds the tool set, so its layout sit point is dropped."
+  }
+ ],
+ "nav": {
+  "frame": "layout xy (x east, y north); world = (x, 0, -y)",
+  "agent_radius": 0.35,
+  "height_band_m": [
+   0.06,
+   1.9
+  ],
+  "outline": [
+   [
+    0,
+    0
+   ],
+   [
+    4.3,
+    0
+   ],
+   [
+    4.3,
+    -0.15
+   ],
+   [
+    5.4,
+    -0.15
+   ],
+   [
+    5.4,
+    0
+   ],
+   [
+    5.5,
+    0
+   ],
+   [
+    5.5,
+    4.5
+   ],
+   [
+    5.4,
+    4.5
+   ],
+   [
+    5.4,
+    4.65
+   ],
+   [
+    5.5,
+    4.65
+   ],
+   [
+    5.5,
+    6.65
+   ],
+   [
+    3.5,
+    6.65
+   ],
+   [
+    3.5,
+    4.65
+   ],
+   [
+    4.3,
+    4.65
+   ],
+   [
+    4.3,
+    4.5
+   ],
+   [
+    0,
+    4.5
+   ]
+  ],
+  "holes": [
+   {
+    "instance": "Door_S_Leaf",
+    "hull": "UCX_Door_110_Leaf_00",
+    "polygon": [
+     [
+      4.33,
+      -0.04
+     ],
+     [
+      5.37,
+      -0.04
+     ],
+     [
+      5.37,
+      -0.0
+     ],
+     [
+      4.33,
+      -0.0
+     ]
+    ]
+   },
+   {
+    "instance": "Hearth",
+    "hull": "UCX_HearthBench_00",
+    "polygon": [
+     [
+      0.0,
+      0.2
+     ],
+     [
+      0.45,
+      0.2
+     ],
+     [
+      0.45,
+      2.6
+     ],
+     [
+      0.0,
+      2.6
+     ]
+    ]
+   },
+   {
+    "instance": "FireplaceBreast",
+    "hull": "UCX_FireplaceBreast_00",
+    "polygon": [
+     [
+      -0.0,
+      0.6
+     ],
+     [
+      0.3,
+      0.6
+     ],
+     [
+      0.3,
+      1.0
+     ],
+     [
+      -0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "instance": "FireplaceBreast",
+    "hull": "UCX_FireplaceBreast_01",
+    "polygon": [
+     [
+      -0.0,
+      1.9
+     ],
+     [
+      0.3,
+      1.9
+     ],
+     [
+      0.3,
+      2.3
+     ],
+     [
+      -0.0,
+      2.3
+     ]
+    ]
+   },
+   {
+    "instance": "FireplaceBreast",
+    "hull": "UCX_FireplaceBreast_02",
+    "polygon": [
+     [
+      -0.0,
+      1.0
+     ],
+     [
+      0.3,
+      1.0
+     ],
+     [
+      0.3,
+      1.9
+     ],
+     [
+      -0.0,
+      1.9
+     ]
+    ]
+   },
+   {
+    "instance": "FireplaceBreast",
+    "hull": "UCX_FireplaceBreast_03",
+    "polygon": [
+     [
+      -0.0,
+      1.0
+     ],
+     [
+      0.3,
+      1.0
+     ],
+     [
+      0.3,
+      1.9
+     ],
+     [
+      -0.0,
+      1.9
+     ]
+    ]
+   },
+   {
+    "instance": "FireplaceBreast",
+    "hull": "UCX_FireplaceBreast_04",
+    "polygon": [
+     [
+      -0.0,
+      1.0
+     ],
+     [
+      0.03,
+      1.0
+     ],
+     [
+      0.03,
+      1.9
+     ],
+     [
+      -0.0,
+      1.9
+     ]
+    ]
+   },
+   {
+    "instance": "FireplaceBreast",
+    "hull": "UCX_FireplaceBreast_05",
+    "polygon": [
+     [
+      0.03,
+      1.76
+     ],
+     [
+      0.3,
+      1.9
+     ],
+     [
+      0.03,
+      1.9
+     ]
+    ]
+   },
+   {
+    "instance": "FireplaceBreast",
+    "hull": "UCX_FireplaceBreast_06",
+    "polygon": [
+     [
+      0.03,
+      1.0
+     ],
+     [
+      0.3,
+      1.0
+     ],
+     [
+      0.03,
+      1.14
+     ]
+    ]
+   },
+   {
+    "instance": "Fire_Grate",
+    "hull": "UCX_Fireplace_Grate_Logs_00",
+    "polygon": [
+     [
+      0.03,
+      1.2
+     ],
+     [
+      0.27,
+      1.2
+     ],
+     [
+      0.27,
+      1.7
+     ],
+     [
+      0.03,
+      1.7
+     ]
+    ]
+   },
+   {
+    "instance": "Fire_Screen",
+    "hull": "UCX_Fireplace_Screen_00",
+    "polygon": [
+     [
+      0.325,
+      0.95
+     ],
+     [
+      0.455,
+      0.95
+     ],
+     [
+      0.455,
+      1.95
+     ],
+     [
+      0.325,
+      1.95
+     ]
+    ]
+   },
+   {
+    "instance": "Fire_ToolSet",
+    "hull": "UCX_Fireplace_ToolSet_00",
+    "polygon": [
+     [
+      0.1108,
+      2.4701
+     ],
+     [
+      0.116,
+      2.4103
+     ],
+     [
+      0.1505,
+      2.3612
+     ],
+     [
+      0.2049,
+      2.3358
+     ],
+     [
+      0.2647,
+      2.341
+     ],
+     [
+      0.3138,
+      2.3755
+     ],
+     [
+      0.3392,
+      2.4299
+     ],
+     [
+      0.334,
+      2.4897
+     ],
+     [
+      0.2995,
+      2.5388
+     ],
+     [
+      0.2451,
+      2.5642
+     ],
+     [
+      0.1853,
+      2.559
+     ],
+     [
+      0.1362,
+      2.5245
+     ]
+    ]
+   },
+   {
+    "instance": "Fire_ToolSet",
+    "hull": "UCX_Fireplace_ToolSet_01",
+    "polygon": [
+     [
+      0.1161,
+      2.5008
+     ],
+     [
+      0.1742,
+      2.3411
+     ],
+     [
+      0.334,
+      2.3992
+     ],
+     [
+      0.2758,
+      2.5589
+     ]
+    ]
+   },
+   {
+    "instance": "Firewood",
+    "hull": "UCX_Firewood_Basket_00",
+    "polygon": [
+     [
+      0.45,
+      2.26
+     ],
+     [
+      0.91,
+      2.26
+     ],
+     [
+      0.91,
+      2.64
+     ],
+     [
+      0.45,
+      2.64
+     ]
+    ]
+   },
+   {
+    "instance": "MediaBuiltin",
+    "hull": "UCX_MediaBuiltin_00",
+    "polygon": [
+     [
+      0.0,
+      2.65
+     ],
+     [
+      0.43,
+      2.65
+     ],
+     [
+      0.43,
+      4.3
+     ],
+     [
+      0.0,
+      4.3
+     ]
+    ]
+   },
+   {
+    "instance": "MediaBuiltin",
+    "hull": "UCX_MediaBuiltin_01",
+    "polygon": [
+     [
+      0.0,
+      2.65
+     ],
+     [
+      0.45,
+      2.65
+     ],
+     [
+      0.45,
+      2.675
+     ],
+     [
+      0.0,
+      2.675
+     ]
+    ]
+   },
+   {
+    "instance": "MediaBuiltin",
+    "hull": "UCX_MediaBuiltin_02",
+    "polygon": [
+     [
+      0.0,
+      4.275
+     ],
+     [
+      0.45,
+      4.275
+     ],
+     [
+      0.45,
+      4.3
+     ],
+     [
+      0.0,
+      4.3
+     ]
+    ]
+   },
+   {
+    "instance": "MediaBuiltin",
+    "hull": "UCX_MediaBuiltin_03",
+    "polygon": [
+     [
+      0.0,
+      2.675
+     ],
+     [
+      0.42,
+      2.675
+     ],
+     [
+      0.42,
+      4.275
+     ],
+     [
+      0.0,
+      4.275
+     ]
+    ]
+   },
+   {
+    "instance": "MediaBuiltin",
+    "hull": "UCX_MediaBuiltin_04",
+    "polygon": [
+     [
+      0.0,
+      2.675
+     ],
+     [
+      0.42,
+      2.675
+     ],
+     [
+      0.42,
+      4.275
+     ],
+     [
+      0.0,
+      4.275
+     ]
+    ]
+   },
+   {
+    "instance": "MediaBuiltin",
+    "hull": "UCX_MediaBuiltin_06",
+    "polygon": [
+     [
+      0.0,
+      2.675
+     ],
+     [
+      0.012,
+      2.675
+     ],
+     [
+      0.012,
+      4.275
+     ],
+     [
+      0.0,
+      4.275
+     ]
+    ]
+   },
+   {
+    "instance": "MediaBuiltin",
+    "hull": "UCX_MediaBuiltin_07",
+    "polygon": [
+     [
+      0.43,
+      2.678
+     ],
+     [
+      0.45,
+      2.678
+     ],
+     [
+      0.45,
+      3.0743
+     ],
+     [
+      0.43,
+      3.0743
+     ]
+    ]
+   },
+   {
+    "instance": "MediaBuiltin",
+    "hull": "UCX_MediaBuiltin_08",
+    "polygon": [
+     [
+      0.43,
+      3.0772
+     ],
+     [
+      0.45,
+      3.0772
+     ],
+     [
+      0.45,
+      3.4735
+     ],
+     [
+      0.43,
+      3.4735
+     ]
+    ]
+   },
+   {
+    "instance": "MediaBuiltin",
+    "hull": "UCX_MediaBuiltin_09",
+    "polygon": [
+     [
+      0.43,
+      3.4765
+     ],
+     [
+      0.45,
+      3.4765
+     ],
+     [
+      0.45,
+      3.8727
+     ],
+     [
+      0.43,
+      3.8727
+     ]
+    ]
+   },
+   {
+    "instance": "MediaBuiltin",
+    "hull": "UCX_MediaBuiltin_10",
+    "polygon": [
+     [
+      0.43,
+      3.8758
+     ],
+     [
+      0.45,
+      3.8758
+     ],
+     [
+      0.45,
+      4.272
+     ],
+     [
+      0.43,
+      4.272
+     ]
+    ]
+   },
+   {
+    "instance": "TV",
+    "hull": "UCX_TV_Table_21_00",
+    "polygon": [
+     [
+      0.225,
+      3.155
+     ],
+     [
+      0.44,
+      3.155
+     ],
+     [
+      0.44,
+      3.795
+     ],
+     [
+      0.225,
+      3.795
+     ]
+    ]
+   },
+   {
+    "instance": "TV",
+    "hull": "UCX_TV_Table_21_01",
+    "polygon": [
+     [
+      0.02,
+      3.175
+     ],
+     [
+      0.225,
+      3.175
+     ],
+     [
+      0.225,
+      3.775
+     ],
+     [
+      0.02,
+      3.775
+     ]
+    ]
+   },
+   {
+    "instance": "TV",
+    "hull": "UCX_TV_Table_21_02",
+    "polygon": [
+     [
+      0.225,
+      3.195
+     ],
+     [
+      0.425,
+      3.195
+     ],
+     [
+      0.425,
+      3.755
+     ],
+     [
+      0.225,
+      3.755
+     ]
+    ]
+   },
+   {
+    "instance": "RecordPlayer",
+    "hull": "UCX_RecordPlayer_00",
+    "polygon": [
+     [
+      0.085,
+      2.7
+     ],
+     [
+      0.425,
+      2.7
+     ],
+     [
+      0.425,
+      3.12
+     ],
+     [
+      0.085,
+      3.12
+     ]
+    ]
+   },
+   {
+    "instance": "RecordPlayer",
+    "hull": "UCX_RecordPlayer_01",
+    "polygon": [
+     [
+      0.105,
+      2.72
+     ],
+     [
+      0.405,
+      2.72
+     ],
+     [
+      0.405,
+      3.02
+     ],
+     [
+      0.105,
+      3.02
+     ]
+    ]
+   },
+   {
+    "instance": "Receiver",
+    "hull": "UCX_HiFi_TubeReceiver_00",
+    "polygon": [
+     [
+      0.06,
+      3.84
+     ],
+     [
+      0.39,
+      3.84
+     ],
+     [
+      0.39,
+      4.24
+     ],
+     [
+      0.06,
+      4.24
+     ]
+    ]
+   },
+   {
+    "instance": "RecordSleeve",
+    "hull": "UCX_RecordSleeve_00",
+    "polygon": [
+     [
+      0.012,
+      2.758
+     ],
+     [
+      0.0646,
+      2.758
+     ],
+     [
+      0.0646,
+      3.072
+     ],
+     [
+      0.012,
+      3.072
+     ]
+    ]
+   },
+   {
+    "instance": "Books_Row75",
+    "hull": "UCX_BookRow_75_00",
+    "polygon": [
+     [
+      0.22,
+      2.68
+     ],
+     [
+      0.41,
+      2.68
+     ],
+     [
+      0.41,
+      3.43
+     ],
+     [
+      0.22,
+      3.43
+     ]
+    ]
+   },
+   {
+    "instance": "Books_Row60",
+    "hull": "UCX_BookRow_60_00",
+    "polygon": [
+     [
+      0.22,
+      3.654
+     ],
+     [
+      0.41,
+      3.654
+     ],
+     [
+      0.41,
+      4.254
+     ],
+     [
+      0.22,
+      4.254
+     ]
+    ]
+   },
+   {
+    "instance": "PictureFrame",
+    "hull": "UCX_PictureFrame_Tabletop_00",
+    "polygon": [
+     [
+      0.2736,
+      3.5027
+     ],
+     [
+      0.373,
+      3.4922
+     ],
+     [
+      0.3866,
+      3.6215
+     ],
+     [
+      0.2872,
+      3.632
+     ]
+    ]
+   },
+   {
+    "instance": "Books_Stack",
+    "hull": "UCX_BookStack_3_00",
+    "polygon": [
+     [
+      0.1252,
+      3.052
+     ],
+     [
+      0.1454,
+      2.7627
+     ],
+     [
+      0.3649,
+      2.778
+     ],
+     [
+      0.3446,
+      3.0673
+     ]
+    ]
+   },
+   {
+    "instance": "Shelf2_Book_B",
+    "hull": "UCX_Book_B_00",
+    "polygon": [
+     [
+      0.235,
+      3.2425
+     ],
+     [
+      0.405,
+      3.2425
+     ],
+     [
+      0.405,
+      3.2775
+     ],
+     [
+      0.235,
+      3.2775
+     ]
+    ]
+   },
+   {
+    "instance": "Shelf2_Book_A",
+    "hull": "UCX_Book_A_00",
+    "polygon": [
+     [
+      0.255,
+      3.2795
+     ],
+     [
+      0.405,
+      3.2795
+     ],
+     [
+      0.405,
+      3.3045
+     ],
+     [
+      0.255,
+      3.3045
+     ]
+    ]
+   },
+   {
+    "instance": "Shelf2_Book_C",
+    "hull": "UCX_Book_C_00",
+    "polygon": [
+     [
+      0.275,
+      3.306
+     ],
+     [
+      0.405,
+      3.306
+     ],
+     [
+      0.405,
+      3.326
+     ],
+     [
+      0.275,
+      3.326
+     ]
+    ]
+   },
+   {
+    "instance": "Throw_Folded",
+    "hull": "UCX_Throw_Folded_00",
+    "polygon": [
+     [
+      0.035,
+      3.725
+     ],
+     [
+      0.385,
+      3.725
+     ],
+     [
+      0.385,
+      4.225
+     ],
+     [
+      0.035,
+      4.225
+     ]
+    ]
+   },
+   {
+    "instance": "CoffeeTable",
+    "hull": "UCX_CoffeeTable_00",
+    "polygon": [
+     [
+      2.1,
+      1.33
+     ],
+     [
+      2.75,
+      1.33
+     ],
+     [
+      2.75,
+      2.63
+     ],
+     [
+      2.1,
+      2.63
+     ]
+    ]
+   },
+   {
+    "instance": "CoffeeTable",
+    "hull": "UCX_CoffeeTable_01",
+    "polygon": [
+     [
+      2.193,
+      1.46
+     ],
+     [
+      2.243,
+      1.46
+     ],
+     [
+      2.243,
+      1.51
+     ],
+     [
+      2.193,
+      1.51
+     ]
+    ]
+   },
+   {
+    "instance": "CoffeeTable",
+    "hull": "UCX_CoffeeTable_02",
+    "polygon": [
+     [
+      2.607,
+      1.46
+     ],
+     [
+      2.657,
+      1.46
+     ],
+     [
+      2.657,
+      1.51
+     ],
+     [
+      2.607,
+      1.51
+     ]
+    ]
+   },
+   {
+    "instance": "CoffeeTable",
+    "hull": "UCX_CoffeeTable_03",
+    "polygon": [
+     [
+      2.193,
+      2.45
+     ],
+     [
+      2.243,
+      2.45
+     ],
+     [
+      2.243,
+      2.5
+     ],
+     [
+      2.193,
+      2.5
+     ]
+    ]
+   },
+   {
+    "instance": "CoffeeTable",
+    "hull": "UCX_CoffeeTable_04",
+    "polygon": [
+     [
+      2.607,
+      2.45
+     ],
+     [
+      2.657,
+      2.45
+     ],
+     [
+      2.657,
+      2.5
+     ],
+     [
+      2.607,
+      2.5
+     ]
+    ]
+   },
+   {
+    "instance": "Sofa",
+    "hull": "UCX_Sofa_3Seat_00",
+    "polygon": [
+     [
+      3.2,
+      1.31
+     ],
+     [
+      4.1,
+      1.31
+     ],
+     [
+      4.1,
+      3.19
+     ],
+     [
+      3.2,
+      3.19
+     ]
+    ]
+   },
+   {
+    "instance": "Sofa",
+    "hull": "UCX_Sofa_3Seat_01",
+    "polygon": [
+     [
+      3.8,
+      1.31
+     ],
+     [
+      4.1,
+      1.31
+     ],
+     [
+      4.1,
+      3.19
+     ],
+     [
+      3.8,
+      3.19
+     ]
+    ]
+   },
+   {
+    "instance": "Sofa",
+    "hull": "UCX_Sofa_3Seat_02",
+    "polygon": [
+     [
+      3.2,
+      3.19
+     ],
+     [
+      4.1,
+      3.19
+     ],
+     [
+      4.1,
+      3.35
+     ],
+     [
+      3.2,
+      3.35
+     ]
+    ]
+   },
+   {
+    "instance": "Sofa",
+    "hull": "UCX_Sofa_3Seat_03",
+    "polygon": [
+     [
+      3.2,
+      1.15
+     ],
+     [
+      4.1,
+      1.15
+     ],
+     [
+      4.1,
+      1.31
+     ],
+     [
+      3.2,
+      1.31
+     ]
+    ]
+   },
+   {
+    "instance": "Console",
+    "hull": "UCX_ConsoleTable_00",
+    "polygon": [
+     [
+      4.12,
+      1.35
+     ],
+     [
+      4.47,
+      1.35
+     ],
+     [
+      4.47,
+      3.15
+     ],
+     [
+      4.12,
+      3.15
+     ]
+    ]
+   },
+   {
+    "instance": "Console",
+    "hull": "UCX_ConsoleTable_01",
+    "polygon": [
+     [
+      4.16,
+      1.41
+     ],
+     [
+      4.43,
+      1.41
+     ],
+     [
+      4.43,
+      3.09
+     ],
+     [
+      4.16,
+      3.09
+     ]
+    ]
+   },
+   {
+    "instance": "Console",
+    "hull": "UCX_ConsoleTable_02",
+    "polygon": [
+     [
+      4.425,
+      1.582
+     ],
+     [
+      4.445,
+      1.582
+     ],
+     [
+      4.445,
+      2.078
+     ],
+     [
+      4.425,
+      2.078
+     ]
+    ]
+   },
+   {
+    "instance": "Console",
+    "hull": "UCX_ConsoleTable_03",
+    "polygon": [
+     [
+      4.425,
+      2.422
+     ],
+     [
+      4.445,
+      2.422
+     ],
+     [
+      4.445,
+      2.918
+     ],
+     [
+      4.425,
+      2.918
+     ]
+    ]
+   },
+   {
+    "instance": "Console",
+    "hull": "UCX_ConsoleTable_04",
+    "polygon": [
+     [
+      4.1275,
+      1.3705
+     ],
+     [
+      4.1725,
+      1.3705
+     ],
+     [
+      4.1725,
+      1.4155
+     ],
+     [
+      4.1275,
+      1.4155
+     ]
+    ]
+   },
+   {
+    "instance": "Console",
+    "hull": "UCX_ConsoleTable_05",
+    "polygon": [
+     [
+      4.4175,
+      1.3705
+     ],
+     [
+      4.4625,
+      1.3705
+     ],
+     [
+      4.4625,
+      1.4155
+     ],
+     [
+      4.4175,
+      1.4155
+     ]
+    ]
+   },
+   {
+    "instance": "Console",
+    "hull": "UCX_ConsoleTable_06",
+    "polygon": [
+     [
+      4.1275,
+      3.0845
+     ],
+     [
+      4.1725,
+      3.0845
+     ],
+     [
+      4.1725,
+      3.1295
+     ],
+     [
+      4.1275,
+      3.1295
+     ]
+    ]
+   },
+   {
+    "instance": "Console",
+    "hull": "UCX_ConsoleTable_07",
+    "polygon": [
+     [
+      4.4175,
+      3.0845
+     ],
+     [
+      4.4625,
+      3.0845
+     ],
+     [
+      4.4625,
+      3.1295
+     ],
+     [
+      4.4175,
+      3.1295
+     ]
+    ]
+   },
+   {
+    "instance": "ChairA",
+    "hull": "UCX_LoungeChair_00",
+    "polygon": [
+     [
+      1.79,
+      2.97
+     ],
+     [
+      2.55,
+      2.97
+     ],
+     [
+      2.55,
+      3.75
+     ],
+     [
+      1.79,
+      3.75
+     ]
+    ]
+   },
+   {
+    "instance": "ChairA",
+    "hull": "UCX_LoungeChair_01",
+    "polygon": [
+     [
+      1.82,
+      3.65
+     ],
+     [
+      2.52,
+      3.65
+     ],
+     [
+      2.52,
+      3.79
+     ],
+     [
+      1.82,
+      3.79
+     ]
+    ]
+   },
+   {
+    "instance": "ChairA",
+    "hull": "UCX_LoungeChair_02",
+    "polygon": [
+     [
+      1.755,
+      2.98
+     ],
+     [
+      1.805,
+      2.98
+     ],
+     [
+      1.805,
+      3.74
+     ],
+     [
+      1.755,
+      3.74
+     ]
+    ]
+   },
+   {
+    "instance": "ChairA",
+    "hull": "UCX_LoungeChair_03",
+    "polygon": [
+     [
+      2.535,
+      2.98
+     ],
+     [
+      2.585,
+      2.98
+     ],
+     [
+      2.585,
+      3.74
+     ],
+     [
+      2.535,
+      3.74
+     ]
+    ]
+   },
+   {
+    "instance": "ChairB",
+    "hull": "UCX_LoungeChair_00",
+    "polygon": [
+     [
+      1.79,
+      0.22
+     ],
+     [
+      2.55,
+      0.22
+     ],
+     [
+      2.55,
+      1.0
+     ],
+     [
+      1.79,
+      1.0
+     ]
+    ]
+   },
+   {
+    "instance": "ChairB",
+    "hull": "UCX_LoungeChair_01",
+    "polygon": [
+     [
+      1.82,
+      0.18
+     ],
+     [
+      2.52,
+      0.18
+     ],
+     [
+      2.52,
+      0.32
+     ],
+     [
+      1.82,
+      0.32
+     ]
+    ]
+   },
+   {
+    "instance": "ChairB",
+    "hull": "UCX_LoungeChair_02",
+    "polygon": [
+     [
+      2.535,
+      0.23
+     ],
+     [
+      2.585,
+      0.23
+     ],
+     [
+      2.585,
+      0.99
+     ],
+     [
+      2.535,
+      0.99
+     ]
+    ]
+   },
+   {
+    "instance": "ChairB",
+    "hull": "UCX_LoungeChair_03",
+    "polygon": [
+     [
+      1.755,
+      0.23
+     ],
+     [
+      1.805,
+      0.23
+     ],
+     [
+      1.805,
+      0.99
+     ],
+     [
+      1.755,
+      0.99
+     ]
+    ]
+   },
+   {
+    "instance": "SideTable",
+    "hull": "UCX_SideTable_00",
+    "polygon": [
+     [
+      3.2412,
+      0.8
+     ],
+     [
+      3.2759,
+      0.6706
+     ],
+     [
+      3.3706,
+      0.5759
+     ],
+     [
+      3.5,
+      0.5412
+     ],
+     [
+      3.6294,
+      0.5759
+     ],
+     [
+      3.7241,
+      0.6706
+     ],
+     [
+      3.7588,
+      0.8
+     ],
+     [
+      3.7241,
+      0.9294
+     ],
+     [
+      3.6294,
+      1.0241
+     ],
+     [
+      3.5,
+      1.0588
+     ],
+     [
+      3.3706,
+      1.0241
+     ],
+     [
+      3.2759,
+      0.9294
+     ]
+    ]
+   },
+   {
+    "instance": "ReadingLamp",
+    "hull": "UCX_ReadingFloorLamp_01",
+    "polygon": [
+     [
+      2.8315,
+      3.5604
+     ],
+     [
+      2.8396,
+      3.5315
+     ],
+     [
+      2.8685,
+      3.5396
+     ],
+     [
+      2.8604,
+      3.5685
+     ]
+    ]
+   },
+   {
+    "instance": "ReadingLamp",
+    "hull": "UCX_ReadingFloorLamp_02",
+    "polygon": [
+     [
+      2.4291,
+      3.5238
+     ],
+     [
+      2.4301,
+      3.4327
+     ],
+     [
+      2.4765,
+      3.3543
+     ],
+     [
+      2.5559,
+      3.3096
+     ],
+     [
+      2.6469,
+      3.3105
+     ],
+     [
+      2.7254,
+      3.3569
+     ],
+     [
+      2.7701,
+      3.4363
+     ],
+     [
+      2.7691,
+      3.5274
+     ],
+     [
+      2.7227,
+      3.6058
+     ],
+     [
+      2.6433,
+      3.6505
+     ],
+     [
+      2.5522,
+      3.6495
+     ],
+     [
+      2.4738,
+      3.6031
+     ]
+    ]
+   },
+   {
+    "instance": "RubberPlant",
+    "hull": "UCX_RubberPlant_Stand_00",
+    "polygon": [
+     [
+      0.5659,
+      4.1578
+     ],
+     [
+      0.5757,
+      4.0456
+     ],
+     [
+      0.6402,
+      3.9535
+     ],
+     [
+      0.7422,
+      3.9059
+     ],
+     [
+      0.8544,
+      3.9157
+     ],
+     [
+      0.9465,
+      3.9802
+     ],
+     [
+      0.9941,
+      4.0823
+     ],
+     [
+      0.9843,
+      4.1944
+     ],
+     [
+      0.9197,
+      4.2865
+     ],
+     [
+      0.8177,
+      4.3341
+     ],
+     [
+      0.7056,
+      4.3243
+     ],
+     [
+      0.6135,
+      4.2598
+     ]
+    ]
+   },
+   {
+    "instance": "RubberPlant",
+    "hull": "UCX_RubberPlant_Stand_01",
+    "polygon": [
+     [
+      0.7416,
+      4.1379
+     ],
+     [
+      0.7621,
+      4.0816
+     ],
+     [
+      0.8185,
+      4.1021
+     ],
+     [
+      0.7979,
+      4.1585
+     ]
+    ]
+   },
+   {
+    "instance": "GalleryWall",
+    "hull": "UCX_GalleryWall_00",
+    "polygon": [
+     [
+      5.47,
+      1.465
+     ],
+     [
+      5.5,
+      1.465
+     ],
+     [
+      5.5,
+      3.085
+     ],
+     [
+      5.47,
+      3.085
+     ]
+    ]
+   },
+   {
+    "instance": "Lamp_Console_S",
+    "hull": "UCX_TableLamp_Ochre_00",
+    "polygon": [
+     [
+      4.1687,
+      1.75
+     ],
+     [
+      4.1856,
+      1.6868
+     ],
+     [
+      4.2318,
+      1.6406
+     ],
+     [
+      4.295,
+      1.6237
+     ],
+     [
+      4.3582,
+      1.6406
+     ],
+     [
+      4.4044,
+      1.6868
+     ],
+     [
+      4.4213,
+      1.75
+     ],
+     [
+      4.4044,
+      1.8132
+     ],
+     [
+      4.3582,
+      1.8594
+     ],
+     [
+      4.295,
+      1.8763
+     ],
+     [
+      4.2318,
+      1.8594
+     ],
+     [
+      4.1856,
+      1.8132
+     ]
+    ]
+   },
+   {
+    "instance": "Lamp_Console_S",
+    "hull": "UCX_TableLamp_Ochre_01",
+    "polygon": [
+     [
+      4.0983,
+      1.75
+     ],
+     [
+      4.1246,
+      1.6517
+     ],
+     [
+      4.1966,
+      1.5796
+     ],
+     [
+      4.295,
+      1.5533
+     ],
+     [
+      4.3933,
+      1.5796
+     ],
+     [
+      4.4653,
+      1.6517
+     ],
+     [
+      4.4917,
+      1.75
+     ],
+     [
+      4.4653,
+      1.8483
+     ],
+     [
+      4.3933,
+      1.9204
+     ],
+     [
+      4.295,
+      1.9467
+     ],
+     [
+      4.1966,
+      1.9204
+     ],
+     [
+      4.1246,
+      1.8483
+     ]
+    ]
+   },
+   {
+    "instance": "Lamp_Console_N",
+    "hull": "UCX_TableLamp_Ochre_00",
+    "polygon": [
+     [
+      4.1687,
+      2.75
+     ],
+     [
+      4.1856,
+      2.6869
+     ],
+     [
+      4.2318,
+      2.6406
+     ],
+     [
+      4.295,
+      2.6237
+     ],
+     [
+      4.3582,
+      2.6406
+     ],
+     [
+      4.4044,
+      2.6869
+     ],
+     [
+      4.4213,
+      2.75
+     ],
+     [
+      4.4044,
+      2.8131
+     ],
+     [
+      4.3582,
+      2.8594
+     ],
+     [
+      4.295,
+      2.8763
+     ],
+     [
+      4.2318,
+      2.8594
+     ],
+     [
+      4.1856,
+      2.8131
+     ]
+    ]
+   },
+   {
+    "instance": "Lamp_Console_N",
+    "hull": "UCX_TableLamp_Ochre_01",
+    "polygon": [
+     [
+      4.0983,
+      2.75
+     ],
+     [
+      4.1246,
+      2.6517
+     ],
+     [
+      4.1966,
+      2.5796
+     ],
+     [
+      4.295,
+      2.5533
+     ],
+     [
+      4.3933,
+      2.5796
+     ],
+     [
+      4.4653,
+      2.6517
+     ],
+     [
+      4.4917,
+      2.75
+     ],
+     [
+      4.4653,
+      2.8483
+     ],
+     [
+      4.3933,
+      2.9204
+     ],
+     [
+      4.295,
+      2.9467
+     ],
+     [
+      4.1966,
+      2.9204
+     ],
+     [
+      4.1246,
+      2.8483
+     ]
+    ]
+   },
+   {
+    "instance": "Lamp_Side",
+    "hull": "UCX_TableLamp_Teal_00",
+    "polygon": [
+     [
+      3.3751,
+      0.7813
+     ],
+     [
+      3.4012,
+      0.7213
+     ],
+     [
+      3.4538,
+      0.6825
+     ],
+     [
+      3.5187,
+      0.6751
+     ],
+     [
+      3.5787,
+      0.7012
+     ],
+     [
+      3.6175,
+      0.7538
+     ],
+     [
+      3.6249,
+      0.8187
+     ],
+     [
+      3.5988,
+      0.8787
+     ],
+     [
+      3.5462,
+      0.9175
+     ],
+     [
+      3.4813,
+      0.9249
+     ],
+     [
+      3.4213,
+      0.8988
+     ],
+     [
+      3.3825,
+      0.8462
+     ]
+    ]
+   },
+   {
+    "instance": "Lamp_Side",
+    "hull": "UCX_TableLamp_Teal_01",
+    "polygon": [
+     [
+      3.3055,
+      0.7708
+     ],
+     [
+      3.3461,
+      0.6775
+     ],
+     [
+      3.428,
+      0.6169
+     ],
+     [
+      3.5292,
+      0.6055
+     ],
+     [
+      3.6225,
+      0.6461
+     ],
+     [
+      3.6831,
+      0.728
+     ],
+     [
+      3.6945,
+      0.8292
+     ],
+     [
+      3.6539,
+      0.9225
+     ],
+     [
+      3.572,
+      0.983
+     ],
+     [
+      3.4708,
+      0.9945
+     ],
+     [
+      3.3775,
+      0.9539
+     ],
+     [
+      3.3169,
+      0.872
+     ]
+    ]
+   },
+   {
+    "instance": "Pillow_Sofa_N",
+    "hull": "UCX_Pillow_Square_Mustard_00",
+    "polygon": [
+     [
+      3.5848,
+      3.2261
+     ],
+     [
+      3.6544,
+      2.7309
+     ],
+     [
+      3.8177,
+      2.7539
+     ],
+     [
+      3.9375,
+      2.7708
+     ],
+     [
+      3.8679,
+      3.2659
+     ],
+     [
+      3.7481,
+      3.249
+     ]
+    ]
+   },
+   {
+    "instance": "Pillow_Sofa_S",
+    "hull": "UCX_Pillow_Square_Rust_00",
+    "polygon": [
+     [
+      3.5476,
+      1.5579
+     ],
+     [
+      3.7077,
+      1.5297
+     ],
+     [
+      3.8517,
+      1.5043
+     ],
+     [
+      3.9385,
+      1.9967
+     ],
+     [
+      3.7946,
+      2.0221
+     ],
+     [
+      3.6345,
+      2.0503
+     ]
+    ]
+   },
+   {
+    "instance": "Pillow_ChairA",
+    "hull": "UCX_Pillow_Lumbar_Oat_00",
+    "polygon": [
+     [
+      1.8544,
+      3.6083
+     ],
+     [
+      1.8662,
+      3.4957
+     ],
+     [
+      1.8776,
+      3.3881
+     ],
+     [
+      2.4743,
+      3.4509
+     ],
+     [
+      2.463,
+      3.5584
+     ],
+     [
+      2.4511,
+      3.671
+     ]
+    ]
+   },
+   {
+    "instance": "Pillow_ChairB",
+    "hull": "UCX_Pillow_Lumbar_Oat_00",
+    "polygon": [
+     [
+      1.8558,
+      0.3514
+     ],
+     [
+      2.4535,
+      0.2991
+     ],
+     [
+      2.464,
+      0.4183
+     ],
+     [
+      2.4737,
+      0.5297
+     ],
+     [
+      1.876,
+      0.582
+     ],
+     [
+      1.8656,
+      0.4628
+     ]
+    ]
+   },
+   {
+    "instance": "Tray",
+    "hull": "UCX_Tray_Walnut_00",
+    "polygon": [
+     [
+      2.2893,
+      1.879
+     ],
+     [
+      2.3214,
+      1.4201
+     ],
+     [
+      2.6207,
+      1.441
+     ],
+     [
+      2.5886,
+      1.8999
+     ]
+    ]
+   },
+   {
+    "instance": "Tray",
+    "hull": "UCX_Tray_Walnut_01",
+    "polygon": [
+     [
+      2.5806,
+      1.8994
+     ],
+     [
+      2.6127,
+      1.4405
+     ],
+     [
+      2.6207,
+      1.441
+     ],
+     [
+      2.5886,
+      1.8999
+     ]
+    ]
+   },
+   {
+    "instance": "Tray",
+    "hull": "UCX_Tray_Walnut_02",
+    "polygon": [
+     [
+      2.2893,
+      1.879
+     ],
+     [
+      2.3214,
+      1.4201
+     ],
+     [
+      2.3294,
+      1.4206
+     ],
+     [
+      2.2973,
+      1.8795
+     ]
+    ]
+   },
+   {
+    "instance": "Tray",
+    "hull": "UCX_Tray_Walnut_03",
+    "polygon": [
+     [
+      2.2893,
+      1.879
+     ],
+     [
+      2.2899,
+      1.871
+     ],
+     [
+      2.5892,
+      1.8919
+     ],
+     [
+      2.5886,
+      1.8999
+     ]
+    ]
+   },
+   {
+    "instance": "Tray",
+    "hull": "UCX_Tray_Walnut_04",
+    "polygon": [
+     [
+      2.3209,
+      1.4281
+     ],
+     [
+      2.3214,
+      1.4201
+     ],
+     [
+      2.6207,
+      1.441
+     ],
+     [
+      2.6201,
+      1.449
+     ]
+    ]
+   },
+   {
+    "instance": "Mug_Coffee",
+    "hull": "UCX_Mug_Coffee_00",
+    "polygon": [
+     [
+      2.454,
+      1.5723
+     ],
+     [
+      2.4588,
+      1.5362
+     ],
+     [
+      2.4877,
+      1.514
+     ],
+     [
+      2.5238,
+      1.5188
+     ],
+     [
+      2.546,
+      1.5477
+     ],
+     [
+      2.5412,
+      1.5838
+     ],
+     [
+      2.5123,
+      1.606
+     ],
+     [
+      2.4762,
+      1.6012
+     ]
+    ]
+   },
+   {
+    "instance": "Coasters",
+    "hull": "UCX_Coasters_Set_00",
+    "polygon": [
+     [
+      2.3272,
+      1.76
+     ],
+     [
+      2.3343,
+      1.7336
+     ],
+     [
+      2.3536,
+      1.7143
+     ],
+     [
+      2.38,
+      1.7072
+     ],
+     [
+      2.4064,
+      1.7143
+     ],
+     [
+      2.4257,
+      1.7336
+     ],
+     [
+      2.4328,
+      1.76
+     ],
+     [
+      2.4257,
+      1.7864
+     ],
+     [
+      2.4064,
+      1.8057
+     ],
+     [
+      2.38,
+      1.8128
+     ],
+     [
+      2.3536,
+      1.8057
+     ],
+     [
+      2.3343,
+      1.7864
+     ]
+    ]
+   },
+   {
+    "instance": "Coasters",
+    "hull": "UCX_Coasters_Set_01",
+    "polygon": [
+     [
+      2.4427,
+      1.7857
+     ],
+     [
+      2.4497,
+      1.7598
+     ],
+     [
+      2.4686,
+      1.7409
+     ],
+     [
+      2.4945,
+      1.7339
+     ],
+     [
+      2.5204,
+      1.7409
+     ],
+     [
+      2.5393,
+      1.7598
+     ],
+     [
+      2.5463,
+      1.7857
+     ],
+     [
+      2.5393,
+      1.8116
+     ],
+     [
+      2.5204,
+      1.8305
+     ],
+     [
+      2.4945,
+      1.8375
+     ],
+     [
+      2.4686,
+      1.8305
+     ],
+     [
+      2.4497,
+      1.8116
+     ]
+    ]
+   },
+   {
+    "instance": "Bowl",
+    "hull": "UCX_Bowl_00",
+    "polygon": [
+     [
+      2.2858,
+      2.35
+     ],
+     [
+      2.3024,
+      2.2879
+     ],
+     [
+      2.3479,
+      2.2424
+     ],
+     [
+      2.41,
+      2.2258
+     ],
+     [
+      2.4721,
+      2.2424
+     ],
+     [
+      2.5176,
+      2.2879
+     ],
+     [
+      2.5342,
+      2.35
+     ],
+     [
+      2.5176,
+      2.4121
+     ],
+     [
+      2.4721,
+      2.4576
+     ],
+     [
+      2.41,
+      2.4742
+     ],
+     [
+      2.3479,
+      2.4576
+     ],
+     [
+      2.3024,
+      2.4121
+     ]
+    ]
+   },
+   {
+    "instance": "Magazine",
+    "hull": "UCX_Magazine_00",
+    "polygon": [
+     [
+      2.4437,
+      2.1041
+     ],
+     [
+      2.4873,
+      1.8987
+     ],
+     [
+      2.7563,
+      1.9559
+     ],
+     [
+      2.7127,
+      2.1613
+     ]
+    ]
+   },
+   {
+    "instance": "Remote",
+    "hull": "UCX_Remote_00",
+    "polygon": [
+     [
+      2.1923,
+      2.0457
+     ],
+     [
+      2.3408,
+      2.0248
+     ],
+     [
+      2.3478,
+      2.0743
+     ],
+     [
+      2.1992,
+      2.0952
+     ]
+    ]
+   },
+   {
+    "instance": "BudVase",
+    "hull": "UCX_BudVase_00",
+    "polygon": [
+     [
+      4.2495,
+      2.4145
+     ],
+     [
+      4.2506,
+      2.382
+     ],
+     [
+      4.2706,
+      2.3564
+     ],
+     [
+      4.3018,
+      2.3475
+     ],
+     [
+      4.3324,
+      2.3586
+     ],
+     [
+      4.3505,
+      2.3855
+     ],
+     [
+      4.3494,
+      2.418
+     ],
+     [
+      4.3294,
+      2.4436
+     ],
+     [
+      4.2982,
+      2.4525
+     ],
+     [
+      4.2676,
+      2.4414
+     ]
+    ]
+   },
+   {
+    "instance": "Candle",
+    "hull": "UCX_Candle_00",
+    "polygon": [
+     [
+      4.2527,
+      2.1
+     ],
+     [
+      4.2617,
+      2.0722
+     ],
+     [
+      4.2854,
+      2.055
+     ],
+     [
+      4.3146,
+      2.055
+     ],
+     [
+      4.3383,
+      2.0722
+     ],
+     [
+      4.3473,
+      2.1
+     ],
+     [
+      4.3383,
+      2.1278
+     ],
+     [
+      4.3146,
+      2.145
+     ],
+     [
+      4.2854,
+      2.145
+     ],
+     [
+      4.2617,
+      2.1278
+     ]
+    ]
+   },
+   {
+    "instance": "Candle",
+    "hull": "UCX_Candle_01",
+    "polygon": [
+     [
+      4.2685,
+      2.1
+     ],
+     [
+      4.2745,
+      2.0815
+     ],
+     [
+      4.2903,
+      2.07
+     ],
+     [
+      4.3098,
+      2.07
+     ],
+     [
+      4.3255,
+      2.0815
+     ],
+     [
+      4.3315,
+      2.1
+     ],
+     [
+      4.3255,
+      2.1185
+     ],
+     [
+      4.3098,
+      2.13
+     ],
+     [
+      4.2903,
+      2.13
+     ],
+     [
+      4.2745,
+      2.1185
+     ]
+    ]
+   },
+   {
+    "instance": "Mug_Empty",
+    "hull": "UCX_Mug_Empty_00",
+    "polygon": [
+     [
+      3.3246,
+      0.9318
+     ],
+     [
+      3.3414,
+      0.8995
+     ],
+     [
+      3.3761,
+      0.8886
+     ],
+     [
+      3.4085,
+      0.9054
+     ],
+     [
+      3.4194,
+      0.9402
+     ],
+     [
+      3.4026,
+      0.9725
+     ],
+     [
+      3.3678,
+      0.9834
+     ],
+     [
+      3.3355,
+      0.9666
+     ]
+    ]
+   },
+   {
+    "instance": "Book_SideShelf",
+    "hull": "UCX_Book_D_00",
+    "polygon": [
+     [
+      3.3287,
+      0.836
+     ],
+     [
+      3.4175,
+      0.6457
+     ],
+     [
+      3.6712,
+      0.764
+     ],
+     [
+      3.5825,
+      0.9544
+     ]
+    ]
+   },
+   {
+    "instance": "CatBowl",
+    "hull": "UCX_CatBowl_01",
+    "polygon": [
+     [
+      5.3234,
+      4.2795
+     ],
+     [
+      5.3439,
+      4.2439
+     ],
+     [
+      5.3795,
+      4.2234
+     ],
+     [
+      5.4205,
+      4.2234
+     ],
+     [
+      5.4561,
+      4.2439
+     ],
+     [
+      5.4766,
+      4.2795
+     ],
+     [
+      5.4766,
+      4.3205
+     ],
+     [
+      5.4561,
+      4.3561
+     ],
+     [
+      5.4205,
+      4.3766
+     ],
+     [
+      5.3795,
+      4.3766
+     ],
+     [
+      5.3439,
+      4.3561
+     ],
+     [
+      5.3234,
+      4.3205
+     ]
+    ]
+   }
+  ],
+  "note": "Walkable floor = outline minus holes (2D hulls of colliders in the height band; the rug is walkable). Bake a navmesh from this or from LivingRoom_collider.glb. Front door modelled closed; open it adds the doorway."
+ },
+ "toggles": {
+  "lamps": {
+   "default": "on",
+   "states": {
+    "on": [
+     {
+      "set": "material",
+      "instance": "ReadingLamp",
+      "from": "M_LampBulbOff",
+      "to": "M_BulbOn"
+     },
+     {
+      "set": "material",
+      "instance": "ReadingLamp",
+      "from": "M_LinenShade",
+      "to": "M_LinenShadeLit"
+     },
+     {
+      "set": "material",
+      "instance": "Lamp_Console_S",
+      "from": "M_LampBulbOff",
+      "to": "M_BulbOn"
+     },
+     {
+      "set": "material",
+      "instance": "Lamp_Console_S",
+      "from": "M_LinenShade",
+      "to": "M_LinenShadeLit"
+     },
+     {
+      "set": "material",
+      "instance": "Lamp_Console_N",
+      "from": "M_LampBulbOff",
+      "to": "M_BulbOn"
+     },
+     {
+      "set": "material",
+      "instance": "Lamp_Console_N",
+      "from": "M_LinenShade",
+      "to": "M_LinenShadeLit"
+     },
+     {
+      "set": "material",
+      "instance": "Lamp_Side",
+      "from": "M_LampBulbOff",
+      "to": "M_BulbOn"
+     },
+     {
+      "set": "material",
+      "instance": "Lamp_Side",
+      "from": "M_LinenShade",
+      "to": "M_LinenShadeLit"
+     },
+     {
+      "set": "material",
+      "instance": "Pendant",
+      "from": "M_LampBulbOff",
+      "to": "M_BulbOn"
+     },
+     {
+      "set": "material",
+      "instance": "MediaBuiltin",
+      "from": "M_LampBulbOff",
+      "to": "M_BulbOn"
+     },
+     {
+      "set": "node_transform",
+      "instance": "LightSwitch_S",
+      "node": "Toggle",
+      "rotation": [
+       0,
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "set": "light",
+      "light": "MediaBuiltin/Lamp_Niche",
+      "value": true
+     },
+     {
+      "set": "light",
+      "light": "MediaBuiltin/Lamp_Shelf1",
+      "value": true
+     },
+     {
+      "set": "light",
+      "light": "MediaBuiltin/Lamp_Shelf2",
+      "value": true
+     },
+     {
+      "set": "light",
+      "light": "ReadingLamp/ReadingLampSpot",
+      "value": true
+     },
+     {
+      "set": "light",
+      "light": "Pendant/SputnikHub",
+      "value": true
+     },
+     {
+      "set": "light",
+      "light": "Lamp_Console_S/TableLampBulb",
+      "value": true
+     },
+     {
+      "set": "light",
+      "light": "Lamp_Console_N/TableLampBulb",
+      "value": true
+     },
+     {
+      "set": "light",
+      "light": "Lamp_Side/TableLampBulb",
+      "value": true
+     }
+    ],
+    "off": [
+     {
+      "set": "material",
+      "instance": "ReadingLamp",
+      "from": "M_BulbOn",
+      "to": "M_LampBulbOff"
+     },
+     {
+      "set": "material",
+      "instance": "ReadingLamp",
+      "from": "M_LinenShadeLit",
+      "to": "M_LinenShade"
+     },
+     {
+      "set": "material",
+      "instance": "Lamp_Console_S",
+      "from": "M_BulbOn",
+      "to": "M_LampBulbOff"
+     },
+     {
+      "set": "material",
+      "instance": "Lamp_Console_S",
+      "from": "M_LinenShadeLit",
+      "to": "M_LinenShade"
+     },
+     {
+      "set": "material",
+      "instance": "Lamp_Console_N",
+      "from": "M_BulbOn",
+      "to": "M_LampBulbOff"
+     },
+     {
+      "set": "material",
+      "instance": "Lamp_Console_N",
+      "from": "M_LinenShadeLit",
+      "to": "M_LinenShade"
+     },
+     {
+      "set": "material",
+      "instance": "Lamp_Side",
+      "from": "M_BulbOn",
+      "to": "M_LampBulbOff"
+     },
+     {
+      "set": "material",
+      "instance": "Lamp_Side",
+      "from": "M_LinenShadeLit",
+      "to": "M_LinenShade"
+     },
+     {
+      "set": "material",
+      "instance": "Pendant",
+      "from": "M_BulbOn",
+      "to": "M_LampBulbOff"
+     },
+     {
+      "set": "material",
+      "instance": "MediaBuiltin",
+      "from": "M_BulbOn",
+      "to": "M_LampBulbOff"
+     },
+     {
+      "set": "node_transform",
+      "instance": "LightSwitch_S",
+      "node": "Toggle",
+      "rotation": [
+       0.49999999999999994,
+       0.0,
+       0.0,
+       0.8660254037844387
+      ]
+     },
+     {
+      "set": "light",
+      "light": "MediaBuiltin/Lamp_Niche",
+      "value": false
+     },
+     {
+      "set": "light",
+      "light": "MediaBuiltin/Lamp_Shelf1",
+      "value": false
+     },
+     {
+      "set": "light",
+      "light": "MediaBuiltin/Lamp_Shelf2",
+      "value": false
+     },
+     {
+      "set": "light",
+      "light": "ReadingLamp/ReadingLampSpot",
+      "value": false
+     },
+     {
+      "set": "light",
+      "light": "Pendant/SputnikHub",
+      "value": false
+     },
+     {
+      "set": "light",
+      "light": "Lamp_Console_S/TableLampBulb",
+      "value": false
+     },
+     {
+      "set": "light",
+      "light": "Lamp_Console_N/TableLampBulb",
+      "value": false
+     },
+     {
+      "set": "light",
+      "light": "Lamp_Side/TableLampBulb",
+      "value": false
+     }
+    ]
+   },
+   "note": "Table lamps, reading lamp, sputnik pendant (on the door switch) and the three cabinet lights. Kit ships lamps lit."
+  },
+  "fire": {
+   "default": "on",
+   "states": {
+    "on": [
+     {
+      "set": "instance_visible",
+      "instance": "Fire_Flames",
+      "value": true
+     },
+     {
+      "set": "node_visible",
+      "instance": "Fire_Grate",
+      "node": "Embers",
+      "value": true
+     },
+     {
+      "set": "node_visible",
+      "instance": "Candle",
+      "node": "Flame",
+      "value": true
+     },
+     {
+      "set": "light",
+      "light": "Fire_Flames/FireFlicker",
+      "value": true
+     },
+     {
+      "set": "light",
+      "light": "Fire_Flames/FireGlow",
+      "value": true
+     },
+     {
+      "set": "light",
+      "light": "Candle/CandleFlame",
+      "value": true
+     }
+    ],
+    "off": [
+     {
+      "set": "instance_visible",
+      "instance": "Fire_Flames",
+      "value": false
+     },
+     {
+      "set": "node_visible",
+      "instance": "Fire_Grate",
+      "node": "Embers",
+      "value": false
+     },
+     {
+      "set": "node_visible",
+      "instance": "Candle",
+      "node": "Flame",
+      "value": false
+     },
+     {
+      "set": "light",
+      "light": "Fire_Flames/FireFlicker",
+      "value": false
+     },
+     {
+      "set": "light",
+      "light": "Fire_Flames/FireGlow",
+      "value": false
+     },
+     {
+      "set": "light",
+      "light": "Candle/CandleFlame",
+      "value": false
+     }
+    ]
+   },
+   "note": "Fireplace flames + embers + flicker light, and the console candle."
+  },
+  "tv": {
+   "default": "off",
+   "states": {
+    "on": [
+     {
+      "set": "node_visible",
+      "instance": "TV",
+      "node": "Screen",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "TV_ScreenOn",
+      "value": true
+     },
+     {
+      "set": "light",
+      "light": "TV_ScreenOn/TV_CRT_Glow",
+      "value": true
+     }
+    ],
+    "off": [
+     {
+      "set": "node_visible",
+      "instance": "TV",
+      "node": "Screen",
+      "value": true
+     },
+     {
+      "set": "instance_visible",
+      "instance": "TV_ScreenOn",
+      "value": false
+     },
+     {
+      "set": "light",
+      "light": "TV_ScreenOn/TV_CRT_Glow",
+      "value": false
+     }
+    ]
+   },
+   "note": "Black-and-white CRT: hide TV/Screen and show TV_Table_21_ScreenOn (carries the 80 lm glow)."
+  },
+  "hifi": {
+   "default": "on",
+   "states": {
+    "on": [
+     {
+      "set": "material",
+      "instance": "Receiver",
+      "node": "DialLamp",
+      "from": "M_El_DialOff",
+      "to": "M_El_DialLit"
+     },
+     {
+      "set": "light",
+      "light": "Receiver/Receiver_DialLamp",
+      "value": true
+     }
+    ],
+    "off": [
+     {
+      "set": "material",
+      "instance": "Receiver",
+      "node": "DialLamp",
+      "from": "M_El_DialLit",
+      "to": "M_El_DialOff"
+     },
+     {
+      "set": "light",
+      "light": "Receiver/Receiver_DialLamp",
+      "value": false
+     }
+    ]
+   }
+  },
+  "curtains": {
+   "default": "open",
+   "states": {
+    "open": [
+     {
+      "set": "node_transform",
+      "instance": "Curtains_S",
+      "node": "Panel_L",
+      "scale": [
+       0.45,
+       1,
+       1
+      ]
+     },
+     {
+      "set": "node_transform",
+      "instance": "Curtains_S",
+      "node": "Panel_R",
+      "scale": [
+       0.45,
+       1,
+       1
+      ]
+     },
+     {
+      "set": "node_transform",
+      "instance": "Curtains_N",
+      "node": "Panel_L",
+      "scale": [
+       0.45,
+       1,
+       1
+      ]
+     },
+     {
+      "set": "node_transform",
+      "instance": "Curtains_N",
+      "node": "Panel_R",
+      "scale": [
+       0.45,
+       1,
+       1
+      ]
+     }
+    ],
+    "closed": [
+     {
+      "set": "node_transform",
+      "instance": "Curtains_S",
+      "node": "Panel_L",
+      "scale": [
+       1.1754,
+       1,
+       1
+      ]
+     },
+     {
+      "set": "node_transform",
+      "instance": "Curtains_S",
+      "node": "Panel_R",
+      "scale": [
+       1.1752,
+       1,
+       1
+      ]
+     },
+     {
+      "set": "node_transform",
+      "instance": "Curtains_N",
+      "node": "Panel_L",
+      "scale": [
+       1.1556,
+       1,
+       1
+      ]
+     },
+     {
+      "set": "node_transform",
+      "instance": "Curtains_N",
+      "node": "Panel_R",
+      "scale": [
+       1.1625,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "note": "Pinch-pleat draperies scale in X about their outer rod-end pivots; sheers stay drawn (period daytime privacy)."
+  },
+  "door": {
+   "default": "closed",
+   "states": {
+    "closed": [
+     {
+      "set": "node_transform",
+      "instance": "Door_S_Leaf",
+      "node": "Door_110_Leaf",
+      "rotation": [
+       0,
+       0,
+       0,
+       1
+      ]
+     }
+    ],
+    "open": [
+     {
+      "set": "node_transform",
+      "instance": "Door_S_Leaf",
+      "node": "Door_110_Leaf",
+      "rotation": [
+       0.0,
+       0.6946583704589973,
+       0.0,
+       0.7193398003386512
+      ]
+     }
+    ]
+   },
+   "note": "Front door, hinge east, swings in to 88 degrees (parallel to the east wall, clear of the HVAC register)."
+  },
+  "cat": {
+   "default": "CatKibble_60",
+   "order": [
+    "CatKibble_100",
+    "CatKibble_80",
+    "CatKibble_60",
+    "CatKibble_40",
+    "CatKibble_20",
+    "CatKibble_Crumbs",
+    "empty"
+   ],
+   "states": {
+    "CatKibble_100": [
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_100",
+      "value": true
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_80",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_60",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_40",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_20",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_Crumbs",
+      "value": false
+     }
+    ],
+    "CatKibble_80": [
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_100",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_80",
+      "value": true
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_60",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_40",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_20",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_Crumbs",
+      "value": false
+     }
+    ],
+    "CatKibble_60": [
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_100",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_80",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_60",
+      "value": true
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_40",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_20",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_Crumbs",
+      "value": false
+     }
+    ],
+    "CatKibble_40": [
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_100",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_80",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_60",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_40",
+      "value": true
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_20",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_Crumbs",
+      "value": false
+     }
+    ],
+    "CatKibble_20": [
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_100",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_80",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_60",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_40",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_20",
+      "value": true
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_Crumbs",
+      "value": false
+     }
+    ],
+    "CatKibble_Crumbs": [
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_100",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_80",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_60",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_40",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_20",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_Crumbs",
+      "value": true
+     }
+    ],
+    "empty": [
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_100",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_80",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_60",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_40",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_20",
+      "value": false
+     },
+     {
+      "set": "instance_visible",
+      "instance": "Cat_CatKibble_Crumbs",
+      "value": false
+     }
+    ]
+   },
+   "note": "CatBowl fill states share the bowl's transform (ext/pet.py STATE_ORDER)."
+  },
+  "daylight": {
+   "default": "night",
+   "states": {
+    "day": [
+     {
+      "set": "light",
+      "light": "Daylight_Window_S",
+      "value": true
+     },
+     {
+      "set": "light",
+      "light": "Daylight_Window_N",
+      "value": true
+     },
+     {
+      "set": "light",
+      "light": "Daylight_Sun",
+      "value": true
+     },
+     {
+      "set": "light",
+      "light": "Daylight_Dining_Spill",
+      "value": true
+     },
+     {
+      "set": "toggle",
+      "toggle": "lamps",
+      "value": "off"
+     },
+     {
+      "set": "environment",
+      "value": "day"
+     }
+    ],
+    "night": [
+     {
+      "set": "light",
+      "light": "Daylight_Window_S",
+      "value": false
+     },
+     {
+      "set": "light",
+      "light": "Daylight_Window_N",
+      "value": false
+     },
+     {
+      "set": "light",
+      "light": "Daylight_Sun",
+      "value": false
+     },
+     {
+      "set": "light",
+      "light": "Daylight_Dining_Spill",
+      "value": false
+     },
+     {
+      "set": "toggle",
+      "toggle": "lamps",
+      "value": "on"
+     },
+     {
+      "set": "environment",
+      "value": "night"
+     }
+    ]
+   },
+   "note": "Day: window light only (lamps off). Night: lamps (+ fire) only."
+  }
+ },
+ "defaults": {
+  "daylight": "night",
+  "lamps": "on",
+  "fire": "on",
+  "tv": "off",
+  "hifi": "on",
+  "curtains": "open",
+  "door": "closed",
+  "cat": "CatKibble_60"
+ }
+}

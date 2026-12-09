@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><body style="margin:0;background:#ddd">
+<canvas id="out"></canvas>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const P=new URLSearchParams(location.search);
+const ids=(P.get('ids')||'').split(',').filter(Boolean), lod=P.get('lod')||'0', S=+(P.get('s')||320), cols=+(P.get('cols')||6), wire=P.get('wire')==='1', clear=P.get('bg')==='none', nolabel=P.get('nolabel')==='1';
+const base=P.get('base')||'../../assets', ao=P.get('ao');
+const dir=new THREE.Vector3(...(P.get('dir')||'0.75,0.55,1').split(',').map(Number)).normalize();
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:clear});r.setSize(S,S);r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.0;
+const scene=new THREE.Scene();if(!clear)scene.background=new THREE.Color(0xe9e5de);
+scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=0.9;
+const key=new THREE.DirectionalLight(0xfff2e0,1.6);key.position.set(2,4,3);scene.add(key);
+const cam=new THREE.PerspectiveCamera(30,1,0.005,50);
+const out=document.getElementById('out');const rows=Math.ceil(ids.length/cols);out.width=cols*S;out.height=rows*S;const g=out.getContext('2d');
+const loader=new GLTFLoader();
+for(let i=0;i<ids.length;i++){
+  const id=ids[i];let obj;
+  try{obj=(await loader.loadAsync(`${base}/${id}/${id}_LOD${lod}.glb`)).scene}catch(e){g.fillStyle='#f00';g.fillText(id+' ERR '+e.message,(i%cols)*S+6,Math.floor(i/cols)*S+30);continue}
+  if(P.get('lights')!=='1'){const ls=[];obj.traverse(o=>{if(o.isLight)ls.push(o)});ls.forEach(l=>l.parent.remove(l));}
+  else{try{obj.add((await loader.loadAsync(`${base}/${id}/${id}_lights.glb`)).scene)}catch(e){}}  // &lights=1: add <id>_lights.glb (same origin)
+  if(ao==='0')obj.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.vertexColors=false}});
+  if(ao==='raw')obj.traverse(o=>{if(o.isMesh){  // show the stored COLOR_0 value as grey level (0.5 -> 50% grey)
+    const c=o.geometry.attributes.color;
+    if(c){const a=new Float32Array(c.count*3);for(let k=0;k<c.count;k++){const v=Math.pow(c.getX(k),2.2);a[3*k]=a[3*k+1]=a[3*k+2]=v}o.geometry.setAttribute('color',new THREE.BufferAttribute(a,3))}
+    o.material=new THREE.MeshBasicMaterial({vertexColors:!!c,toneMapped:false}); if(!c)o.visible=false}});  // no COLOR_0 (glass, flames): hidden
+  if(ao==='only')obj.traverse(o=>{if(o.isMesh){o.material=new THREE.MeshStandardMaterial({vertexColors:true,color:0xdddddd,roughness:0.9})}});
+  if(P.get('sockets')==='1'){const bb=new THREE.Box3().setFromObject(obj),sz=bb.getSize(new THREE.Vector3()).length()*0.06,ss=[];
+    obj.traverse(o=>{if(o.name&&o.name.startsWith('SOCKET_'))ss.push(o)});
+    ss.forEach(o=>{const a=new THREE.AxesHelper(sz);a.material.depthTest=false;a.renderOrder=999;o.add(a)});}  // &sockets=1: RGB = XYZ axes
+  if(wire)obj.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.wireframe=true}});
+  scene.add(obj);const b=new THREE.Box3().setFromObject(obj),c=b.getCenter(new THREE.Vector3()),rad=b.getSize(new THREE.Vector3()).length()/2;
+  cam.position.copy(c).addScaledVector(dir,rad/Math.sin(THREE.MathUtils.degToRad(15))*1.02);cam.lookAt(c);cam.near=rad/50;cam.far=rad*20;cam.updateProjectionMatrix();
+  r.render(scene,cam);g.drawImage(r.domElement,(i%cols)*S,Math.floor(i/cols)*S);
+  if(!nolabel){g.fillStyle='#222';g.font='600 13px sans-serif';g.fillText(id,(i%cols)*S+6,Math.floor(i/cols)*S+18);}
+  scene.remove(obj);
+}
+document.title='done';
+</script></body></html>
