@@ -900,6 +900,73 @@
    }
   }
  },
+ "M_Outhouse_Wood": {
+  "bc": "T_Outhouse_Wood_BC.jpg",
+  "n": "T_Outhouse_Wood_N.jpg",
+  "orm": "T_Outhouse_Wood_ORM.jpg",
+  "mr": "T_Outhouse_Wood_ORM.jpg",
+  "ao": "T_Outhouse_Wood_ORM.jpg",
+  "tile": 1.0,
+  "rough": 1.0,
+  "metal": 1.0,
+  "nscale": 2.2
+ },
+ "M_Outhouse_WoodIn": {
+  "bc": "T_Outhouse_Wood_BC.jpg",
+  "n": "T_Outhouse_Wood_N.jpg",
+  "orm": "T_Outhouse_Wood_ORM.jpg",
+  "mr": "T_Outhouse_Wood_ORM.jpg",
+  "ao": "T_Outhouse_Wood_ORM.jpg",
+  "tile": 1.0,
+  "rough": 1.0,
+  "metal": 1.0,
+  "nscale": 1.2,
+  "color": [
+   0.125,
+   0.115,
+   0.105
+  ]
+ },
+ "M_Outhouse_Metal": {
+  "bc": "T_Outhouse_Metal_BC.jpg",
+  "n": "T_Outhouse_Metal_N.jpg",
+  "orm": "T_Outhouse_Metal_ORM.jpg",
+  "mr": "T_Outhouse_Metal_ORM.jpg",
+  "tile": 1.0,
+  "rough": 1.0,
+  "metal": 1.0,
+  "nscale": 1.0
+ },
+ "M_Outhouse_Decal": {
+  "bc": "T_Outhouse_Decal_BC.png",
+  "tile": 1.0,
+  "rough": 0.9,
+  "metal": 0.0,
+  "blend": true
+ },
+ "M_Outhouse_Card": {
+  "bc": "T_Outhouse_Decal_BC.png",
+  "tile": 1.0,
+  "rough": 0.9,
+  "metal": 0.0,
+  "blend": true,
+  "double": true
+ },
+ "M_Outhouse_Props": {
+  "bc": "T_Outhouse_Decal_BC.png",
+  "tile": 1.0,
+  "rough": 0.88,
+  "metal": 0.0
+ },
+ "M_Outhouse_Void": {
+  "color": [
+   0.006,
+   0.005,
+   0.005
+  ],
+  "rough": 1.0,
+  "metal": 0.0
+ },
  "M_Kibble": {
   "bc": "T_Kibble_BC.jpg",
   "n": "T_Kibble_N.jpg",
@@ -1580,6 +1647,349 @@
   "tile": 0.12,
   "rough": 0.9,
   "nscale": 0.8
+ },
+ "M_LiveOak_Bark": {
+  "bc": "T_LiveOak_Bark_BC.jpg",
+  "n": "T_LiveOak_Bark_N.jpg",
+  "orm": "T_LiveOak_Bark_ORM.jpg",
+  "ao": "T_LiveOak_Bark_ORM.jpg",
+  "tile": 1.0,
+  "rough": 1.0,
+  "metal": 1.0,
+  "nscale": 1.0
+ },
+ "M_LiveOak_Leaf": {
+  "bc": "T_LiveOak_Leaf_BC.png",
+  "n": "T_LiveOak_Leaf_N.jpg",
+  "tile": 1.0,
+  "rough": 0.66,
+  "metal": 0.0,
+  "mask": 0.45,
+  "double": true
+ },
+ "M_LiveOak_Impostor": {
+  "bc": "T_LiveOak_Imp_BC.png",
+  "n": "T_LiveOak_Imp_N.jpg",
+  "tile": 1.0,
+  "rough": 0.85,
+  "metal": 0.0,
+  "mask": 0.5,
+  "double": true
+ },
+ "M_Cypress_Bark": {
+  "bc": "T_Cypress_Bark_BC.jpg",
+  "n": "T_Cypress_Bark_N.jpg",
+  "orm": "T_Cypress_Bark_ORM.jpg",
+  "ao": "T_Cypress_Bark_ORM.jpg",
+  "tile": 1.0,
+  "rough": 1.0,
+  "metal": 1.0,
+  "nscale": 1.0
+ },
+ "M_Cypress_Leaf": {
+  "bc": "T_Cypress_Leaf_BC.png",
+  "n": "T_Cypress_Leaf_N.jpg",
+  "tile": 1.0,
+  "rough": 0.8,
+  "metal": 0.0,
+  "mask": 0.45,
+  "double": true,
+  "variants": {
+   "Summer": "M_Cypress_Leaf",
+   "Fall": "M_Cypress_Leaf_Fall"
+  }
+ },
+ "M_Cypress_Leaf_Fall": {
+  "bc": "T_Cypress_Leaf_Fall_BC.png",
+  "n": "T_Cypress_Leaf_N.jpg",
+  "tile": 1.0,
+  "rough": 0.8500000000000001,
+  "metal": 0.0,
+  "mask": 0.45,
+  "double": true
+ },
+ "M_Cypress_Impostor": {
+  "bc": "T_Cypress_Imp_BC.png",
+  "n": "T_Cypress_Imp_N.jpg",
+  "tile": 1.0,
+  "rough": 0.85,
+  "metal": 0.0,
+  "mask": 0.5,
+  "double": true,
+  "variants": {
+   "Summer": "M_Cypress_Impostor",
+   "Fall": "M_Cypress_Impostor_Fall"
+  }
+ },
+ "M_Cypress_Impostor_Fall": {
+  "bc": "T_Cypress_Imp_BC.png",
+  "n": "T_Cypress_Imp_N.jpg",
+  "tile": 1.0,
+  "rough": 0.85,
+  "metal": 0.0,
+  "mask": 0.5,
+  "double": true,
+  "gltf_ext": {
+   "KHR_texture_transform": {
+    "offset": [
+     0.0,
+     0.5
+    ],
+    "scale": [
+     1.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "M_Sweetgum_Bark": {
+  "bc": "T_Sweetgum_Bark_BC.jpg",
+  "n": "T_Sweetgum_Bark_N.jpg",
+  "orm": "T_Sweetgum_Bark_ORM.jpg",
+  "ao": "T_Sweetgum_Bark_ORM.jpg",
+  "tile": 1.0,
+  "rough": 1.0,
+  "metal": 1.0,
+  "nscale": 1.0
+ },
+ "M_Sweetgum_Leaf": {
+  "bc": "T_Sweetgum_Leaf_BC.png",
+  "n": "T_Sweetgum_Leaf_N.jpg",
+  "tile": 1.0,
+  "rough": 0.68,
+  "metal": 0.0,
+  "mask": 0.45,
+  "double": true,
+  "variants": {
+   "Summer": "M_Sweetgum_Leaf",
+   "Fall": "M_Sweetgum_Leaf_Fall"
+  }
+ },
+ "M_Sweetgum_Leaf_Fall": {
+  "bc": "T_Sweetgum_Leaf_Fall_BC.png",
+  "n": "T_Sweetgum_Leaf_N.jpg",
+  "tile": 1.0,
+  "rough": 0.7300000000000001,
+  "metal": 0.0,
+  "mask": 0.45,
+  "double": true
+ },
+ "M_Sweetgum_Impostor": {
+  "bc": "T_Sweetgum_Imp_BC.png",
+  "n": "T_Sweetgum_Imp_N.jpg",
+  "tile": 1.0,
+  "rough": 0.85,
+  "metal": 0.0,
+  "mask": 0.5,
+  "double": true,
+  "variants": {
+   "Summer": "M_Sweetgum_Impostor",
+   "Fall": "M_Sweetgum_Impostor_Fall"
+  }
+ },
+ "M_Sweetgum_Impostor_Fall": {
+  "bc": "T_Sweetgum_Imp_BC.png",
+  "n": "T_Sweetgum_Imp_N.jpg",
+  "tile": 1.0,
+  "rough": 0.85,
+  "metal": 0.0,
+  "mask": 0.5,
+  "double": true,
+  "gltf_ext": {
+   "KHR_texture_transform": {
+    "offset": [
+     0.0,
+     0.5
+    ],
+    "scale": [
+     1.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "M_PineLob_Bark": {
+  "bc": "T_PineLob_Bark_BC.jpg",
+  "n": "T_PineLob_Bark_N.jpg",
+  "orm": "T_PineLob_Bark_ORM.jpg",
+  "mr": "T_PineLob_Bark_ORM.jpg",
+  "ao": "T_PineLob_Bark_ORM.jpg",
+  "tile": 1.0,
+  "rough": 1.0,
+  "metal": 1.0,
+  "nscale": 1.0
+ },
+ "M_PineLong_Bark": {
+  "bc": "T_PineLong_Bark_BC.jpg",
+  "n": "T_PineLong_Bark_N.jpg",
+  "orm": "T_PineLong_Bark_ORM.jpg",
+  "mr": "T_PineLong_Bark_ORM.jpg",
+  "ao": "T_PineLong_Bark_ORM.jpg",
+  "tile": 1.0,
+  "rough": 1.0,
+  "metal": 1.0,
+  "nscale": 1.0
+ },
+ "M_PineDead_Bark": {
+  "bc": "T_PineDead_Bark_BC.jpg",
+  "n": "T_PineDead_Bark_N.jpg",
+  "orm": "T_PineDead_Bark_ORM.jpg",
+  "mr": "T_PineDead_Bark_ORM.jpg",
+  "ao": "T_PineDead_Bark_ORM.jpg",
+  "tile": 1.0,
+  "rough": 1.0,
+  "metal": 1.0,
+  "nscale": 1.0
+ },
+ "M_PineLob_Needles": {
+  "bc": "T_PineLob_Needles_BC.png",
+  "color": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "tile": 1.0,
+  "rough": 0.85,
+  "metal": 0.0,
+  "mask": 0.45,
+  "double": true,
+  "gltf_ext": {
+   "KHR_materials_specular": {
+    "specularFactor": 0.3
+   }
+  }
+ },
+ "M_PineLob_Impostor": {
+  "bc": "T_PineLob_Imp_BC.png",
+  "n": "T_PineLob_Imp_N.jpg",
+  "color": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "tile": 1.0,
+  "rough": 0.85,
+  "metal": 0.0,
+  "mask": 0.5,
+  "double": true,
+  "gltf_ext": {
+   "KHR_materials_specular": {
+    "specularFactor": 0.3
+   }
+  }
+ },
+ "M_PineLong_Needles": {
+  "bc": "T_PineLong_Needles_BC.png",
+  "color": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "tile": 1.0,
+  "rough": 0.85,
+  "metal": 0.0,
+  "mask": 0.45,
+  "double": true,
+  "gltf_ext": {
+   "KHR_materials_specular": {
+    "specularFactor": 0.3
+   }
+  }
+ },
+ "M_PineLong_Impostor": {
+  "bc": "T_PineLong_Imp_BC.png",
+  "n": "T_PineLong_Imp_N.jpg",
+  "color": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "tile": 1.0,
+  "rough": 0.85,
+  "metal": 0.0,
+  "mask": 0.5,
+  "double": true,
+  "gltf_ext": {
+   "KHR_materials_specular": {
+    "specularFactor": 0.3
+   }
+  }
+ },
+ "M_PineDead_Wood": {
+  "bc": "T_PineDead_Wood_BC.png",
+  "color": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "tile": 1.0,
+  "rough": 0.85,
+  "metal": 0.0,
+  "mask": 0.5,
+  "double": true
+ },
+ "M_Understory_Foliage": {
+  "bc": "T_Understory_BC.png",
+  "n": "T_Understory_N.jpg",
+  "orm": "T_Understory_ORM.jpg",
+  "mr": "T_Understory_ORM.jpg",
+  "ao": "T_Understory_ORM.jpg",
+  "ao_strength": 0.6,
+  "tile": 1.0,
+  "metal": 1.0,
+  "rough": 1.0,
+  "nscale": 1.0,
+  "mask": 0.45,
+  "double": true
+ },
+ "M_Understory_Seasonal": {
+  "bc": "T_Understory_BC.png",
+  "variants": {
+   "Summer": "M_Understory_Seasonal",
+   "Fall": "M_Understory_Seasonal_Fall"
+  },
+  "n": "T_Understory_N.jpg",
+  "orm": "T_Understory_ORM.jpg",
+  "mr": "T_Understory_ORM.jpg",
+  "ao": "T_Understory_ORM.jpg",
+  "ao_strength": 0.6,
+  "tile": 1.0,
+  "metal": 1.0,
+  "rough": 1.0,
+  "nscale": 1.0,
+  "mask": 0.45,
+  "double": true
+ },
+ "M_Understory_Seasonal_Fall": {
+  "bc": "T_Understory_Fall_BC.png",
+  "variants": {
+   "Summer": "M_Understory_Seasonal",
+   "Fall": "M_Understory_Seasonal_Fall"
+  },
+  "n": "T_Understory_N.jpg",
+  "orm": "T_Understory_ORM.jpg",
+  "mr": "T_Understory_ORM.jpg",
+  "ao": "T_Understory_ORM.jpg",
+  "ao_strength": 0.6,
+  "tile": 1.0,
+  "metal": 1.0,
+  "rough": 1.0,
+  "nscale": 1.0,
+  "mask": 0.45,
+  "double": true
+ },
+ "M_Understory_Ground": {
+  "bc": "T_Understory_BC.png",
+  "n": "T_Understory_N.jpg",
+  "orm": "T_Understory_ORM.jpg",
+  "mr": "T_Understory_ORM.jpg",
+  "ao": "T_Understory_ORM.jpg",
+  "ao_strength": 0.8,
+  "tile": 1.0,
+  "metal": 1.0,
+  "rough": 1.0,
+  "nscale": 1.0,
+  "mask": 0.5
  },
  "M_Pole_Shaft": {
   "bc": "T_Pole_Shaft_BC.jpg",

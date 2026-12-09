@@ -1,18 +1,18 @@
 # Living room asset kit: early-1960s USA
 
-125 game-ready assets: a 1960–62 American middle-class living room, plus the cat bowl set, a military range target, the M1911A1 and M14 service-weapon kits, the M60 machine gun with its M151 jeep pedestal mount and ammunition can, a 1962 prototype gunship (breakable for crashes) with its turret, stores and ground equipment, sandbags, sandbag walls and a sandbagged gun pit, street traffic signals, a railroad grade crossing and two telephone poles. Everything is generated from code in `tools/`. Every file is glTF 2.0 binary (`.glb`). The kit is assembled into a finished room in `room/`.
+160 game-ready assets: a 1960–62 American middle-class living room, plus the cat bowl set, a military range target, the M1911A1 and M14 service-weapon kits, the M60 machine gun with its M151 jeep pedestal mount and ammunition can, a 1962 prototype gunship (breakable for crashes) with its turret, stores and ground equipment, sandbags, sandbag walls and a sandbagged gun pit, street traffic signals, a railroad grade crossing, two telephone poles, a rural outhouse with a cat-head door cutout, and 34 pieces of rural Louisiana vegetation (pines, live oak, bald cypress, sweetgum, understory and ground cover) built for instancing into whole forests. Everything is generated from code in `tools/`. Every file is glTF 2.0 binary (`.glb`). The kit is assembled into a finished room in `room/`.
 
 Brand names on objects are invented. Weapons and ordnance are visual models only: externally visible parts, with no internal mechanism.
 
 ## Layout
 
 ```
-assets/<Id>/<Id>_LOD0.glb … _LODn.glb   render meshes (3 LODs; weapons, gunship, stores, street pieces and sandbag walls 4)
+assets/<Id>/<Id>_LOD0.glb … _LODn.glb   render meshes (3 LODs; weapons, gunship, stores, street pieces, sandbag walls, the outhouse and trees 4)
 assets/<Id>/<Id>_collider.glb           convex collision hulls (UCX_<Id>_NN)
 assets/<Id>/<Id>_LOD0_UCX.glb           LOD0 + hulls in one file (Unreal collision-by-name)
 assets/<Id>/<Id>_lights.glb             KHR_lights_punctual lights, only for assets that emit light
 assets/<Id>/<Id>_zones.json             target scoring polygons (Target_Cardboard_*)
-textures/                               151 shared textures (40 MB), referenced as ../../textures/<file>
+textures/                               201 shared textures (55 MB), referenced as ../../textures/<file>
 catalog.json                            per asset: category, placement, description, LOD tris and KB, bounds, materials, collider, nodes, sockets, lights
 materials.json                          the shared material library
 room/                                   assembled room: scene.json, LivingRoom_LOD0.glb, _collider.glb, _lights.glb
@@ -25,7 +25,7 @@ tools/                                  generators (Python + numpy + Pillow)
 ```
 cd tools
 python3 textures.py ../textures     # all textures, about 2 min
-python3 build.py --ucx              # all 125 assets, about 3.5 min on 4 cores (570 GLBs)
+python3 build.py --ucx              # all 160 assets, about 3.5 min on 4 cores (726 GLBs)
 python3 validate.py                 # structural check of every GLB: 0 issues at ship
 python3 room.py                     # assemble the room (about 12 s)
 python3 room_check.py --no-renders  # shell / collision / support / nav / lights checks
@@ -42,7 +42,7 @@ The kit is held to 1960–62:
 - ivory Bakelite two-prong outlets and toggle switches, round dial thermostat;
 - zip cord with molded two-prong plugs, incandescent lamps (2700 K), pinch-pleat drapery, a rubber plant.
 
-The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detectors. The outdoor families keep the same years: incandescent signal lamps behind glass roundels, lettered WALK / DONT WALK glass, a creosoted pole with glass insulators, jute burlap sandbags (no polypropylene), the early-pattern M60, and a 1962 helicopter test article.
+The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detectors. The outdoor families keep the same years: incandescent signal lamps behind glass roundels, lettered WALK / DONT WALK glass, a creosoted pole with glass insulators, jute burlap sandbags (no polypropylene), the early-pattern M60, a 1962 helicopter test article, a plank privy with a mail-order catalogue, and the native pine, oak, cypress and sweetgum of rural Louisiana.
 
 ## Conventions
 
@@ -63,6 +63,8 @@ The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detec
   - rotors, canopies, turret yaw and pitch, the crossing gate arm, the controller cabinet door, crossarms and insulators;
   - the gunship's breakable parts (see [Breakable gunship](#breakable-gunship-crash-parts));
   - the M60's feed cover, barrel, bipod legs and sights, the pedestal mount's yaw and pitch, and the ammo can lid;
+  - the outhouse's walls, door, latch, roof and seat lid (see [Outhouse](#outhouse-toolsextouthousepy));
+  - every tree's upper trunk, for felling (see [Destruction](#destruction-felling));
   - signal lamps as `_On` / `_Off` node pairs (see [Street signals](#street-signals-and-grade-crossing-toolsextstreetsignalspy)).
 
   Nodes can nest (`PARENTS`): a child's translation is relative to its parent's pivot, and each catalog node record gives `pivot` in asset space plus `parent` when nested. Each asset's description in catalog.json gives the motion values.
@@ -79,8 +81,9 @@ The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detec
   - In Unreal, multiply Base Color (or AO) by Vertex Color in the master material. In Unity, use a vertex-colour-aware shader.
   - Engines that ignore COLOR_0 still render correctly.
   - The sandbags use COLOR_0 for a per-bag tint (RGB multiplier) instead, with no baked AO.
+  - Vegetation uses COLOR_0 for baked canopy-interior and ground-contact darkening (no vertex AO bake), and carries the `_WIND` attribute (see [Wind](#wind-_wind)).
 - **Extensions used.**
-  - `KHR_materials_emissive_strength`, `KHR_materials_unlit`, `KHR_materials_sheen` (textiles, canvas), `KHR_materials_clearcoat` (lacquer, glaze), `KHR_materials_transmission` and `KHR_materials_ior` (canopy acrylic, glass insulators), `KHR_materials_variants` (sandbag conditions), `KHR_texture_transform` and `KHR_lights_punctual`, the last in the lights files only.
+  - `KHR_materials_emissive_strength`, `KHR_materials_unlit`, `KHR_materials_sheen` (textiles, canvas), `KHR_materials_clearcoat` (lacquer, glaze), `KHR_materials_transmission` and `KHR_materials_ior` (canopy acrylic, glass insulators), `KHR_materials_variants` (sandbag conditions, Summer / Fall foliage), `KHR_materials_specular` (pine needles), `KHR_texture_transform` and `KHR_lights_punctual`, the last in the lights files only.
   - Transmission materials are also flagged `BLEND`. In three.js, set `transparent = false` and `depthWrite = true` on them so the transmission pass refracts, and render with an environment map.
   - Every material still looks right if an extension is ignored.
 - **Lights.**
@@ -97,12 +100,14 @@ The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detec
 | LOD0 | 100% | under about 4 m (weapons: first person) |
 | LOD1 | about 50% | 4–10 m (weapons: third person) |
 | LOD2 | about 15–25% | beyond 10 m |
-| LOD3 | weapons, gunship, stores, street pieces and sandbag walls, about 1–8% | far |
+| LOD3 | weapons, gunship, stores, street pieces, sandbag walls and the outhouse, about 1–8%; trees, a crossed-quad impostor | far |
+
+Vegetation has its own distances, written per file in the root `extras.lod_distances_m`; see [Vegetation](#vegetation-toolsexttrees_pinepy-trees_broadleafpy-understorypy).
 
 ## Collision
 
 - Each `_collider.glb` holds convex hulls named `UCX_<Id>_00`, `_01` and so on. `--ucx` also writes them merged into `<Id>_LOD0_UCX.glb` for Unreal's collision-by-name.
-- Decorative items have no hulls: foliage, kibble states, wall plates, rotor blur discs.
+- Decorative items have no hulls: foliage, understory plants, ground-cover patches, kibble states, wall plates, rotor blur discs. Trees have trunk hulls only.
 - Hulls of moving parts ride their node; see [moving-part colliders](#moving-part-colliders). The catalog's `collider.moving_hulls` counts them per node.
 - **Unreal (Interchange glTF).** Import `_LOD0_UCX.glb`, then LOD1 and up as LODs of the same mesh.
 - **Unity (glTFast / UnityGLTF).** Instantiate the collider GLB as a child. Add a convex `MeshCollider` to each `UCX_` node and disable its renderer.
@@ -152,6 +157,7 @@ These are optional. A file whose builder does not use them is written byte for b
 - **Material variants.** `MATS[name]["variants"] = {"VariantName": "M_Other", …}` writes `KHR_materials_variants`. The listed materials are added to the file after the ones in use, the variant names go in the file's extension block, and every primitive that uses `M_name` maps each variant to its material. `validate.py` allows the extension.
 - **Vertex colour.** `Mesh.COL` (n × 3, 0–1) is written as `COLOR_0` (RGBA8, normalised). When a baked AO also exists the two are multiplied, and the AO edge refinement is skipped. `core.Mesh.copy` and `core.merge` carry COL; merged meshes without one get white.
 - **Lightmap packing.** The lightmap packer tries the default 256-cell grid first and retries on a 512- and then a 1024-cell grid only when the charts do not all fit. The catalog's `lightmap` record notes the `grid` when it is not 256.
+- **Wind attribute.** `Mesh.WIND` (n × 4, 0–1) is written as the custom vertex attribute `_WIND` (RGBA8, normalised). It survives the lightmap split, `core.Mesh.copy` and `core.merge` (merged meshes without one get zeros), and its presence skips the AO edge refinement. See [Wind](#wind-_wind) for the channel layout.
 
 ## Prototype gunship (`tools/ext/aircraft.py`)
 
@@ -385,6 +391,120 @@ The merged walls keep only the triangles that can be seen from above the ground.
 - **Sockets.** Wire_<arm>_<pin> sit at each insulator's wire groove, parented to the insulator. Climb_Base and Climb_Top are on Pole.
 - **Colliders.** Four stacked hulls follow the taper and sweep (under Pole), plus one box per crossarm (under its Crossarm node). Insulators have none. There are no wires or cables.
 
+## Outhouse (`tools/ext/outhouse.py`)
+
+- **Id.** `Outhouse`, category Architecture. 1.1 × 1.2 m, 2.1 m to the high front eave. LOD0–LOD3: 11,524 / 4,576 / 1,070 / 72 triangles; textures about 1.7 MB (`T_Outhouse_*`).
+- **Build.** A 2×4-framed box sheathed in weathered, patchwork, butt-jointed vertical boards, every board its own geometry. A single-slope corrugated-iron roof falls to the back, with an open vent gap under the front eave. A cat head and a star are cut right through the door. Inside: a one-hole bench seat with a hinged lid, a screened back vent under a weather hood, toilet paper on a nail and an old Tri-Parish Mercantile catalogue. Two timber skids and a loose step board.
+- **Materials.** Seven: `M_Outhouse_Wood`, `M_Outhouse_WoodIn`, `M_Outhouse_Metal`, `M_Outhouse_Decal`, `M_Outhouse_Card`, `M_Outhouse_Props` and `M_Outhouse_Void`. `M_Outhouse_WoodIn` is the same wood with a base colour factor of 0.125, so by day the cutouts read dark against the interior.
+- **Nodes.** All are in the rest pose; the root holds the skids and the floor.
+
+  | Node | Parent | Pivot | Motion |
+  |---|---|---|---|
+  | Wall_Front / Wall_Back / Wall_Left / Wall_Right | root | bottom outer edge of the wall | fall outward: Front +90° about X, Back −90° about X, Left +90° about Z, Right −90° about Z |
+  | Door | Wall_Front | strap-hinge axis, x −0.3075, z 0.6035 | opens −100° about +Y (swings out) |
+  | TurnButton | Wall_Front | its nail | −78° about +Z latches it across the door edge |
+  | Roof | root | centre | free body |
+  | Seat > Lid | root > Seat | Seat: floor under the seat box; Lid: back edge | Lid opens −96° about +X |
+  | Step | root | | loose board |
+
+- **Sockets.** Door_Handle and CatCutout ride the Door; Seat rides Seat; Lamp_Hook rides the Roof; Interior_Center and Entrance (facing out, rotated 180°) are at the root.
+- **Night.** Hang a warm point light on SOCKET_Lamp_Hook. It shines out through the cat, the star, the eave gap and the board gaps, and throws the cat and star onto the ground in front. The projection lands upside down because the lamp hangs above the cutout.
+- **Colliders.** 13 hulls, each riding its node (`collider.moving_hulls`): four on Wall_Front, one on each other wall, and one each on Door, Seat, Lid, Step and Roof. The floor and skids hull stays at the root.
+- **Destruction data.** The root node's extras hold `outhouse_destruction`:
+  - `total_mass_kg` (221.8);
+  - `panels`: one entry per breakable node, with `mass_kg`, `center`, `size`, `pivot`, its `fall` (axis and degrees) or `hinge` (axis and open_deg), and `children`;
+  - `boards`: 75 sheathing and door boards in their rest pose. Each has `node`, centre `c`, rotation `q` (x, y, z, w; the columns are U across the board, V along the grain and W out of the face), `wlt` (width, length and thickness) and `cut` (true for a notched board).
+
+  On a blast, either drop the panel nodes on their fall axes, or hide a panel and spawn one loose board per `boards` row as rigid bodies.
+
+## Vegetation (`tools/ext/trees_pine.py`, `trees_broadleaf.py`, `understory.py`)
+
+The natural vegetation of rural Louisiana around 1962: piney-woods uplands, live-oak home places and cypress-tupelo swamp. All 34 ids are in the Vegetation category. They are built to be instanced by the thousand: a mature tree is two materials and two draw calls at every distance (one at the impostor), and all variants of a species share one texture set.
+
+### Ids
+
+| Species | Ids | Height | LOD0 triangles | Notes |
+|---|---|---|---|---|
+| Loblolly pine (*Pinus taeda*) | Pine_Loblolly_A / B / C, Pine_Loblolly_Young | 22–27 m; young 7.6 m | 8.7–8.9k; young 4.7k | the commonest tree of the region; self-pruned straight bole, high crown |
+| Longleaf pine (*P. palustris*) | Pine_Longleaf_A / B, Pine_Longleaf_GrassStage | 26–28.5 m; grass stage 0.85 m | 4.4–4.7k; grass stage 272 | open savanna pine, long needle tufts at branch ends; the grass stage is a seedling |
+| Dead pine | Pine_Snag, Log_Pine_Fallen | 15.5 m snag; 9.6 m log | 1.7k; 1.1k | bare grey wood, broken top |
+| Southern live oak (*Quercus virginiana*) | Oak_Live_A / B, Oak_Live_Young | 11.5–13 m tall, 25–32 m spread; young 5.5 m | 19.7k; young 4.9k | the hero tree: low massive limbs, wide dome. 25 hulls including the big low limbs |
+| Bald cypress (*Taxodium distichum*) | Cypress_Bald_A / B, Cypress_Bald_OldStump, Cypress_Knees_Cluster | 22.5–25.5 m | 11.6–11.9k; stump 2.0k; knees 1.4k | buttressed, fluted base and feathery foliage. Summer / Fall (rusty orange) |
+| Sweetgum (*Liquidambar styraciflua*) | Sweetgum_A / B | 19–22 m | 8.4–8.8k | star-leaf bottomland tree with gumballs. Summer / Fall (red, purple, orange, yellow) |
+| Understory | Palmetto_Dwarf_A / B, Fern_Clump_A / B, Grass_Clump_A / B / C, Shrub_WaxMyrtle, Shrub_Yaupon, Bramble_Blackberry, Cattail_Clump, Reeds_Clump | 0.55–3.6 m | 216–2.7k | dwarf palmetto, cinnamon fern, bracken, wiregrass, broomsedge, pasture grass, wax myrtle, yaupon holly, blackberry, cattail and reeds. Grasses, ferns, cattail and reeds have Summer / Fall |
+| Spanish moss | SpanishMoss_Hang_A / B | 1.4 m / 0.6 m long | 264 / 192 | origin at the top attach point, hangs down −Y; parent it under a branch or a fence wire (`extras.attach`) |
+| Ground cover | GroundCover_LeafLitter_Patch, GroundCover_PineStraw_Patch | 2.8 × 2.4 m / 2.8 × 2.0 m | 140 | draped patches, rim tucked 2–3 cm under the terrain |
+
+- **Frame.** The origin is at the trunk base (plants: base centre) on the ground plane, +Y up, in real metres. Root flare and roots continue 0.15–0.3 m below y = 0, so trees sit on slopes without floating.
+- **Root extras.** `species`, `wind`, `lod_distances_m` and, on trees, `destruction`. Understory adds `cull_m`; cattail and reeds add `water_depth_m` (their origin is the pond or ditch bed, with the lower 0.3 m darkened as a wet band); moss adds `attach`; the patches add `ground_patch`.
+
+### LODs
+
+| | LOD0 | LOD1 | LOD2 | LOD3 |
+|---|---|---|---|---|
+| Mature tree | 0–25 m | 25–60 m, about 30–40% | 60–150 m, about 1.5k or less | 150 m+, impostor, 6–8 triangles |
+| Young pine, grass stage, fallen log | 0–15 / 20 m | to 35–45 m | to 70–100 m | impostor |
+| Shrubs, palmettos, bramble, cattail, reeds | 0–18 m | 18–50 m | 50 m+, cross-card, 6–8 triangles; cull at 150 m | |
+| Small plants (grass, fern, moss) | 0–15 m | 15–40 m | 40 m+, cross-card; cull at 90 m | |
+| Ground-cover patches | 0–15 m | 15 m+ (30 triangles); cull at 120 m | | |
+
+- `lod_distances_m` in each file's root extras lists the start distance of each LOD, beginning with 0; `cull_m` is where the understory stops drawing.
+- LOD1 and LOD2 keep the silhouette with fewer, larger clump cards on simplified branches, using the same atlas.
+- The tree impostor (LOD3) is two or three crossed vertical quads textured from a baked albedo, alpha and normal capture of LOD0 (`T_<Species>_Imp_BC` / `_N`), with all variants of a species sharing one atlas. Cypress and sweetgum have Fall impostor materials, switched by the same variant.
+
+### Materials and textures
+
+- A tree uses two materials per LOD (bark and foliage) plus one impostor material at LOD3. Cones, gumballs and seed heads are in the foliage atlas.
+- **Foliage is alphaMode MASK** (cutoff 0.4–0.5), double-sided, with PNG base colour + alpha. It is never BLEND, so it writes depth, casts real shadows and needs no sorting across thousands of instances.
+- **Engine requirements for foliage.**
+  - Render the MASK foliage with alpha-to-coverage under MSAA (three.js `material.alphaToCoverage = true`; Unity `AlphaToMask On`), or with temporal antialiasing in a deferred renderer. A plain hard cutoff makes fine needles alias and shimmer at distance.
+  - Mips must keep the alpha coverage, or crowns thin out and go see-through with distance. The atlases are push-pull filled so mips do not fringe dark; if your engine regenerates mips, turn on its coverage-preserving option where it has one (Unity: Mip Maps Preserve Coverage, at the material's cutoff).
+- **Foliage normals** are bent toward the canopy hull, so crowns shade as a soft volume and never show black back faces. COLOR_0 darkens the canopy interior (slightly blue) and the ground contact.
+- **Pine needles** carry `KHR_materials_specular` (0.3) to take the waxy sheen down.
+- **Seasons.** `KHR_materials_variants` with variants Summer and Fall on cypress, sweetgum, the grasses, ferns, cattail and reeds. Without the extension, swap `M_X` for `M_X_Fall` by name (`M_Cypress_Leaf_Fall`, `M_Sweetgum_Leaf_Fall`, `M_Understory_Seasonal_Fall` and the `_Impostor_Fall` materials).
+- **Texture cost on disk.**
+
+  | Set | Size | Used by |
+  |---|---|---|
+  | `T_PineLob_*` | 2.1 MB | loblolly |
+  | `T_PineLong_*` | 1.8 MB | longleaf |
+  | `T_PineDead_*` | 1.0 MB | snag and fallen log |
+  | `T_LiveOak_*` | 1.1 MB | live oak |
+  | `T_Cypress_*` | 1.4 MB | cypress, Summer and Fall |
+  | `T_Sweetgum_*` | 1.4 MB | sweetgum, Summer and Fall |
+  | `T_Understory_*` | 3.9 MB | all 16 understory ids: a 2048 RGBA atlas (2.7 MB), its Fall twin (1.1 MB), normal and ORM |
+
+  Three materials cover all of the understory (`M_Understory_Foliage`, `M_Understory_Seasonal` and `M_Understory_Ground`), so a mixed field of plants batches into very few draw calls.
+
+### Wind (`_WIND`)
+
+Every vegetation LOD, the impostors included, carries a custom vertex attribute `_WIND` (RGBA8, normalised 0–1). Read it in the vertex shader to sway the plant:
+
+| Channel | Meaning |
+|---|---|
+| R | Bend weight: 0 at the base, rising about quadratically with height to the top. Branches inherit their parent's value at the attachment point and add their own along their length. |
+| G | Phase: random, constant per branch, frond, blade or cane, so neighbouring parts do not move in lockstep. |
+| B | Flutter: 0 on wood and stems, rising to 1 at leaf, needle and blade tips and card edges. |
+| A | Hierarchy: 0 trunk or stem, 1/3 primary branch, 2/3 secondary branch or seed head, 1 foliage. |
+
+The root extras' `wind` gives `height` (m), `crown_radius` (m) and `stiffness` (0–1) to scale the motion per species. The pines are stiff boles with flexible crowns; live-oak limbs barely move but the leaves flutter; cypress is feathery; the moss hangs almost free (stiffness 0.05). Engines that ignore `_WIND` render the plants static. If your importer drops custom attributes, repack `_WIND` into a spare UV channel at import.
+
+### Destruction (felling)
+
+- Every tree with a real trunk (pines, snag, live oak, cypress A / B, sweetgum) has a node `Trunk_Upper` containing everything above a cut 0.4–0.8 m up: trunk, branches and foliage. Its pivot is at the trunk centre at the cut. What stays at the root is the stump and roots.
+- Two hidden break caps sit at the cut, with splintered wood, pale fresh wood in the centre and bark at the rim: `BreakCap_Trunk_Stump` (at the root) and `BreakCap_Trunk_Upper` (under Trunk_Upper), with extras `{"hidden": true, "break_cap": "Trunk", "side": "Stump" | "Upper"}`.
+- The root extras' `destruction` gives the `node`, `cut_height`, `pivot` and the cap names.
+- To fell a tree after a blast or a vehicle hit: show both caps, then rotate Trunk_Upper about a horizontal axis through its pivot, or detach it as a rigid body. The trunk hulls above the cut ride Trunk_Upper (`collider.moving_hulls: {"Trunk_Upper": n}`); the stump hulls stay at the root.
+- LOD0–LOD2 have the split; the LOD3 impostor does not.
+
+### Scattering forests
+
+- Random yaw, uniform scale 0.85–1.15 and a slight lean per instance keep repeats from showing. Mix the A / B / C variants.
+- Measured review scenes: a pine forest plot of 850 trees at about 930k triangles from a road; a cypress swamp at about 300k; a live-oak alley at about 180k; a longleaf savanna understory of 3,416 plants at 290k triangles in 15 draw calls.
+- Ground-cover patches: random yaw, non-uniform XZ scale 0.7–1.6 and 30–50% overlap, with each instance offset 0–8 mm in Y, for a continuous carpet.
+- Hang Spanish moss on live oak and cypress limbs, fence wire and power lines.
+- Plant cattail and reeds with their origin on the water bed, in 0–0.3 m of water.
+
 ## Gallery viewer
 
 - `viewer/index.html` loads `viewer/data/<id>.json` in a Web Worker, falling back to the main thread, with a progress bar, so the 10 MB gunship never blocks the page. It then uploads textures a few at a time and compiles shaders asynchronously before showing the asset.
@@ -396,7 +516,10 @@ The merged walls keep only the triangles that can be seen from above the ground.
   - **Spin rotors** spins the gunship's rotors.
   - **Break apart** throws off the gunship's breakable parts and shows their break caps. Nodes whose extras say `hidden: true` start hidden.
   - **Feed cover**, **Bipod**, **Dust cover** and **Traverse** work the M60 and its mount; **Lid closed** closes the ammo can and hides the belt.
-  - A condition picker switches the sandbags between New, Weathered, Wet and Rot through `KHR_materials_variants`.
+  - **Door open**, **Latch** and **Seat lid up** work the outhouse. Its **Break apart** drops the four walls outward and the roof onto the floor.
+  - On the trees, **Break apart** fells Trunk_Upper off the stump and shows the break caps.
+  - A variant picker switches between the files' `KHR_materials_variants`: the sandbag conditions, and Summer / Fall on the seasonal vegetation.
+  - MASK materials render with alpha-to-coverage on the antialiased canvas.
 - The collider overlay follows moving nodes.
 
 ## Assets
@@ -405,6 +528,7 @@ The merged walls keep only the triangles that can be seen from above the ground.
 |---|---|---|---|---|---|---|
 | FireplaceBreast | Architecture | 646 / 632 / 121 | 170.0 × 31.2 × 242.0 | 7 | – | fire |
 | HearthBench | Architecture | 178 / 86 / 26 | 240.0 × 45.0 × 38.0 | 1 | – | hearth |
+| Outhouse | Architecture | 11524 / 4576 / 1070 / 72 | 140.6 × 166.5 × 210.7 | 13 | 10 nodes, 6 sockets | ground |
 | BookRow_60 | Books | 5592 / 1922 / 262 | 61.6 × 18.6 × 24.8 | 1 | – | builtin shelves |
 | BookRow_75 | Books | 7064 / 2428 / 330 | 75.8 × 19.1 × 25.5 | 1 | – | builtin shelves |
 | BookStack_3 | Books | 882 / 302 / 40 | 32.8 × 28.0 × 9.0 | 1 | – | coffee |
@@ -508,6 +632,40 @@ The merged walls keep only the triangles that can be seen from above the ground.
 | Rug_9x12 | Textiles | 3854 / 1554 | 274.3 × 379.8 × 2.2 | 1 | – | rug |
 | Throw_Draped_SofaArm | Textiles | 4722 / 1728 / 386 | 47.7 × 54.4 × 47.3 | 0 | – | sofa |
 | Throw_Folded | Textiles | 5014 / 1610 / 256 | 52.8 × 42.2 × 6.3 | 1 | – | chairB / hearth |
+| Bramble_Blackberry | Vegetation | 1330 / 464 / 6 | 239.0 × 133.9 × 140.1 | 0 | – | ground |
+| Cattail_Clump | Vegetation | 990 / 168 / 8 | 107.2 × 146.8 × 200.7 | 0 | – | water edge, bed 0-0.3 m under water |
+| Cypress_Bald_A | Vegetation | 11598 / 3982 / 745 / 6 | 1370.2 × 1374.9 × 2457.5 | 4 | 3 nodes | ground (outdoor); instanced in forests |
+| Cypress_Bald_B | Vegetation | 11896 / 4058 / 804 / 6 | 2350.1 × 2048.7 × 2725.6 | 4 | 3 nodes | ground (outdoor); instanced in forests |
+| Cypress_Bald_OldStump | Vegetation | 1991 / 509 / 118 | 369.7 × 337.1 × 444.7 | 2 | – | ground or shallow water (outdoor), swamp props |
+| Cypress_Knees_Cluster | Vegetation | 1428 / 504 / 175 | 270.4 × 267.8 × 112.0 | 7 | – | ground or shallow water (outdoor), around bald cypress |
+| Fern_Clump_A | Vegetation | 476 / 80 / 6 | 137.8 × 134.6 × 70.8 | 0 | – | ground |
+| Fern_Clump_B | Vegetation | 418 / 144 / 6 | 143.3 × 187.8 × 65.3 | 0 | – | ground |
+| Grass_Clump_A | Vegetation | 240 / 40 / 6 | 116.7 × 96.8 × 104.6 | 0 | – | ground |
+| Grass_Clump_B | Vegetation | 216 / 40 / 6 | 117.5 × 116.2 × 136.9 | 0 | – | ground |
+| Grass_Clump_C | Vegetation | 216 / 36 / 6 | 123.3 × 114.0 × 79.7 | 0 | – | ground |
+| GroundCover_LeafLitter_Patch | Vegetation | 140 / 30 | 283.0 × 237.3 × 3.3 | 0 | – | ground |
+| GroundCover_PineStraw_Patch | Vegetation | 140 / 30 | 283.2 × 195.3 × 3.7 | 0 | – | ground |
+| Log_Pine_Fallen | Vegetation | 1062 / 422 / 96 / 20 | 964.9 × 84.6 × 56.3 | 3 | – | ground (terrain); partly sunk |
+| Oak_Live_A | Vegetation | 19696 / 7323 / 1353 / 6 | 2482.8 × 3188.4 × 1560.9 | 25 | 3 nodes | ground (outdoor); instanced in forests |
+| Oak_Live_B | Vegetation | 19700 / 7215 / 1460 / 6 | 3239.4 × 2788.1 × 1488.7 | 25 | 3 nodes | ground (outdoor); instanced in forests |
+| Oak_Live_Young | Vegetation | 4948 / 2102 / 505 / 6 | 816.8 × 633.5 × 712.4 | 2 | 3 nodes | ground (outdoor); instanced in forests |
+| Palmetto_Dwarf_A | Vegetation | 1100 / 300 / 6 | 162.8 × 161.0 × 158.7 | 0 | – | ground |
+| Palmetto_Dwarf_B | Vegetation | 770 / 210 / 6 | 146.0 × 119.0 × 130.4 | 0 | – | ground |
+| Pine_Loblolly_A | Vegetation | 8870 / 2650 / 1504 / 8 | 1378.2 × 942.7 × 2787.5 | 4 | 3 nodes | ground (terrain); instanced |
+| Pine_Loblolly_B | Vegetation | 8782 / 2654 / 1496 / 8 | 1102.3 × 1263.8 × 2696.7 | 4 | 3 nodes | ground (terrain); instanced |
+| Pine_Loblolly_C | Vegetation | 8676 / 2575 / 1476 / 8 | 1132.7 × 1102.7 × 2983.7 | 4 | 3 nodes | ground (terrain); instanced |
+| Pine_Loblolly_Young | Vegetation | 4736 / 2174 / 1148 / 8 | 532.2 × 494.2 × 860.3 | 3 | 3 nodes | ground (terrain); instanced |
+| Pine_Longleaf_A | Vegetation | 4650 / 1620 / 840 / 8 | 974.1 × 742.2 × 3067.0 | 4 | 3 nodes | ground (terrain); instanced |
+| Pine_Longleaf_B | Vegetation | 4350 / 1494 / 768 / 8 | 1023.0 × 800.8 × 2871.3 | 4 | 3 nodes | ground (terrain); instanced |
+| Pine_Longleaf_GrassStage | Vegetation | 272 / 90 / 18 / 4 | 103.6 × 110.5 × 81.9 | 0 | – | ground (terrain); instanced understory |
+| Pine_Snag | Vegetation | 1680 / 690 / 156 / 8 | 283.7 × 314.8 × 1611.3 | 4 | 3 nodes | ground (terrain); instanced |
+| Reeds_Clump | Vegetation | 868 / 252 / 8 | 149.4 × 178.1 × 276.4 | 0 | – | water edge, bed 0-0.3 m under water |
+| Shrub_WaxMyrtle | Vegetation | 2708 / 1026 / 8 | 339.2 × 321.7 × 358.5 | 0 | – | ground |
+| Shrub_Yaupon | Vegetation | 2530 / 930 / 8 | 360.8 × 248.0 × 299.9 | 0 | – | ground |
+| SpanishMoss_Hang_A | Vegetation | 264 / 60 / 8 | 38.6 × 30.9 × 138.0 | 0 | – | hang from a branch / fence wire (origin = attach point) |
+| SpanishMoss_Hang_B | Vegetation | 192 / 42 / 8 | 30.5 × 21.6 × 61.0 | 0 | – | hang from a branch / fence wire (origin = attach point) |
+| Sweetgum_A | Vegetation | 8397 / 2762 / 680 / 6 | 1124.4 × 1026.5 × 2090.7 | 4 | 3 nodes | ground (outdoor); instanced in forests |
+| Sweetgum_B | Vegetation | 8800 / 2774 / 718 / 6 | 1441.0 × 1452.2 × 2455.5 | 4 | 3 nodes | ground (outdoor); instanced in forests |
 | GroundHandlingWheels_Proto | Vehicles | 2432 / 1196 / 528 | 33.2 × 91.5 × 79.8 | 3 | 1 nodes | attach to Prototype_Gunship SOCKET_GHW_L and SOCKET_GHW_R (identity rotation) |
 | IntakeCovers_Proto | Vehicles | 2524 / 870 | 101.4 × 82.7 × 108.6 | 2 | 2 nodes | Prototype_Gunship space (same transform as the airframe) |
 | Prototype_Gunship | Vehicles | 94895 / 34993 / 8829 / 2160 | 334.2 × 1618.0 × 407.8 | 30 | 40 nodes, 9 lights, 18 sockets | ground (skids on the floor plane) or in flight |

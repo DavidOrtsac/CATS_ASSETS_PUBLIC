@@ -7744,6 +7744,316 @@
   }
  },
  {
+  "id": "Outhouse",
+  "category": "Architecture",
+  "placement": "ground",
+  "description": "Rural outhouse, 1.1 x 1.2 m, 2.1 m to the high front eave: 2x4 framed box sheathed in weathered, patchwork butt-jointed vertical boards (every board its own geometry), single-slope corrugated-iron roof falling to the back with an open vent gap under the front eave, a cat-head and a star cut right through the door, a one-hole bench seat inside with a hinged lid, screened back vent under a weather hood, toilet paper on a nail and an old mail-order catalogue. Two timber skids and a loose step board. NODES (rest pose; the root holds skids + floor): Wall_Front / Wall_Back / Wall_Left / Wall_Right pivot on the bottom outer edge of the wall (fall outward: Front +90 about X, Back -90 about X, Left +90 about Z, Right -90 about Z); Door (child of Wall_Front) pivots on the strap-hinge axis at x -0.3075 z 0.6035, opens -100 deg about +Y (swings out); TurnButton (child of Wall_Front) pivots on its nail, rotate -78 deg about +Z to latch (bar across the door edge); Roof pivots at its centre (free body); Seat pivots at the floor under the seat box; Lid (child of Seat) hinges on its back edge, opens -96 deg about +X; Step is a separate loose board. DESTRUCTIBLE: root extras 'outhouse_destruction' give every panel's mass, bounds, pivot and fall/hinge axis plus a per-board list (centre, rotation, width/length/thickness) for swapping a panel for loose boards. Colliders: thin hulls per wall panel, floor, seat, roof slab, step; moving hulls for Door, Lid, Roof. Sockets: Door_Handle, Seat, Interior_Center, Entrance, CatCutout, Lamp_Hook. Interior wood uses M_Outhouse_WoodIn (same textures, base colour factor 0.125) so the cutouts read dark by day; a light at Lamp_Hook shines out through the cat, the star and the board gaps at night.",
+  "lods": [
+   {
+    "file": "Outhouse_LOD0.glb",
+    "tris": 11524,
+    "kb": 833.0
+   },
+   {
+    "file": "Outhouse_LOD1.glb",
+    "tris": 4576,
+    "kb": 373.4
+   },
+   {
+    "file": "Outhouse_LOD2.glb",
+    "tris": 1070,
+    "kb": 109.1
+   },
+   {
+    "file": "Outhouse_LOD3.glb",
+    "tris": 72,
+    "kb": 37.1
+   }
+  ],
+  "materials": [
+   "M_Outhouse_Card",
+   "M_Outhouse_Decal",
+   "M_Outhouse_Metal",
+   "M_Outhouse_Props",
+   "M_Outhouse_Void",
+   "M_Outhouse_Wood",
+   "M_Outhouse_WoodIn"
+  ],
+  "bounds_min": [
+   -0.703,
+   0.0,
+   -0.7705
+  ],
+  "bounds_max": [
+   0.703,
+   2.1071,
+   0.895
+  ],
+  "size_m": [
+   1.406,
+   2.107,
+   1.665
+  ],
+  "nodes": [
+   {
+    "name": "Wall_Front",
+    "pivot": [
+     0.0,
+     0.095,
+     0.6
+    ]
+   },
+   {
+    "name": "Wall_Back",
+    "pivot": [
+     0.0,
+     0.095,
+     -0.6
+    ]
+   },
+   {
+    "name": "Wall_Left",
+    "pivot": [
+     -0.55,
+     0.095,
+     0.0
+    ]
+   },
+   {
+    "name": "Wall_Right",
+    "pivot": [
+     0.55,
+     0.095,
+     0.0
+    ]
+   },
+   {
+    "name": "Door",
+    "pivot": [
+     -0.3075,
+     0.262,
+     0.6035
+    ],
+    "parent": "Wall_Front"
+   },
+   {
+    "name": "TurnButton",
+    "pivot": [
+     0.351,
+     1.12,
+     0.6
+    ],
+    "parent": "Wall_Front"
+   },
+   {
+    "name": "Roof",
+    "pivot": [
+     0.0,
+     1.985,
+     -0.015
+    ]
+   },
+   {
+    "name": "Seat",
+    "pivot": [
+     0.0,
+     0.142,
+     -0.315
+    ]
+   },
+   {
+    "name": "Lid",
+    "pivot": [
+     0.0,
+     0.582,
+     -0.454
+    ],
+    "parent": "Seat"
+   },
+   {
+    "name": "Step",
+    "pivot": [
+     0.0,
+     0.0,
+     0.78
+    ]
+   }
+  ],
+  "sockets": [
+   {
+    "name": "Door_Handle",
+    "node": "SOCKET_Door_Handle",
+    "pos": [
+     0.252,
+     1.105,
+     0.652
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "parent": "Door"
+   },
+   {
+    "name": "Seat",
+    "node": "SOCKET_Seat",
+    "pos": [
+     0.0,
+     0.562,
+     -0.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "parent": "Seat"
+   },
+   {
+    "name": "Interior_Center",
+    "node": "SOCKET_Interior_Center",
+    "pos": [
+     0.0,
+     0.142,
+     0.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "parent": null
+   },
+   {
+    "name": "Entrance",
+    "node": "SOCKET_Entrance",
+    "pos": [
+     0.0,
+     0.0,
+     1.1
+    ],
+    "rot": [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   },
+   {
+    "name": "CatCutout",
+    "node": "SOCKET_CatCutout",
+    "pos": [
+     -0.088,
+     1.585,
+     0.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "parent": "Door"
+   },
+   {
+    "name": "Lamp_Hook",
+    "node": "SOCKET_Lamp_Hook",
+    "pos": [
+     0.0,
+     1.90028,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "parent": "Roof"
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Outhouse": {
+    "charts": 64,
+    "fill": 0.511,
+    "texels_per_m_at_128": 46.1
+   },
+   "Wall_Front": {
+    "charts": 288,
+    "fill": 0.36,
+    "texels_per_m_at_128": 33.4
+   },
+   "Wall_Back": {
+    "charts": 314,
+    "fill": 0.323,
+    "texels_per_m_at_128": 26.3
+   },
+   "Wall_Left": {
+    "charts": 256,
+    "fill": 0.332,
+    "texels_per_m_at_128": 26.9
+   },
+   "Wall_Right": {
+    "charts": 256,
+    "fill": 0.332,
+    "texels_per_m_at_128": 27.0
+   },
+   "Door": {
+    "charts": 217,
+    "fill": 0.394,
+    "texels_per_m_at_128": 46.1
+   },
+   "TurnButton": {
+    "charts": 7,
+    "fill": 0.787,
+    "texels_per_m_at_128": 1143.0
+   },
+   "Roof": {
+    "charts": 113,
+    "fill": 0.449,
+    "texels_per_m_at_128": 28.3
+   },
+   "Seat": {
+    "charts": 93,
+    "fill": 0.54,
+    "texels_per_m_at_128": 53.3
+   },
+   "Lid": {
+    "charts": 50,
+    "fill": 0.64,
+    "texels_per_m_at_128": 187.1
+   },
+   "Step": {
+    "charts": 25,
+    "fill": 0.772,
+    "texels_per_m_at_128": 126.0
+   }
+  },
+  "vertex_ao": true,
+  "collider": {
+   "file": "Outhouse_collider.glb",
+   "hulls": 13,
+   "moving_hulls": {
+    "Wall_Front": 4,
+    "Wall_Back": 1,
+    "Wall_Left": 1,
+    "Wall_Right": 1,
+    "Seat": 1,
+    "Lid": 1,
+    "Door": 1,
+    "Step": 1,
+    "Roof": 1
+   },
+   "ucx_combined": "Outhouse_LOD0_UCX.glb"
+  }
+ },
+ {
   "id": "CatBowl",
   "category": "Props",
   "placement": "floor (pet corner)",
@@ -12458,6 +12768,2502 @@
    "hulls": 2,
    "ucx_combined": "Coasters_Set_LOD0_UCX.glb"
   }
+ },
+ {
+  "id": "Cypress_Bald_OldStump",
+  "category": "Vegetation",
+  "placement": "ground or shallow water (outdoor), swamp props",
+  "description": "Giant logged bald-cypress stump from the early-1900s cutover: 2.9 m tall, ~2.3 m across the flat, weathered grey saw-cut top (slightly tilted), fluted buttress flaring to ~3.5 m and continuing below y=0 for standing water, two springboard notches chopped into the side, rotted-out hollow heart ~0.7 m across and 1.3 m deep, a young cypress sapling growing out of the hollow and swamp ferns on the rim. Static: no wind, no split; 2 convex UCX hulls. Materials M_Cypress_Bark + M_Cypress_Leaf (shared cypress atlas, Summer/Fall variants apply to the sapling).",
+  "lods": [
+   {
+    "file": "Cypress_Bald_OldStump_LOD0.glb",
+    "tris": 1991,
+    "kb": 81.4
+   },
+   {
+    "file": "Cypress_Bald_OldStump_LOD1.glb",
+    "tris": 509,
+    "kb": 28.2
+   },
+   {
+    "file": "Cypress_Bald_OldStump_LOD2.glb",
+    "tris": 118,
+    "kb": 10.8
+   }
+  ],
+  "materials": [
+   "M_Cypress_Bark",
+   "M_Cypress_Leaf"
+  ],
+  "bounds_min": [
+   -1.8019,
+   -0.3,
+   -1.6572
+  ],
+  "bounds_max": [
+   1.8952,
+   4.147,
+   1.7142
+  ],
+  "size_m": [
+   3.697,
+   4.447,
+   3.371
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Cypress_Bald_OldStump": {
+    "charts": 47,
+    "fill": 0.64,
+    "texels_per_m_at_128": 14.5
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "Cypress_Bald_OldStump_collider.glb",
+   "hulls": 2,
+   "ucx_combined": "Cypress_Bald_OldStump_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Cypress_Knees_Cluster",
+  "category": "Vegetation",
+  "placement": "ground or shallow water (outdoor), around bald cypress",
+  "description": "Cluster of 7 bald-cypress knees, 0.33-0.95 m tall, in a ~2.5 m patch: conical woody root outgrowths with knobby rounded tops, flared bases continuing below y=0, lobed cross-sections, darker water-stained lower part. Static: no wind, no split; one convex UCX hull per knee. Material M_Cypress_Bark.",
+  "lods": [
+   {
+    "file": "Cypress_Knees_Cluster_LOD0.glb",
+    "tris": 1428,
+    "kb": 73.0
+   },
+   {
+    "file": "Cypress_Knees_Cluster_LOD1.glb",
+    "tris": 504,
+    "kb": 29.5
+   },
+   {
+    "file": "Cypress_Knees_Cluster_LOD2.glb",
+    "tris": 175,
+    "kb": 14.3
+   }
+  ],
+  "materials": [
+   "M_Cypress_Bark"
+  ],
+  "bounds_min": [
+   -1.1395,
+   -0.15,
+   -1.0594
+  ],
+  "bounds_max": [
+   1.5644,
+   0.97,
+   1.6186
+  ],
+  "size_m": [
+   2.704,
+   1.12,
+   2.678
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Cypress_Knees_Cluster": {
+    "charts": 126,
+    "fill": 0.585,
+    "texels_per_m_at_128": 31.7
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "Cypress_Knees_Cluster_collider.glb",
+   "hulls": 7,
+   "ucx_combined": "Cypress_Knees_Cluster_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Oak_Live_A",
+  "category": "Vegetation",
+  "placement": "ground (outdoor); instanced in forests",
+  "description": "Southern live oak, plantation-alley form: 15.5 m tall, ~25 x 32 m spread (wider than tall). Short buttressed bole (1.6 m DBH) splitting at ~2.7 m into seven huge limbs that sweep out nearly horizontally and sag unevenly; one long limb kinks down to rest on the ground at a single point and rises again; broad dense dark evergreen dome, Spanish moss curtains, resurrection fern on the limb tops. Origin at the trunk base on the ground; roots/flare continue below y=0. 4 LODs (0-25 / 25-60 / 60-150 / 150+ m), LOD3 = impostor. COLOR_0 = baked canopy occlusion, _WIND = bend/phase/flutter/hierarchy. Destructible: node Trunk_Upper (pivot at the cut) + hidden break caps; UCX trunk hulls (moving hulls under Trunk_Upper).",
+  "lods": [
+   {
+    "file": "Oak_Live_A_LOD0.glb",
+    "tris": 19696,
+    "kb": 1342.5
+   },
+   {
+    "file": "Oak_Live_A_LOD1.glb",
+    "tris": 7323,
+    "kb": 505.7
+   },
+   {
+    "file": "Oak_Live_A_LOD2.glb",
+    "tris": 1353,
+    "kb": 101.6
+   },
+   {
+    "file": "Oak_Live_A_LOD3.glb",
+    "tris": 6,
+    "kb": 2.9
+   }
+  ],
+  "materials": [
+   "M_LiveOak_Bark",
+   "M_LiveOak_Leaf"
+  ],
+  "bounds_min": [
+   -12.847,
+   -0.3593,
+   -15.3995
+  ],
+  "bounds_max": [
+   11.9812,
+   15.2497,
+   16.4849
+  ],
+  "size_m": [
+   24.828,
+   15.609,
+   31.884
+  ],
+  "nodes": [
+   {
+    "name": "Trunk_Upper",
+    "pivot": [
+     0.0048,
+     0.6,
+     0.0008
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Stump",
+    "pivot": [
+     0.0048,
+     0.6,
+     0.0008
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Upper",
+    "pivot": [
+     0.0048,
+     0.6,
+     0.0008
+    ]
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Oak_Live_A": {
+    "charts": 6,
+    "fill": 0.65,
+    "texels_per_m_at_128": 33.6
+   },
+   "Trunk_Upper": {
+    "charts": 3636,
+    "fill": 0.212,
+    "texels_per_m_at_128": 0.8,
+    "grid": 512
+   },
+   "BreakCap_Trunk_Stump": {
+    "charts": 18,
+    "fill": 0.777,
+    "texels_per_m_at_128": 60.6
+   },
+   "BreakCap_Trunk_Upper": {
+    "charts": 18,
+    "fill": 0.777,
+    "texels_per_m_at_128": 60.6
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "Oak_Live_A_collider.glb",
+   "hulls": 25,
+   "moving_hulls": {
+    "Trunk_Upper": 24
+   },
+   "ucx_combined": "Oak_Live_A_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Oak_Live_B",
+  "category": "Vegetation",
+  "placement": "ground (outdoor); instanced in forests",
+  "description": "Southern live oak, asymmetric gnarly roadside form: 13.5 m tall, ~30 m spread, leaning bole splitting at 1.9 m, long sinuous limbs reaching out over the road side, one sagging to touch the ground, the rest above head height; crown pushed off-centre; heavy Spanish moss. Origin at the trunk base on the ground; roots/flare continue below y=0. 4 LODs (0-25 / 25-60 / 60-150 / 150+ m), LOD3 = impostor. COLOR_0 = baked canopy occlusion, _WIND = bend/phase/flutter/hierarchy. Destructible: node Trunk_Upper (pivot at the cut) + hidden break caps; UCX trunk hulls (moving hulls under Trunk_Upper).",
+  "lods": [
+   {
+    "file": "Oak_Live_B_LOD0.glb",
+    "tris": 19700,
+    "kb": 1355.2
+   },
+   {
+    "file": "Oak_Live_B_LOD1.glb",
+    "tris": 7215,
+    "kb": 502.7
+   },
+   {
+    "file": "Oak_Live_B_LOD2.glb",
+    "tris": 1460,
+    "kb": 110.2
+   },
+   {
+    "file": "Oak_Live_B_LOD3.glb",
+    "tris": 6,
+    "kb": 2.8
+   }
+  ],
+  "materials": [
+   "M_LiveOak_Bark",
+   "M_LiveOak_Leaf"
+  ],
+  "bounds_min": [
+   -13.4122,
+   -1.3248,
+   -15.4316
+  ],
+  "bounds_max": [
+   18.9821,
+   13.5618,
+   12.4496
+  ],
+  "size_m": [
+   32.394,
+   14.887,
+   27.881
+  ],
+  "nodes": [
+   {
+    "name": "Trunk_Upper",
+    "pivot": [
+     0.0225,
+     0.6,
+     0.009
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Stump",
+    "pivot": [
+     0.0225,
+     0.6,
+     0.009
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Upper",
+    "pivot": [
+     0.0225,
+     0.6,
+     0.009
+    ]
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Oak_Live_B": {
+    "charts": 8,
+    "fill": 0.691,
+    "texels_per_m_at_128": 33.3
+   },
+   "Trunk_Upper": {
+    "charts": 3726,
+    "fill": 0.206,
+    "texels_per_m_at_128": 0.7,
+    "grid": 512
+   },
+   "BreakCap_Trunk_Stump": {
+    "charts": 18,
+    "fill": 0.733,
+    "texels_per_m_at_128": 55.1
+   },
+   "BreakCap_Trunk_Upper": {
+    "charts": 18,
+    "fill": 0.733,
+    "texels_per_m_at_128": 55.1
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "Oak_Live_B_collider.glb",
+   "hulls": 25,
+   "moving_hulls": {
+    "Trunk_Upper": 24
+   },
+   "ucx_combined": "Oak_Live_B_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Oak_Live_Young",
+  "category": "Vegetation",
+  "placement": "ground (outdoor); instanced in forests",
+  "description": "Young southern live oak, 6 m tall, ~7 m spread: short trunk forking at 1.25 m into four ascending limbs, round dense crown, a few wisps of Spanish moss. Origin at the trunk base on the ground; roots/flare continue below y=0. 4 LODs (0-25 / 25-60 / 60-150 / 150+ m), LOD3 = impostor. COLOR_0 = baked canopy occlusion, _WIND = bend/phase/flutter/hierarchy. Destructible: node Trunk_Upper (pivot at the cut) + hidden break caps; UCX trunk hulls (moving hulls under Trunk_Upper).",
+  "lods": [
+   {
+    "file": "Oak_Live_Young_LOD0.glb",
+    "tris": 4948,
+    "kb": 333.6
+   },
+   {
+    "file": "Oak_Live_Young_LOD1.glb",
+    "tris": 2102,
+    "kb": 152.1
+   },
+   {
+    "file": "Oak_Live_Young_LOD2.glb",
+    "tris": 505,
+    "kb": 44.1
+   },
+   {
+    "file": "Oak_Live_Young_LOD3.glb",
+    "tris": 6,
+    "kb": 2.8
+   }
+  ],
+  "materials": [
+   "M_LiveOak_Bark",
+   "M_LiveOak_Leaf"
+  ],
+  "bounds_min": [
+   -4.9304,
+   -0.3522,
+   -3.091
+  ],
+  "bounds_max": [
+   3.2379,
+   6.7722,
+   3.2442
+  ],
+  "size_m": [
+   8.168,
+   7.124,
+   6.335
+  ],
+  "nodes": [
+   {
+    "name": "Trunk_Upper",
+    "pivot": [
+     0.0074,
+     0.45,
+     -0.0049
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Stump",
+    "pivot": [
+     0.0074,
+     0.45,
+     -0.0049
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Upper",
+    "pivot": [
+     0.0074,
+     0.45,
+     -0.0049
+    ]
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Oak_Live_Young": {
+    "charts": 4,
+    "fill": 0.593,
+    "texels_per_m_at_128": 100.9
+   },
+   "Trunk_Upper": {
+    "charts": 824,
+    "fill": 0.221,
+    "texels_per_m_at_128": 2.6
+   },
+   "BreakCap_Trunk_Stump": {
+    "charts": 4,
+    "fill": 0.821,
+    "texels_per_m_at_128": 374.7
+   },
+   "BreakCap_Trunk_Upper": {
+    "charts": 4,
+    "fill": 0.821,
+    "texels_per_m_at_128": 374.7
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "Oak_Live_Young_collider.glb",
+   "hulls": 2,
+   "moving_hulls": {
+    "Trunk_Upper": 1
+   },
+   "ucx_combined": "Oak_Live_Young_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Cypress_Bald_A",
+  "category": "Vegetation",
+  "placement": "ground (outdoor); instanced in forests",
+  "description": "Bald cypress, younger open conical crown: 24 m tall, ~13 m spread. Buttressed base with 8 fluted ridges flaring to ~3 m across at the waterline and continuing below y=0 (stands in 0.3-0.6 m of water or on dry ground; dark water-stain band to ~0.6 m); straight, strongly tapering bole; airy tiers of horizontal-to-drooping branches carrying layered, feathery two-ranked sprays; light Spanish moss. Origin at the trunk base on the ground; roots/flare continue below y=0. 4 LODs (0-25 / 25-60 / 60-150 / 150+ m), LOD3 = impostor. COLOR_0 = baked canopy occlusion, _WIND = bend/phase/flutter/hierarchy. Destructible: node Trunk_Upper (pivot at the cut) + hidden break caps; UCX trunk hulls (moving hulls under Trunk_Upper). Foliage material M_Cypress_Leaf with KHR_materials_variants Summer / Fall (M_Cypress_Leaf_Fall swaps the base colour atlas; the impostor swaps M_Cypress_Impostor -> M_Cypress_Impostor_Fall cells).",
+  "lods": [
+   {
+    "file": "Cypress_Bald_A_LOD0.glb",
+    "tris": 11598,
+    "kb": 830.2
+   },
+   {
+    "file": "Cypress_Bald_A_LOD1.glb",
+    "tris": 3982,
+    "kb": 282.8
+   },
+   {
+    "file": "Cypress_Bald_A_LOD2.glb",
+    "tris": 745,
+    "kb": 63.3
+   },
+   {
+    "file": "Cypress_Bald_A_LOD3.glb",
+    "tris": 6,
+    "kb": 3.5
+   }
+  ],
+  "materials": [
+   "M_Cypress_Bark",
+   "M_Cypress_Leaf"
+  ],
+  "bounds_min": [
+   -7.1547,
+   -0.5442,
+   -7.0299
+  ],
+  "bounds_max": [
+   6.5473,
+   24.0309,
+   6.7193
+  ],
+  "size_m": [
+   13.702,
+   24.575,
+   13.749
+  ],
+  "nodes": [
+   {
+    "name": "Trunk_Upper",
+    "pivot": [
+     0.0455,
+     0.8,
+     -0.0591
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Stump",
+    "pivot": [
+     0.0359,
+     0.4647,
+     -0.045
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Upper",
+    "pivot": [
+     0.0455,
+     0.8,
+     -0.0591
+    ]
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Cypress_Bald_A": {
+    "charts": 32,
+    "fill": 0.632,
+    "texels_per_m_at_128": 23.1
+   },
+   "Trunk_Upper": {
+    "charts": 2362,
+    "fill": 0.022,
+    "texels_per_m_at_128": 0.5
+   },
+   "BreakCap_Trunk_Stump": {
+    "charts": 56,
+    "fill": 0.691,
+    "texels_per_m_at_128": 32.8
+   },
+   "BreakCap_Trunk_Upper": {
+    "charts": 56,
+    "fill": 0.691,
+    "texels_per_m_at_128": 32.8
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "Cypress_Bald_A_collider.glb",
+   "hulls": 4,
+   "moving_hulls": {
+    "Trunk_Upper": 3
+   },
+   "ucx_combined": "Cypress_Bald_A_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Cypress_Bald_B",
+  "category": "Vegetation",
+  "placement": "ground (outdoor); instanced in forests",
+  "description": "Bald cypress, old-growth form: 27 m tall, ~20 m spread; broad 9-ridged fluted buttress with stain band, tall clear tapering bole, a few dead lower stubs, and a broad flat irregular crown of eight big crooked spreading limbs with layered sprays and bare dead spikes; light Spanish moss. Origin at the trunk base on the ground; roots/flare continue below y=0. 4 LODs (0-25 / 25-60 / 60-150 / 150+ m), LOD3 = impostor. COLOR_0 = baked canopy occlusion, _WIND = bend/phase/flutter/hierarchy. Destructible: node Trunk_Upper (pivot at the cut) + hidden break caps; UCX trunk hulls (moving hulls under Trunk_Upper). Foliage material M_Cypress_Leaf with KHR_materials_variants Summer / Fall (M_Cypress_Leaf_Fall swaps the base colour atlas; the impostor swaps M_Cypress_Impostor -> M_Cypress_Impostor_Fall cells).",
+  "lods": [
+   {
+    "file": "Cypress_Bald_B_LOD0.glb",
+    "tris": 11896,
+    "kb": 838.2
+   },
+   {
+    "file": "Cypress_Bald_B_LOD1.glb",
+    "tris": 4058,
+    "kb": 283.4
+   },
+   {
+    "file": "Cypress_Bald_B_LOD2.glb",
+    "tris": 804,
+    "kb": 66.1
+   },
+   {
+    "file": "Cypress_Bald_B_LOD3.glb",
+    "tris": 6,
+    "kb": 3.5
+   }
+  ],
+  "materials": [
+   "M_Cypress_Bark",
+   "M_Cypress_Leaf"
+  ],
+  "bounds_min": [
+   -11.9971,
+   -0.4633,
+   -9.3049
+  ],
+  "bounds_max": [
+   11.5035,
+   26.7925,
+   11.1823
+  ],
+  "size_m": [
+   23.501,
+   27.256,
+   20.487
+  ],
+  "nodes": [
+   {
+    "name": "Trunk_Upper",
+    "pivot": [
+     -0.0145,
+     0.8,
+     -0.0184
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Stump",
+    "pivot": [
+     -0.0115,
+     0.4665,
+     -0.0145
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Upper",
+    "pivot": [
+     -0.0145,
+     0.8,
+     -0.0184
+    ]
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Cypress_Bald_B": {
+    "charts": 57,
+    "fill": 0.616,
+    "texels_per_m_at_128": 16.6
+   },
+   "Trunk_Upper": {
+    "charts": 2274,
+    "fill": 0.027,
+    "texels_per_m_at_128": 0.5
+   },
+   "BreakCap_Trunk_Stump": {
+    "charts": 37,
+    "fill": 0.712,
+    "texels_per_m_at_128": 23.4
+   },
+   "BreakCap_Trunk_Upper": {
+    "charts": 37,
+    "fill": 0.712,
+    "texels_per_m_at_128": 23.4
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "Cypress_Bald_B_collider.glb",
+   "hulls": 4,
+   "moving_hulls": {
+    "Trunk_Upper": 3
+   },
+   "ucx_combined": "Cypress_Bald_B_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Sweetgum_A",
+  "category": "Vegetation",
+  "placement": "ground (outdoor); instanced in forests",
+  "description": "Sweetgum, young pyramidal form: 19 m tall, ~9 m spread; excurrent grey-brown furrowed bole, whorled ascending branches, glossy star-shaped 5-lobed leaves and hanging spiky gumballs. Origin at the trunk base on the ground; roots/flare continue below y=0. 4 LODs (0-25 / 25-60 / 60-150 / 150+ m), LOD3 = impostor. COLOR_0 = baked canopy occlusion, _WIND = bend/phase/flutter/hierarchy. Destructible: node Trunk_Upper (pivot at the cut) + hidden break caps; UCX trunk hulls (moving hulls under Trunk_Upper). Foliage material M_Sweetgum_Leaf with KHR_materials_variants Summer / Fall (M_Sweetgum_Leaf_Fall swaps the base colour atlas; the impostor swaps M_Sweetgum_Impostor -> M_Sweetgum_Impostor_Fall cells).",
+  "lods": [
+   {
+    "file": "Sweetgum_A_LOD0.glb",
+    "tris": 8397,
+    "kb": 594.8
+   },
+   {
+    "file": "Sweetgum_A_LOD1.glb",
+    "tris": 2762,
+    "kb": 204.3
+   },
+   {
+    "file": "Sweetgum_A_LOD2.glb",
+    "tris": 680,
+    "kb": 56.5
+   },
+   {
+    "file": "Sweetgum_A_LOD3.glb",
+    "tris": 6,
+    "kb": 3.5
+   }
+  ],
+  "materials": [
+   "M_Sweetgum_Bark",
+   "M_Sweetgum_Leaf"
+  ],
+  "bounds_min": [
+   -5.3103,
+   -0.4074,
+   -5.0606
+  ],
+  "bounds_max": [
+   5.934,
+   20.4992,
+   5.2049
+  ],
+  "size_m": [
+   11.244,
+   20.907,
+   10.265
+  ],
+  "nodes": [
+   {
+    "name": "Trunk_Upper",
+    "pivot": [
+     -0.0026,
+     0.5,
+     0.0139
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Stump",
+    "pivot": [
+     -0.0025,
+     0.3999,
+     0.0123
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Upper",
+    "pivot": [
+     -0.0026,
+     0.5,
+     0.0139
+    ]
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Sweetgum_A": {
+    "charts": 4,
+    "fill": 0.681,
+    "texels_per_m_at_128": 74.3
+   },
+   "Trunk_Upper": {
+    "charts": 1696,
+    "fill": 0.071,
+    "texels_per_m_at_128": 0.7
+   },
+   "BreakCap_Trunk_Stump": {
+    "charts": 11,
+    "fill": 0.755,
+    "texels_per_m_at_128": 169.5
+   },
+   "BreakCap_Trunk_Upper": {
+    "charts": 11,
+    "fill": 0.755,
+    "texels_per_m_at_128": 169.5
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "Sweetgum_A_collider.glb",
+   "hulls": 4,
+   "moving_hulls": {
+    "Trunk_Upper": 3
+   },
+   "ucx_combined": "Sweetgum_A_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Sweetgum_B",
+  "category": "Vegetation",
+  "placement": "ground (outdoor); instanced in forests",
+  "description": "Sweetgum, mature oval form: 24.5 m tall, ~14 m spread; clear bole to ~6 m, ascending limbs, oval crown, gumballs. Origin at the trunk base on the ground; roots/flare continue below y=0. 4 LODs (0-25 / 25-60 / 60-150 / 150+ m), LOD3 = impostor. COLOR_0 = baked canopy occlusion, _WIND = bend/phase/flutter/hierarchy. Destructible: node Trunk_Upper (pivot at the cut) + hidden break caps; UCX trunk hulls (moving hulls under Trunk_Upper). Foliage material M_Sweetgum_Leaf with KHR_materials_variants Summer / Fall (M_Sweetgum_Leaf_Fall swaps the base colour atlas; the impostor swaps M_Sweetgum_Impostor -> M_Sweetgum_Impostor_Fall cells).",
+  "lods": [
+   {
+    "file": "Sweetgum_B_LOD0.glb",
+    "tris": 8800,
+    "kb": 602.4
+   },
+   {
+    "file": "Sweetgum_B_LOD1.glb",
+    "tris": 2774,
+    "kb": 200.7
+   },
+   {
+    "file": "Sweetgum_B_LOD2.glb",
+    "tris": 718,
+    "kb": 59.1
+   },
+   {
+    "file": "Sweetgum_B_LOD3.glb",
+    "tris": 6,
+    "kb": 3.5
+   }
+  ],
+  "materials": [
+   "M_Sweetgum_Bark",
+   "M_Sweetgum_Leaf"
+  ],
+  "bounds_min": [
+   -8.0908,
+   -0.4259,
+   -6.2096
+  ],
+  "bounds_max": [
+   6.3196,
+   24.1294,
+   8.312
+  ],
+  "size_m": [
+   14.41,
+   24.555,
+   14.522
+  ],
+  "nodes": [
+   {
+    "name": "Trunk_Upper",
+    "pivot": [
+     -0.008,
+     0.5,
+     -0.033
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Stump",
+    "pivot": [
+     -0.0071,
+     0.3994,
+     -0.0294
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Upper",
+    "pivot": [
+     -0.008,
+     0.5,
+     -0.033
+    ]
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Sweetgum_B": {
+    "charts": 4,
+    "fill": 0.821,
+    "texels_per_m_at_128": 65.3
+   },
+   "Trunk_Upper": {
+    "charts": 1591,
+    "fill": 0.073,
+    "texels_per_m_at_128": 0.7
+   },
+   "BreakCap_Trunk_Stump": {
+    "charts": 6,
+    "fill": 0.81,
+    "texels_per_m_at_128": 124.4
+   },
+   "BreakCap_Trunk_Upper": {
+    "charts": 6,
+    "fill": 0.81,
+    "texels_per_m_at_128": 124.4
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "Sweetgum_B_collider.glb",
+   "hulls": 4,
+   "moving_hulls": {
+    "Trunk_Upper": 3
+   },
+   "ucx_combined": "Sweetgum_B_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Pine_Loblolly_A",
+  "category": "Vegetation",
+  "placement": "ground (terrain); instanced",
+  "description": "Mature loblolly pine, about 27 m tall (DBH 70 cm): long straight self-pruned bole with a few dead stubs, compact irregular crown of tufted 15-23 cm needles in the top third; red-brown plated bark, greyer low. Trunk breaks at 0.6 m (Trunk_Upper). LOD0-2 + impostor; wind data.",
+  "lods": [
+   {
+    "file": "Pine_Loblolly_A_LOD0.glb",
+    "tris": 8870,
+    "kb": 653.9
+   },
+   {
+    "file": "Pine_Loblolly_A_LOD1.glb",
+    "tris": 2650,
+    "kb": 198.2
+   },
+   {
+    "file": "Pine_Loblolly_A_LOD2.glb",
+    "tris": 1504,
+    "kb": 119.5
+   },
+   {
+    "file": "Pine_Loblolly_A_LOD3.glb",
+    "tris": 8,
+    "kb": 2.9
+   }
+  ],
+  "materials": [
+   "M_PineLob_Bark",
+   "M_PineLob_Needles"
+  ],
+  "bounds_min": [
+   -5.3867,
+   -0.27,
+   -5.4638
+  ],
+  "bounds_max": [
+   8.3958,
+   27.6055,
+   3.9631
+  ],
+  "size_m": [
+   13.782,
+   27.875,
+   9.427
+  ],
+  "nodes": [
+   {
+    "name": "Trunk_Upper",
+    "pivot": [
+     -0.002,
+     0.6,
+     -0.0013
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Stump",
+    "pivot": [
+     -0.002,
+     0.6,
+     -0.0013
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Upper",
+    "pivot": [
+     -0.002,
+     0.6,
+     -0.0013
+    ],
+    "parent": "Trunk_Upper"
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Pine_Loblolly_A": {
+    "charts": 28,
+    "fill": 0.585,
+    "texels_per_m_at_128": 28.6
+   },
+   "Trunk_Upper": {
+    "charts": 1960,
+    "fill": 0.048,
+    "texels_per_m_at_128": 1.0
+   },
+   "BreakCap_Trunk_Stump": {
+    "charts": 4,
+    "fill": 0.733,
+    "texels_per_m_at_128": 126.5
+   },
+   "BreakCap_Trunk_Upper": {
+    "charts": 3,
+    "fill": 0.766,
+    "texels_per_m_at_128": 132.1
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "Pine_Loblolly_A_collider.glb",
+   "hulls": 4,
+   "moving_hulls": {
+    "Trunk_Upper": 3
+   },
+   "ucx_combined": "Pine_Loblolly_A_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Pine_Loblolly_B",
+  "category": "Vegetation",
+  "placement": "ground (terrain); instanced",
+  "description": "Mature loblolly pine, about 26 m tall, leaning ~4.5 deg with a one-sided crown and a slight sweep in the bole. Trunk breaks at 0.55 m (Trunk_Upper). LOD0-2 + impostor; wind data.",
+  "lods": [
+   {
+    "file": "Pine_Loblolly_B_LOD0.glb",
+    "tris": 8782,
+    "kb": 645.8
+   },
+   {
+    "file": "Pine_Loblolly_B_LOD1.glb",
+    "tris": 2654,
+    "kb": 200.2
+   },
+   {
+    "file": "Pine_Loblolly_B_LOD2.glb",
+    "tris": 1496,
+    "kb": 119.4
+   },
+   {
+    "file": "Pine_Loblolly_B_LOD3.glb",
+    "tris": 8,
+    "kb": 2.9
+   }
+  ],
+  "materials": [
+   "M_PineLob_Bark",
+   "M_PineLob_Needles"
+  ],
+  "bounds_min": [
+   -2.2959,
+   -0.27,
+   -4.4217
+  ],
+  "bounds_max": [
+   8.7273,
+   26.6971,
+   8.2163
+  ],
+  "size_m": [
+   11.023,
+   26.967,
+   12.638
+  ],
+  "nodes": [
+   {
+    "name": "Trunk_Upper",
+    "pivot": [
+     0.0348,
+     0.55,
+     0.0257
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Stump",
+    "pivot": [
+     0.0348,
+     0.55,
+     0.0257
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Upper",
+    "pivot": [
+     0.0348,
+     0.55,
+     0.0257
+    ],
+    "parent": "Trunk_Upper"
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Pine_Loblolly_B": {
+    "charts": 28,
+    "fill": 0.533,
+    "texels_per_m_at_128": 29.4
+   },
+   "Trunk_Upper": {
+    "charts": 1930,
+    "fill": 0.05,
+    "texels_per_m_at_128": 1.0
+   },
+   "BreakCap_Trunk_Stump": {
+    "charts": 3,
+    "fill": 0.78,
+    "texels_per_m_at_128": 146.7
+   },
+   "BreakCap_Trunk_Upper": {
+    "charts": 4,
+    "fill": 0.755,
+    "texels_per_m_at_128": 140.1
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "Pine_Loblolly_B_collider.glb",
+   "hulls": 4,
+   "moving_hulls": {
+    "Trunk_Upper": 3
+   },
+   "ucx_combined": "Pine_Loblolly_B_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Pine_Loblolly_C",
+  "category": "Vegetation",
+  "placement": "ground (terrain); instanced",
+  "description": "Mature loblolly pine, about 29 m tall with a forked top (two leaders from ~23 m); tufted crown in the top third. Trunk breaks at 0.65 m (Trunk_Upper). LOD0-2 + impostor; wind data.",
+  "lods": [
+   {
+    "file": "Pine_Loblolly_C_LOD0.glb",
+    "tris": 8676,
+    "kb": 633.9
+   },
+   {
+    "file": "Pine_Loblolly_C_LOD1.glb",
+    "tris": 2575,
+    "kb": 193.1
+   },
+   {
+    "file": "Pine_Loblolly_C_LOD2.glb",
+    "tris": 1476,
+    "kb": 117.9
+   },
+   {
+    "file": "Pine_Loblolly_C_LOD3.glb",
+    "tris": 8,
+    "kb": 2.9
+   }
+  ],
+  "materials": [
+   "M_PineLob_Bark",
+   "M_PineLob_Needles"
+  ],
+  "bounds_min": [
+   -5.7815,
+   -0.27,
+   -5.4128
+  ],
+  "bounds_max": [
+   5.5455,
+   29.567,
+   5.6143
+  ],
+  "size_m": [
+   11.327,
+   29.837,
+   11.027
+  ],
+  "nodes": [
+   {
+    "name": "Trunk_Upper",
+    "pivot": [
+     -0.0009,
+     0.65,
+     0.0015
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Stump",
+    "pivot": [
+     -0.0009,
+     0.65,
+     0.0015
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Upper",
+    "pivot": [
+     -0.0009,
+     0.65,
+     0.0015
+    ],
+    "parent": "Trunk_Upper"
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Pine_Loblolly_C": {
+    "charts": 31,
+    "fill": 0.585,
+    "texels_per_m_at_128": 27.5
+   },
+   "Trunk_Upper": {
+    "charts": 1876,
+    "fill": 0.053,
+    "texels_per_m_at_128": 1.1
+   },
+   "BreakCap_Trunk_Stump": {
+    "charts": 2,
+    "fill": 0.714,
+    "texels_per_m_at_128": 129.4
+   },
+   "BreakCap_Trunk_Upper": {
+    "charts": 3,
+    "fill": 0.728,
+    "texels_per_m_at_128": 129.4
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "Pine_Loblolly_C_collider.glb",
+   "hulls": 4,
+   "moving_hulls": {
+    "Trunk_Upper": 3
+   },
+   "ucx_combined": "Pine_Loblolly_C_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Pine_Loblolly_Young",
+  "category": "Vegetation",
+  "placement": "ground (terrain); instanced",
+  "description": "Young plantation loblolly pine, about 8.5 m tall (DBH 15 cm): full conical crown carried low, made for row-planted stands. Trunk breaks at 0.4 m (Trunk_Upper). LOD0-2 + impostor; wind data.",
+  "lods": [
+   {
+    "file": "Pine_Loblolly_Young_LOD0.glb",
+    "tris": 4736,
+    "kb": 367.5
+   },
+   {
+    "file": "Pine_Loblolly_Young_LOD1.glb",
+    "tris": 2174,
+    "kb": 170.2
+   },
+   {
+    "file": "Pine_Loblolly_Young_LOD2.glb",
+    "tris": 1148,
+    "kb": 94.6
+   },
+   {
+    "file": "Pine_Loblolly_Young_LOD3.glb",
+    "tris": 8,
+    "kb": 3.0
+   }
+  ],
+  "materials": [
+   "M_PineLob_Bark",
+   "M_PineLob_Needles"
+  ],
+  "bounds_min": [
+   -2.4094,
+   -0.2225,
+   -2.3459
+  ],
+  "bounds_max": [
+   2.9121,
+   8.38,
+   2.5957
+  ],
+  "size_m": [
+   5.322,
+   8.603,
+   4.942
+  ],
+  "nodes": [
+   {
+    "name": "Trunk_Upper",
+    "pivot": [
+     0.0006,
+     0.4,
+     0.0012
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Stump",
+    "pivot": [
+     0.0006,
+     0.4,
+     0.0012
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Upper",
+    "pivot": [
+     0.0006,
+     0.4,
+     0.0012
+    ],
+    "parent": "Trunk_Upper"
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Pine_Loblolly_Young": {
+    "charts": 29,
+    "fill": 0.616,
+    "texels_per_m_at_128": 105.1
+   },
+   "Trunk_Upper": {
+    "charts": 1120,
+    "fill": 0.145,
+    "texels_per_m_at_128": 3.6
+   },
+   "BreakCap_Trunk_Stump": {
+    "charts": 22,
+    "fill": 0.67,
+    "texels_per_m_at_128": 355.1
+   },
+   "BreakCap_Trunk_Upper": {
+    "charts": 12,
+    "fill": 0.722,
+    "texels_per_m_at_128": 438.7
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "Pine_Loblolly_Young_collider.glb",
+   "hulls": 3,
+   "moving_hulls": {
+    "Trunk_Upper": 2
+   },
+   "ucx_combined": "Pine_Loblolly_Young_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Pine_Longleaf_A",
+  "category": "Vegetation",
+  "placement": "ground (terrain); instanced",
+  "description": "Mature longleaf pine, about 30 m tall: tall clear bole with thick orange-brown plated bark and a very open crown of a few thick upswept limbs ending in big drooping 25-40 cm needle foxtails. Trunk breaks at 0.6 m (Trunk_Upper). LOD0-2 + impostor; wind data.",
+  "lods": [
+   {
+    "file": "Pine_Longleaf_A_LOD0.glb",
+    "tris": 4650,
+    "kb": 308.2
+   },
+   {
+    "file": "Pine_Longleaf_A_LOD1.glb",
+    "tris": 1620,
+    "kb": 116.5
+   },
+   {
+    "file": "Pine_Longleaf_A_LOD2.glb",
+    "tris": 840,
+    "kb": 64.4
+   },
+   {
+    "file": "Pine_Longleaf_A_LOD3.glb",
+    "tris": 8,
+    "kb": 3.0
+   }
+  ],
+  "materials": [
+   "M_PineLong_Bark",
+   "M_PineLong_Needles"
+  ],
+  "bounds_min": [
+   -4.9612,
+   -0.27,
+   -4.3891
+  ],
+  "bounds_max": [
+   4.7801,
+   30.4004,
+   3.0332
+  ],
+  "size_m": [
+   9.741,
+   30.67,
+   7.422
+  ],
+  "nodes": [
+   {
+    "name": "Trunk_Upper",
+    "pivot": [
+     0.0003,
+     0.6,
+     -0.0006
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Stump",
+    "pivot": [
+     0.0003,
+     0.6,
+     -0.0006
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Upper",
+    "pivot": [
+     0.0003,
+     0.6,
+     -0.0006
+    ],
+    "parent": "Trunk_Upper"
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Pine_Longleaf_A": {
+    "charts": 28,
+    "fill": 0.526,
+    "texels_per_m_at_128": 32.4
+   },
+   "Trunk_Upper": {
+    "charts": 657,
+    "fill": 0.251,
+    "texels_per_m_at_128": 3.1
+   },
+   "BreakCap_Trunk_Stump": {
+    "charts": 1,
+    "fill": 0.956,
+    "texels_per_m_at_128": 202.9
+   },
+   "BreakCap_Trunk_Upper": {
+    "charts": 6,
+    "fill": 0.788,
+    "texels_per_m_at_128": 172.4
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "Pine_Longleaf_A_collider.glb",
+   "hulls": 4,
+   "moving_hulls": {
+    "Trunk_Upper": 3
+   },
+   "ucx_combined": "Pine_Longleaf_A_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Pine_Longleaf_B",
+  "category": "Vegetation",
+  "placement": "ground (terrain); instanced",
+  "description": "Mature longleaf pine, about 28 m tall, slight lean, sparse irregular crown of foxtail-tipped limbs. Trunk breaks at 0.55 m (Trunk_Upper). LOD0-2 + impostor; wind data.",
+  "lods": [
+   {
+    "file": "Pine_Longleaf_B_LOD0.glb",
+    "tris": 4350,
+    "kb": 290.5
+   },
+   {
+    "file": "Pine_Longleaf_B_LOD1.glb",
+    "tris": 1494,
+    "kb": 108.9
+   },
+   {
+    "file": "Pine_Longleaf_B_LOD2.glb",
+    "tris": 768,
+    "kb": 60.1
+   },
+   {
+    "file": "Pine_Longleaf_B_LOD3.glb",
+    "tris": 8,
+    "kb": 3.0
+   }
+  ],
+  "materials": [
+   "M_PineLong_Bark",
+   "M_PineLong_Needles"
+  ],
+  "bounds_min": [
+   -5.8644,
+   -0.27,
+   -3.9846
+  ],
+  "bounds_max": [
+   4.3659,
+   28.4431,
+   4.023
+  ],
+  "size_m": [
+   10.23,
+   28.713,
+   8.008
+  ],
+  "nodes": [
+   {
+    "name": "Trunk_Upper",
+    "pivot": [
+     -0.0102,
+     0.55,
+     0.0141
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Stump",
+    "pivot": [
+     -0.0102,
+     0.55,
+     0.0141
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Upper",
+    "pivot": [
+     -0.0102,
+     0.55,
+     0.0141
+    ],
+    "parent": "Trunk_Upper"
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Pine_Longleaf_B": {
+    "charts": 27,
+    "fill": 0.533,
+    "texels_per_m_at_128": 35.9
+   },
+   "Trunk_Upper": {
+    "charts": 612,
+    "fill": 0.282,
+    "texels_per_m_at_128": 3.3
+   },
+   "BreakCap_Trunk_Stump": {
+    "charts": 8,
+    "fill": 0.788,
+    "texels_per_m_at_128": 184.8
+   },
+   "BreakCap_Trunk_Upper": {
+    "charts": 12,
+    "fill": 0.844,
+    "texels_per_m_at_128": 182.8
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "Pine_Longleaf_B_collider.glb",
+   "hulls": 4,
+   "moving_hulls": {
+    "Trunk_Upper": 3
+   },
+   "ucx_combined": "Pine_Longleaf_B_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Pine_Snag",
+  "category": "Vegetation",
+  "placement": "ground (terrain); instanced",
+  "description": "Dead standing pine, about 16 m tall: snapped splintered top, grey bark falling off in patches over silvery checked wood, broken stubs and woodpecker holes. Bark and wood only. Trunk breaks at 0.55 m (Trunk_Upper). LOD0-2 + impostor.",
+  "lods": [
+   {
+    "file": "Pine_Snag_LOD0.glb",
+    "tris": 1680,
+    "kb": 117.4
+   },
+   {
+    "file": "Pine_Snag_LOD1.glb",
+    "tris": 690,
+    "kb": 53.6
+   },
+   {
+    "file": "Pine_Snag_LOD2.glb",
+    "tris": 156,
+    "kb": 18.3
+   },
+   {
+    "file": "Pine_Snag_LOD3.glb",
+    "tris": 8,
+    "kb": 2.9
+   }
+  ],
+  "materials": [
+   "M_PineDead_Bark",
+   "M_PineDead_Wood"
+  ],
+  "bounds_min": [
+   -1.4316,
+   -0.27,
+   -1.7122
+  ],
+  "bounds_max": [
+   1.4059,
+   15.843,
+   1.4362
+  ],
+  "size_m": [
+   2.837,
+   16.113,
+   3.148
+  ],
+  "nodes": [
+   {
+    "name": "Trunk_Upper",
+    "pivot": [
+     0.0003,
+     0.55,
+     0.0014
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Stump",
+    "pivot": [
+     0.0003,
+     0.55,
+     0.0014
+    ]
+   },
+   {
+    "name": "BreakCap_Trunk_Upper",
+    "pivot": [
+     0.0003,
+     0.55,
+     0.0014
+    ],
+    "parent": "Trunk_Upper"
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Pine_Snag": {
+    "charts": 21,
+    "fill": 0.562,
+    "texels_per_m_at_128": 42.4
+   },
+   "Trunk_Upper": {
+    "charts": 244,
+    "fill": 0.122,
+    "texels_per_m_at_128": 8.2
+   },
+   "BreakCap_Trunk_Stump": {
+    "charts": 7,
+    "fill": 0.788,
+    "texels_per_m_at_128": 217.0
+   },
+   "BreakCap_Trunk_Upper": {
+    "charts": 12,
+    "fill": 0.788,
+    "texels_per_m_at_128": 198.0
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "Pine_Snag_collider.glb",
+   "hulls": 4,
+   "moving_hulls": {
+    "Trunk_Upper": 3
+   },
+   "ucx_combined": "Pine_Snag_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Pine_Longleaf_GrassStage",
+  "category": "Vegetation",
+  "placement": "ground (terrain); instanced understory",
+  "description": "Longleaf pine seedling in the grass stage, about 0.8 m tall: a dense stemless fountain of 30-45 cm needles around a white bud at ground level. Cards only; LOD0-2 + cross-card LOD3; wind data.",
+  "lods": [
+   {
+    "file": "Pine_Longleaf_GrassStage_LOD0.glb",
+    "tris": 272,
+    "kb": 22.4
+   },
+   {
+    "file": "Pine_Longleaf_GrassStage_LOD1.glb",
+    "tris": 90,
+    "kb": 8.8
+   },
+   {
+    "file": "Pine_Longleaf_GrassStage_LOD2.glb",
+    "tris": 18,
+    "kb": 3.3
+   },
+   {
+    "file": "Pine_Longleaf_GrassStage_LOD3.glb",
+    "tris": 4,
+    "kb": 2.5
+   }
+  ],
+  "materials": [
+   "M_PineLong_Needles"
+  ],
+  "bounds_min": [
+   -0.5387,
+   -0.1592,
+   -0.5926
+  ],
+  "bounds_max": [
+   0.4969,
+   0.6593,
+   0.5122
+  ],
+  "size_m": [
+   1.036,
+   0.819,
+   1.105
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Pine_Longleaf_GrassStage": {
+    "charts": 64,
+    "fill": 0.64,
+    "texels_per_m_at_128": 25.1
+   }
+  },
+  "vertex_ao": false
+ },
+ {
+  "id": "Log_Pine_Fallen",
+  "category": "Vegetation",
+  "placement": "ground (terrain); partly sunk",
+  "description": "Fallen pine log, about 9.5 m long and 45 cm across: partly sunk into the ground, peeling grey bark over silvery wood, splintered broken end, short stub branches, moss on the ground side. No wind, not breakable; 3 convex hulls along the log.",
+  "lods": [
+   {
+    "file": "Log_Pine_Fallen_LOD0.glb",
+    "tris": 1062,
+    "kb": 60.8
+   },
+   {
+    "file": "Log_Pine_Fallen_LOD1.glb",
+    "tris": 422,
+    "kb": 27.4
+   },
+   {
+    "file": "Log_Pine_Fallen_LOD2.glb",
+    "tris": 96,
+    "kb": 9.2
+   },
+   {
+    "file": "Log_Pine_Fallen_LOD3.glb",
+    "tris": 20,
+    "kb": 5.3
+   }
+  ],
+  "materials": [
+   "M_PineDead_Bark",
+   "M_PineDead_Wood"
+  ],
+  "bounds_min": [
+   -4.6418,
+   -0.2406,
+   -0.3901
+  ],
+  "bounds_max": [
+   5.0075,
+   0.3223,
+   0.4555
+  ],
+  "size_m": [
+   9.649,
+   0.563,
+   0.846
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Log_Pine_Fallen": {
+    "charts": 84,
+    "fill": 0.203,
+    "texels_per_m_at_128": 13.1
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "Log_Pine_Fallen_collider.glb",
+   "hulls": 3,
+   "ucx_combined": "Log_Pine_Fallen_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Palmetto_Dwarf_A",
+  "category": "Vegetation",
+  "placement": "ground",
+  "description": "Dwarf palmetto (Sabal minor), 1.6 m across, 1.6 m tall: 8 pleated fan leaves on long petioles, 2 dead drooping fronds. Origin base centre. Shared T_Understory atlas, _WIND on every LOD, LOD2 cross-card baked from LOD0.",
+  "lods": [
+   {
+    "file": "Palmetto_Dwarf_A_LOD0.glb",
+    "tris": 1100,
+    "kb": 77.7
+   },
+   {
+    "file": "Palmetto_Dwarf_A_LOD1.glb",
+    "tris": 300,
+    "kb": 27.6
+   },
+   {
+    "file": "Palmetto_Dwarf_A_LOD2.glb",
+    "tris": 6,
+    "kb": 2.9
+   }
+  ],
+  "materials": [
+   "M_Understory_Foliage"
+  ],
+  "bounds_min": [
+   -0.7776,
+   -0.5135,
+   -0.7419
+  ],
+  "bounds_max": [
+   0.8509,
+   1.0737,
+   0.8677
+  ],
+  "size_m": [
+   1.628,
+   1.587,
+   1.61
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Palmetto_Dwarf_A": {
+    "charts": 140,
+    "fill": 0.469,
+    "texels_per_m_at_128": 29.0
+   }
+  },
+  "vertex_ao": false
+ },
+ {
+  "id": "Palmetto_Dwarf_B",
+  "category": "Vegetation",
+  "placement": "ground",
+  "description": "Dwarf palmetto (Sabal minor), smaller 1.3 m clump: 6 pleated fans, 1 dead frond. Origin base centre. Shared T_Understory atlas, _WIND on every LOD, LOD2 cross-card baked from LOD0.",
+  "lods": [
+   {
+    "file": "Palmetto_Dwarf_B_LOD0.glb",
+    "tris": 770,
+    "kb": 54.7
+   },
+   {
+    "file": "Palmetto_Dwarf_B_LOD1.glb",
+    "tris": 210,
+    "kb": 19.7
+   },
+   {
+    "file": "Palmetto_Dwarf_B_LOD2.glb",
+    "tris": 6,
+    "kb": 2.9
+   }
+  ],
+  "materials": [
+   "M_Understory_Foliage"
+  ],
+  "bounds_min": [
+   -0.7217,
+   -0.3548,
+   -0.5207
+  ],
+  "bounds_max": [
+   0.7385,
+   0.9491,
+   0.6693
+  ],
+  "size_m": [
+   1.46,
+   1.304,
+   1.19
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Palmetto_Dwarf_B": {
+    "charts": 74,
+    "fill": 0.526,
+    "texels_per_m_at_128": 50.1
+   }
+  },
+  "vertex_ao": false
+ },
+ {
+  "id": "Fern_Clump_A",
+  "category": "Vegetation",
+  "placement": "ground",
+  "description": "Cinnamon fern clump 1.4 m across, 0.7 m tall, arching fronds + cinnamon fertile fronds. Variants Summer / Fall (russet). Shared T_Understory atlas, _WIND on every LOD, LOD2 cross-card baked from LOD0.",
+  "lods": [
+   {
+    "file": "Fern_Clump_A_LOD0.glb",
+    "tris": 476,
+    "kb": 30.1
+   },
+   {
+    "file": "Fern_Clump_A_LOD1.glb",
+    "tris": 80,
+    "kb": 9.5
+   },
+   {
+    "file": "Fern_Clump_A_LOD2.glb",
+    "tris": 6,
+    "kb": 3.6
+   }
+  ],
+  "materials": [
+   "M_Understory_Seasonal"
+  ],
+  "bounds_min": [
+   -0.7191,
+   -0.1017,
+   -0.7202
+  ],
+  "bounds_max": [
+   0.659,
+   0.6066,
+   0.6256
+  ],
+  "size_m": [
+   1.378,
+   0.708,
+   1.346
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Fern_Clump_A": {
+    "charts": 46,
+    "fill": 0.608,
+    "texels_per_m_at_128": 62.4
+   }
+  },
+  "vertex_ao": false
+ },
+ {
+  "id": "Fern_Clump_B",
+  "category": "Vegetation",
+  "placement": "ground",
+  "description": "Bracken-like fern clump 1.4 x 1.9 m, 0.65 m tall, horizontal triangular blades. Variants Summer / Fall (rust). Shared T_Understory atlas, _WIND on every LOD, LOD2 cross-card baked from LOD0.",
+  "lods": [
+   {
+    "file": "Fern_Clump_B_LOD0.glb",
+    "tris": 418,
+    "kb": 31.9
+   },
+   {
+    "file": "Fern_Clump_B_LOD1.glb",
+    "tris": 144,
+    "kb": 15.5
+   },
+   {
+    "file": "Fern_Clump_B_LOD2.glb",
+    "tris": 6,
+    "kb": 3.6
+   }
+  ],
+  "materials": [
+   "M_Understory_Seasonal"
+  ],
+  "bounds_min": [
+   -0.6665,
+   -0.1012,
+   -1.0164
+  ],
+  "bounds_max": [
+   0.7668,
+   0.5522,
+   0.862
+  ],
+  "size_m": [
+   1.433,
+   0.653,
+   1.878
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Fern_Clump_B": {
+    "charts": 78,
+    "fill": 0.548,
+    "texels_per_m_at_128": 49.4
+   }
+  },
+  "vertex_ao": false
+ },
+ {
+  "id": "Grass_Clump_A",
+  "category": "Vegetation",
+  "placement": "ground",
+  "description": "Wiregrass (Aristida stricta) tussock 1.1 m across, 0.6 m blades + seed stalks to 1.05 m. Variants Summer / Fall (straw). Shared T_Understory atlas, _WIND on every LOD, LOD2 cross-card baked from LOD0.",
+  "lods": [
+   {
+    "file": "Grass_Clump_A_LOD0.glb",
+    "tris": 240,
+    "kb": 20.4
+   },
+   {
+    "file": "Grass_Clump_A_LOD1.glb",
+    "tris": 40,
+    "kb": 6.7
+   },
+   {
+    "file": "Grass_Clump_A_LOD2.glb",
+    "tris": 6,
+    "kb": 3.6
+   }
+  ],
+  "materials": [
+   "M_Understory_Seasonal"
+  ],
+  "bounds_min": [
+   -0.5566,
+   -0.06,
+   -0.4736
+  ],
+  "bounds_max": [
+   0.6107,
+   0.9858,
+   0.4945
+  ],
+  "size_m": [
+   1.167,
+   1.046,
+   0.968
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Grass_Clump_A": {
+    "charts": 51,
+    "fill": 0.624,
+    "texels_per_m_at_128": 42.0
+   }
+  },
+  "vertex_ao": false
+ },
+ {
+  "id": "Grass_Clump_B",
+  "category": "Vegetation",
+  "placement": "ground",
+  "description": "Broomsedge (Andropogon virginicus) clump, culms to 1.4 m, tawny. Variants Summer / Fall (copper-orange). Shared T_Understory atlas, _WIND on every LOD, LOD2 cross-card baked from LOD0.",
+  "lods": [
+   {
+    "file": "Grass_Clump_B_LOD0.glb",
+    "tris": 216,
+    "kb": 17.0
+   },
+   {
+    "file": "Grass_Clump_B_LOD1.glb",
+    "tris": 40,
+    "kb": 6.0
+   },
+   {
+    "file": "Grass_Clump_B_LOD2.glb",
+    "tris": 6,
+    "kb": 3.6
+   }
+  ],
+  "materials": [
+   "M_Understory_Seasonal"
+  ],
+  "bounds_min": [
+   -0.5846,
+   -0.06,
+   -0.5359
+  ],
+  "bounds_max": [
+   0.5906,
+   1.3087,
+   0.6259
+  ],
+  "size_m": [
+   1.175,
+   1.369,
+   1.162
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Grass_Clump_B": {
+    "charts": 28,
+    "fill": 0.632,
+    "texels_per_m_at_128": 29.6
+   }
+  },
+  "vertex_ao": false
+ },
+ {
+  "id": "Grass_Clump_C",
+  "category": "Vegetation",
+  "placement": "ground",
+  "description": "Green pasture-edge grass clump, 0.8 m with seed heads. Variants Summer / Fall (olive-tan). Shared T_Understory atlas, _WIND on every LOD, LOD2 cross-card baked from LOD0.",
+  "lods": [
+   {
+    "file": "Grass_Clump_C_LOD0.glb",
+    "tris": 216,
+    "kb": 18.7
+   },
+   {
+    "file": "Grass_Clump_C_LOD1.glb",
+    "tris": 36,
+    "kb": 6.0
+   },
+   {
+    "file": "Grass_Clump_C_LOD2.glb",
+    "tris": 6,
+    "kb": 3.6
+   }
+  ],
+  "materials": [
+   "M_Understory_Seasonal"
+  ],
+  "bounds_min": [
+   -0.6362,
+   -0.06,
+   -0.628
+  ],
+  "bounds_max": [
+   0.5972,
+   0.737,
+   0.5116
+  ],
+  "size_m": [
+   1.233,
+   0.797,
+   1.14
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Grass_Clump_C": {
+    "charts": 46,
+    "fill": 0.624,
+    "texels_per_m_at_128": 44.2
+   }
+  },
+  "vertex_ao": false
+ },
+ {
+  "id": "Shrub_WaxMyrtle",
+  "category": "Vegetation",
+  "placement": "ground",
+  "description": "Southern wax myrtle, multi-stem shrub 3.6 m tall, 3.4 m wide, olive leaf clusters, waxy berries. LOD0 2.7k. Shared T_Understory atlas, _WIND on every LOD, LOD2 cross-card baked from LOD0.",
+  "lods": [
+   {
+    "file": "Shrub_WaxMyrtle_LOD0.glb",
+    "tris": 2708,
+    "kb": 188.0
+   },
+   {
+    "file": "Shrub_WaxMyrtle_LOD1.glb",
+    "tris": 1026,
+    "kb": 74.0
+   },
+   {
+    "file": "Shrub_WaxMyrtle_LOD2.glb",
+    "tris": 8,
+    "kb": 3.1
+   }
+  ],
+  "materials": [
+   "M_Understory_Foliage"
+  ],
+  "bounds_min": [
+   -1.6028,
+   -0.1712,
+   -1.7392
+  ],
+  "bounds_max": [
+   1.7888,
+   3.4134,
+   1.4777
+  ],
+  "size_m": [
+   3.392,
+   3.585,
+   3.217
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Shrub_WaxMyrtle": {
+    "charts": 451,
+    "fill": 0.318,
+    "texels_per_m_at_128": 7.7
+   }
+  },
+  "vertex_ao": false
+ },
+ {
+  "id": "Shrub_Yaupon",
+  "category": "Vegetation",
+  "placement": "ground",
+  "description": "Yaupon holly, multi-stem shrub 3.0 m tall, 3.6 m wide, small dark glossy leaves, red berries. LOD0 2.5k. Shared T_Understory atlas, _WIND on every LOD, LOD2 cross-card baked from LOD0.",
+  "lods": [
+   {
+    "file": "Shrub_Yaupon_LOD0.glb",
+    "tris": 2530,
+    "kb": 176.2
+   },
+   {
+    "file": "Shrub_Yaupon_LOD1.glb",
+    "tris": 930,
+    "kb": 67.1
+   },
+   {
+    "file": "Shrub_Yaupon_LOD2.glb",
+    "tris": 8,
+    "kb": 3.1
+   }
+  ],
+  "materials": [
+   "M_Understory_Foliage"
+  ],
+  "bounds_min": [
+   -1.6359,
+   -0.1743,
+   -1.3319
+  ],
+  "bounds_max": [
+   1.9717,
+   2.8247,
+   1.1484
+  ],
+  "size_m": [
+   3.608,
+   2.999,
+   2.48
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Shrub_Yaupon": {
+    "charts": 430,
+    "fill": 0.336,
+    "texels_per_m_at_128": 9.6
+   }
+  },
+  "vertex_ao": false
+ },
+ {
+  "id": "Bramble_Blackberry",
+  "category": "Vegetation",
+  "placement": "ground",
+  "description": "Blackberry bramble thicket 2.4 x 1.35 m, 1.4 m tall: arching tangled canes, berries. Tiles along fences. Shared T_Understory atlas, _WIND on every LOD, LOD2 cross-card baked from LOD0.",
+  "lods": [
+   {
+    "file": "Bramble_Blackberry_LOD0.glb",
+    "tris": 1330,
+    "kb": 98.7
+   },
+   {
+    "file": "Bramble_Blackberry_LOD1.glb",
+    "tris": 464,
+    "kb": 38.9
+   },
+   {
+    "file": "Bramble_Blackberry_LOD2.glb",
+    "tris": 6,
+    "kb": 2.9
+   }
+  ],
+  "materials": [
+   "M_Understory_Foliage"
+  ],
+  "bounds_min": [
+   -1.3316,
+   -0.0928,
+   -0.5857
+  ],
+  "bounds_max": [
+   1.0588,
+   1.3077,
+   0.7534
+  ],
+  "size_m": [
+   2.39,
+   1.401,
+   1.339
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Bramble_Blackberry": {
+    "charts": 280,
+    "fill": 0.389,
+    "texels_per_m_at_128": 17.9
+   }
+  },
+  "vertex_ao": false
+ },
+ {
+  "id": "SpanishMoss_Hang_A",
+  "category": "Vegetation",
+  "placement": "hang from a branch / fence wire (origin = attach point)",
+  "description": "Spanish moss hank 1.4 m long. Origin = top attach point, hangs down -Y; parent under a branch or wire. Strong flutter. Shared T_Understory atlas, _WIND on every LOD, LOD2 cross-card baked from LOD0.",
+  "lods": [
+   {
+    "file": "SpanishMoss_Hang_A_LOD0.glb",
+    "tris": 264,
+    "kb": 19.0
+   },
+   {
+    "file": "SpanishMoss_Hang_A_LOD1.glb",
+    "tris": 60,
+    "kb": 6.7
+   },
+   {
+    "file": "SpanishMoss_Hang_A_LOD2.glb",
+    "tris": 8,
+    "kb": 3.1
+   }
+  ],
+  "materials": [
+   "M_Understory_Foliage"
+  ],
+  "bounds_min": [
+   -0.1904,
+   -1.3817,
+   -0.158
+  ],
+  "bounds_max": [
+   0.1959,
+   -0.0017,
+   0.1509
+  ],
+  "size_m": [
+   0.386,
+   1.38,
+   0.309
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "SpanishMoss_Hang_A": {
+    "charts": 29,
+    "fill": 0.526,
+    "texels_per_m_at_128": 53.9
+   }
+  },
+  "vertex_ao": false
+ },
+ {
+  "id": "SpanishMoss_Hang_B",
+  "category": "Vegetation",
+  "placement": "hang from a branch / fence wire (origin = attach point)",
+  "description": "Spanish moss hank 0.6 m long. Origin = top attach point, hangs down -Y; parent under a branch or wire. Strong flutter. Shared T_Understory atlas, _WIND on every LOD, LOD2 cross-card baked from LOD0.",
+  "lods": [
+   {
+    "file": "SpanishMoss_Hang_B_LOD0.glb",
+    "tris": 192,
+    "kb": 14.4
+   },
+   {
+    "file": "SpanishMoss_Hang_B_LOD1.glb",
+    "tris": 42,
+    "kb": 5.4
+   },
+   {
+    "file": "SpanishMoss_Hang_B_LOD2.glb",
+    "tris": 8,
+    "kb": 3.1
+   }
+  ],
+  "materials": [
+   "M_Understory_Foliage"
+  ],
+  "bounds_min": [
+   -0.149,
+   -0.6104,
+   -0.1137
+  ],
+  "bounds_max": [
+   0.1562,
+   -0.0009,
+   0.1022
+  ],
+  "size_m": [
+   0.305,
+   0.61,
+   0.216
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "SpanishMoss_Hang_B": {
+    "charts": 21,
+    "fill": 0.64,
+    "texels_per_m_at_128": 116.3
+   }
+  },
+  "vertex_ao": false
+ },
+ {
+  "id": "Cattail_Clump",
+  "category": "Vegetation",
+  "placement": "water edge, bed 0-0.3 m under water",
+  "description": "Broadleaf cattail clump 2.0 m tall. Origin = pond/ditch bed; stands in 0-0.3 m water (wet band baked). Variants Summer / Fall. Shared T_Understory atlas, _WIND on every LOD, LOD2 cross-card baked from LOD0.",
+  "lods": [
+   {
+    "file": "Cattail_Clump_LOD0.glb",
+    "tris": 990,
+    "kb": 63.5
+   },
+   {
+    "file": "Cattail_Clump_LOD1.glb",
+    "tris": 168,
+    "kb": 16.7
+   },
+   {
+    "file": "Cattail_Clump_LOD2.glb",
+    "tris": 8,
+    "kb": 3.8
+   }
+  ],
+  "materials": [
+   "M_Understory_Seasonal"
+  ],
+  "bounds_min": [
+   -0.6721,
+   -0.151,
+   -0.7338
+  ],
+  "bounds_max": [
+   0.3999,
+   1.856,
+   0.7339
+  ],
+  "size_m": [
+   1.072,
+   2.007,
+   1.468
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Cattail_Clump": {
+    "charts": 117,
+    "fill": 0.318,
+    "texels_per_m_at_128": 29.8
+   }
+  },
+  "vertex_ao": false
+ },
+ {
+  "id": "Reeds_Clump",
+  "category": "Vegetation",
+  "placement": "water edge, bed 0-0.3 m under water",
+  "description": "Common reed clump 2.8 m tall with plumes. Origin = ditch bed; stands in 0-0.3 m water (wet band baked). Variants Summer / Fall. Shared T_Understory atlas, _WIND on every LOD, LOD2 cross-card baked from LOD0.",
+  "lods": [
+   {
+    "file": "Reeds_Clump_LOD0.glb",
+    "tris": 868,
+    "kb": 63.3
+   },
+   {
+    "file": "Reeds_Clump_LOD1.glb",
+    "tris": 252,
+    "kb": 22.2
+   },
+   {
+    "file": "Reeds_Clump_LOD2.glb",
+    "tris": 8,
+    "kb": 3.8
+   }
+  ],
+  "materials": [
+   "M_Understory_Seasonal"
+  ],
+  "bounds_min": [
+   -0.7275,
+   -0.151,
+   -0.9217
+  ],
+  "bounds_max": [
+   0.7664,
+   2.6131,
+   0.8598
+  ],
+  "size_m": [
+   1.494,
+   2.764,
+   1.781
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Reeds_Clump": {
+    "charts": 155,
+    "fill": 0.296,
+    "texels_per_m_at_128": 27.2
+   }
+  },
+  "vertex_ao": false
+ },
+ {
+  "id": "GroundCover_LeafLitter_Patch",
+  "category": "Vegetation",
+  "placement": "ground",
+  "description": "Bottomland leaf-litter patch 2.8 x 2.4 m (oak, sweetgum, gumballs, twigs), draped 140 / 30 tris, MASK with a ragged thinning edge. No wind. Scatter with random yaw, non-uniform XZ scale, overlapping.",
+  "lods": [
+   {
+    "file": "GroundCover_LeafLitter_Patch_LOD0.glb",
+    "tris": 140,
+    "kb": 6.6
+   },
+   {
+    "file": "GroundCover_LeafLitter_Patch_LOD1.glb",
+    "tris": 30,
+    "kb": 3.3
+   }
+  ],
+  "materials": [
+   "M_Understory_Ground"
+  ],
+  "bounds_min": [
+   -1.358,
+   -0.02,
+   -1.1984
+  ],
+  "bounds_max": [
+   1.4719,
+   0.0132,
+   1.1747
+  ],
+  "size_m": [
+   2.83,
+   0.033,
+   2.373
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "GroundCover_LeafLitter_Patch": {
+    "charts": 1,
+    "fill": 0.73,
+    "texels_per_m_at_128": 44.3
+   }
+  },
+  "vertex_ao": false
+ },
+ {
+  "id": "GroundCover_PineStraw_Patch",
+  "category": "Vegetation",
+  "placement": "ground",
+  "description": "Longleaf pine-straw patch 2.8 x 2.0 m, draped 140 / 30 tris, MASK with a ragged thinning edge. No wind. Overlap to carpet the ground under pines.",
+  "lods": [
+   {
+    "file": "GroundCover_PineStraw_Patch_LOD0.glb",
+    "tris": 140,
+    "kb": 6.6
+   },
+   {
+    "file": "GroundCover_PineStraw_Patch_LOD1.glb",
+    "tris": 30,
+    "kb": 3.3
+   }
+  ],
+  "materials": [
+   "M_Understory_Ground"
+  ],
+  "bounds_min": [
+   -1.5308,
+   -0.02,
+   -0.9357
+  ],
+  "bounds_max": [
+   1.3007,
+   0.0173,
+   1.0172
+  ],
+  "size_m": [
+   2.832,
+   0.037,
+   1.953
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "GroundCover_PineStraw_Patch": {
+    "charts": 1,
+    "fill": 0.787,
+    "texels_per_m_at_128": 49.1
+   }
+  },
+  "vertex_ao": false
  },
  {
   "id": "TelephonePole_Crossarm",

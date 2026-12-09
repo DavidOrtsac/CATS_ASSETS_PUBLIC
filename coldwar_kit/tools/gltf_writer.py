@@ -10,6 +10,7 @@ Per primitive: POSITION, NORMAL, TEXCOORD_0 (material-tiled), TEXCOORD_1 (lightm
 non-overlapping per glTF mesh), COLOR_0 (baked AO, RGBA8 normalised) when an AO baker is given.
 Optional, only when a plugin asks for them (files without them are unchanged):
   Mesh.COL (n,3) 0..1 per-vertex tint -> COLOR_0 (times the AO when both exist; no AO edge refinement then)
+  Mesh.WIND (n,4) 0..1 per-vertex wind data -> custom attribute _WIND (RGBA8 normalised; no AO edge refinement then)
   Mesh.extras on an UNTAGGED mesh -> the root node's glTF extras (e.g. a destructible layout)
   MATS[name]["variants"] = {"VariantName": "M_Other", ...} -> KHR_materials_variants: the listed materials are
   written too and every primitive using M_name maps each variant to its material (condition / skin swaps)
@@ -305,7 +306,7 @@ def write_asset(path, name, meshes, MATS, tex_rel, lights=None, hulls=None, uv2=
             if live:
                 doubles = [bool(MATS[parts[k][0]].get("double")) for k in live]
                 ms_ = [parts[k][1] for k in live]
-                if ao_refine > 0 and not any(getattr(m, "COL", None) is not None for m in ms_): ms_, aos = refine(ms_, ao, doubles, frac=ao_refine)
+                if ao_refine > 0 and not any(getattr(m, "COL", None) is not None or getattr(m, "WIND", None) is not None for m in ms_): ms_, aos = refine(ms_, ao, doubles, frac=ao_refine)
                 else: aos = [ao.ao(m.P, m.N, d) for m, d in zip(ms_, doubles)]
                 for k, m, a, d in zip(live, ms_, aos, doubles):
                     a = area_correct(m, a, ao, d)
@@ -335,6 +336,7 @@ def write_asset(path, name, meshes, MATS, tex_rel, lights=None, hulls=None, uv2=
                 m2 = m.copy(); m2.P, m2.N, m2.UV, m2.I = m.P[src], m.N[src], m.UV[src], I2; m2.UV1 = uv1
                 if getattr(m, "AO", None) is not None: m2.AO = m.AO[src]
                 if getattr(m, "COL", None) is not None: m2.COL = m.COL[src]
+                if getattr(m, "WIND", None) is not None: m2.WIND = m.WIND[src]
                 parts[k] = (mname, m2)
         prims = []
         for mname, m in parts:
@@ -353,6 +355,11 @@ def write_asset(path, name, meshes, MATS, tex_rel, lights=None, hulls=None, uv2=
                 cf = np.asarray(col, float)[:, :3] * (np.asarray(m.AO, float)[:, None] if getattr(m, "AO", None) is not None else 1.0)
                 c = np.clip(np.round(cf * 255), 0, 255).astype(np.uint8)
                 attrs["COLOR_0"] = binb.add(np.c_[c, np.full(len(c), 255, np.uint8)], U8, "VEC4", 34962)
+                binb.accs[-1]["normalized"] = True
+            wd = getattr(m, "WIND", None)
+            if wd is not None:   # application-specific vertex attribute: wind/animation data, RGBA8 normalised
+                w = np.clip(np.round(np.asarray(wd, float)[:, :4] * 255), 0, 255).astype(np.uint8)
+                attrs["_WIND"] = binb.add(w, U8, "VEC4", 34962)
                 binb.accs[-1]["normalized"] = True
             ia = binb.add(I, U16 if I.dtype == np.uint16 else U32, "SCALAR", 34963)
             prims.append({"attributes": attrs, "indices": ia, "material": mat_index[mname]}); tris += len(m.I)

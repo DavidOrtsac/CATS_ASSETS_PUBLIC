@@ -43,6 +43,7 @@ class Mesh:
         m = Mesh(self.P.copy(), self.N.copy(), self.UV.copy(), self.I.copy(), mat or self.mat)
         m.node, m.pivot = self.node, self.pivot
         if getattr(self, "COL", None) is not None: m.COL = self.COL.copy()   # optional per-vertex RGB tint -> COLOR_0
+        if getattr(self, "WIND", None) is not None: m.WIND = self.WIND.copy()   # optional per-vertex wind data (n,4) 0..1 -> _WIND
         return m
     def xf(self, M):
         m = self.copy()
@@ -65,6 +66,8 @@ def merge(meshes):
     out = Mesh(np.vstack(P), np.vstack(N), np.vstack(UV), np.vstack(I), meshes[0].mat)
     if any(getattr(m, "COL", None) is not None for m in meshes):   # optional tint: meshes without one are white
         out.COL = np.vstack([m.COL if getattr(m, "COL", None) is not None else np.ones((len(m.P), 3)) for m in meshes])
+    if any(getattr(m, "WIND", None) is not None for m in meshes):   # optional wind data: meshes without it are rigid (zeros)
+        out.WIND = np.vstack([m.WIND if getattr(m, "WIND", None) is not None else np.zeros((len(m.P), 4)) for m in meshes])
     return out
 
 def fix_winding(m):
