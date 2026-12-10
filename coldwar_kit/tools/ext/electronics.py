@@ -33,7 +33,7 @@ MATS = {
     "M_El_DeckEnamel":    dict(color=lin(168, 160, 144), rough=0.38),
     "M_El_GrilleCloth":   dict(bc="T_Weave_BC.jpg", n="T_Weave_N.jpg", tile=0.035, rough=0.92, nscale=0.9, color=tint((150, 128, 96))),
     "M_El_Rubber":        dict(color=lin(24, 22, 20), rough=0.85),
-    "M_El_DialLit":       dict(bc="T_El_Dial_BC.jpg", emit_tex="T_El_Dial_BC.jpg", emit=(1.0, 0.78, 0.5), emit_strength=1.15, rough=0.15),
+    "M_El_DialLit":       dict(bc="T_El_Dial_BC.jpg", emit_tex="T_El_Dial_BC.jpg", emit=(1.0, 0.50, 0.15), emit_strength=0.9, rough=0.15),   # pilot-lamp amber
     "M_El_DialOff":       dict(bc="T_El_Dial_BC.jpg", rough=0.15),
     "M_El_WallSteel":     dict(color=lin(222, 214, 201), rough=0.5),   # register enamel matched to the plaster average
 }
@@ -826,7 +826,7 @@ def record_player(q):
     hulls = [hull_box(0, RP_TOP / 2, 0, W, RP_TOP, Dp), hull_box(pc[0], (RP_DECK + REC_Y1) / 2, pc[2], 0.30, REC_Y1 - RP_DECK, 0.30)]
     return ms, hulls
 
-REG["RecordPlayer"] = (record_player, "Props", 3, "builtin",
+REG["RecordPlayer"] = (record_player, "Props", 3, "hi-fi credenza top",
     "1960 component transcription turntable, 420 x 340 x 158 mm, open (no dust cover): oiled walnut plinth on rubber pucks, "
     "cream hammer-enamel steel deck, heavy cast platter with 60 Hz strobe bars round the rim (33/45/78 rows) in a dark idler-drive well, "
     "ribbed rubber mat, LP with groove normal/roughness maps and centre label (FENNWICK 'Quiet Hours', stereo), spindle; straight "
@@ -900,7 +900,7 @@ def speaker(q):
             ms.append(put(lathe([(0, 0), (0.008, 0), (0.008, SPK_FOOT + 0.0005), (0, SPK_FOOT + 0.0005)], Lq(q, 10, 6, 4), "M_El_Rubber"), T(sx * 0.068, 0, sz * 0.085)))
     return ms, [hull_box(0, SPK_FOOT + H / 2, 0, W, H, Dp)]
 
-REG["Speaker_Bookshelf"] = (speaker, "Electronics", 3, "builtin shelves (pair)",
+REG["Speaker_Bookshelf"] = (speaker, "Electronics", 3, "hi-fi credenza top (pair)",
     "1960 acoustic-suspension bookshelf speaker 180 x 302 x 220 mm, sealed box (no port): oiled walnut sleeve with rounded edges, "
     "recessed black baffle with 5.25-in paper-cone woofer (frame, roll surround, cone, dust cap, screws) and 1-in tweeter, "
     "removable wheat grille-cloth panel with small brass FENNWICK badge as node 'Grille' (pivot at its back centre: translate +Z / "
@@ -1023,13 +1023,13 @@ def hifi_receiver(q):
     ms += lamp
     return ms, [hull_box(0, H / 2, 0, W, H, Dp)]
 
-REG["HiFi_TubeReceiver"] = (hifi_receiver, "Electronics", 3, "builtin shelf",
+REG["HiFi_TubeReceiver"] = (hifi_receiver, "Electronics", 3, "hi-fi credenza top",
     "1960 FENNWICK 'Stereo 40' tube AM/FM receiver, 400 x 130 x 330 mm: oiled walnut end cheeks and top, brass faceplate, "
     "slide-rule AM/FM dial glass lit warm from behind, black dial pointer at FM 98, five black Bakelite knobs with brass skirts "
     "(selector PHONO/TUNER/TAPE, bass, treble, volume with pull-on switch, tuning), engraved legends; the rear half of the top is a "
     "slotted black steel cover through which the chassis shows: 11 glass tubes with glowing filaments, power and output "
     "transformers, can capacitor. Node 'DialLamp' = dial glass + filaments (material M_El_DialLit; swap to M_El_DialOff when the "
-    "set is off; parent of the 20 lm warm point light). Origin bottom centre, front +Z.")
+    "set is off; parent of the 4 lm 2300 K amber point light). Origin bottom centre, front +Z.")
 # =================================================================== thermostat, HVAC register
 THERMO_Y, HVAC_Y = 1.50, 2.30
 
@@ -1125,7 +1125,8 @@ _crt_z = MASK_Z - 0.016 + CRT_BULGE
 LIGHTS = {
     "TV_Table_21_ScreenOn": [dict(type="point", pos=(SCR_X, SCR_Y, _crt_z + 0.25), color=(0.74, 0.84, 1.0), lumens=80, range_m=3.0,
                                   node="Screen", name="TV_CRT_Glow", flicker=dict(hz=(0.3, 4.0), depth=0.25))],
-    "HiFi_TubeReceiver": [dict(type="point", pos=(RX_DIAL[0], RX_DIAL[1], RX_ZF + 0.04), color=(1.0, 0.70, 0.40), lumens=20, range_m=1.5,
+    # two 6.3 V pilot bulbs behind the dial glass: only a few lumens escape, at incandescent pilot-lamp amber
+    "HiFi_TubeReceiver": [dict(type="point", pos=(RX_DIAL[0], RX_DIAL[1], RX_ZF + 0.04), kelvin=2300, lumens=4, range_m=0.9,
                                node="DialLamp", name="Receiver_DialLamp")],
 }
 

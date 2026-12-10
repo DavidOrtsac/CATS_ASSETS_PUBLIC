@@ -2337,7 +2337,7 @@
  {
   "id": "RecordPlayer",
   "category": "Props",
-  "placement": "builtin",
+  "placement": "hi-fi credenza top",
   "description": "1960 component transcription turntable, 420 x 340 x 158 mm, open (no dust cover): oiled walnut plinth on rubber pucks, cream hammer-enamel steel deck, heavy cast platter with 60 Hz strobe bars round the rim (33/45/78 rows) in a dark idler-drive well, ribbed rubber mat, LP with groove normal/roughness maps and centre label (FENNWICK 'Quiet Hours', stereo), spindle; straight tonearm at rest on a turned pillar with black counterweight and plug-in headshell (bayonet collar, finger lift, cartridge, stylus), arm-rest clip; 4-speed selector 16/33/45/78 with grip-bar knob, reject/off lever, printed legends and nameplate. Hull 0 = plinth, hull 1 = platter. Origin bottom centre, front +Z.",
   "lods": [
    {
@@ -2397,7 +2397,7 @@
  {
   "id": "RecordSleeve",
   "category": "Props",
-  "placement": "builtin",
+  "placement": "hi-fi credenza top",
   "description": "12-inch record jacket with the disc inside, 31.4 cm square, 3.5 mm: printed spine, open edge showing both card layers, ring and edge wear in the art ('The Ellery Quartet - Blue Hours at Marlow's').",
   "lods": [
    {
@@ -4687,7 +4687,7 @@
  {
   "id": "Speaker_Bookshelf",
   "category": "Electronics",
-  "placement": "builtin shelves (pair)",
+  "placement": "hi-fi credenza top (pair)",
   "description": "1960 acoustic-suspension bookshelf speaker 180 x 302 x 220 mm, sealed box (no port): oiled walnut sleeve with rounded edges, recessed black baffle with 5.25-in paper-cone woofer (frame, roll surround, cone, dust cap, screws) and 1-in tweeter, removable wheat grille-cloth panel with small brass FENNWICK badge as node 'Grille' (pivot at its back centre: translate +Z / hide to remove), brass binding posts on the back, felt-rubber pads. Use two instances. Origin bottom centre, front +Z.",
   "lods": [
    {
@@ -4762,8 +4762,8 @@
  {
   "id": "HiFi_TubeReceiver",
   "category": "Electronics",
-  "placement": "builtin shelf",
-  "description": "1960 FENNWICK 'Stereo 40' tube AM/FM receiver, 400 x 130 x 330 mm: oiled walnut end cheeks and top, brass faceplate, slide-rule AM/FM dial glass lit warm from behind, black dial pointer at FM 98, five black Bakelite knobs with brass skirts (selector PHONO/TUNER/TAPE, bass, treble, volume with pull-on switch, tuning), engraved legends; the rear half of the top is a slotted black steel cover through which the chassis shows: 11 glass tubes with glowing filaments, power and output transformers, can capacitor. Node 'DialLamp' = dial glass + filaments (material M_El_DialLit; swap to M_El_DialOff when the set is off; parent of the 20 lm warm point light). Origin bottom centre, front +Z.",
+  "placement": "hi-fi credenza top",
+  "description": "1960 FENNWICK 'Stereo 40' tube AM/FM receiver, 400 x 130 x 330 mm: oiled walnut end cheeks and top, brass faceplate, slide-rule AM/FM dial glass lit warm from behind, black dial pointer at FM 98, five black Bakelite knobs with brass skirts (selector PHONO/TUNER/TAPE, bass, treble, volume with pull-on switch, tuning), engraved legends; the rear half of the top is a slotted black steel cover through which the chassis shows: 11 glass tubes with glowing filaments, power and output transformers, can capacitor. Node 'DialLamp' = dial glass + filaments (material M_El_DialLit; swap to M_El_DialOff when the set is off; parent of the 4 lm 2300 K amber point light). Origin bottom centre, front +Z.",
   "lods": [
    {
     "file": "HiFi_TubeReceiver_LOD0.glb",
@@ -4825,13 +4825,14 @@
     ],
     "color": [
      1.0,
-     0.7,
-     0.4
+     0.3084,
+     0.0322
     ],
-    "lumens": 20,
-    "candela": 1.592,
-    "range_m": 1.5,
+    "lumens": 4,
+    "candela": 0.318,
+    "range_m": 0.9,
     "node": "DialLamp",
+    "kelvin": 2300,
     "name": "Receiver_DialLamp"
    }
   ],
@@ -8675,6 +8676,254 @@
    "file": "Target_OnStand_collider.glb",
    "hulls": 18,
    "ucx_combined": "Target_OnStand_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Target_Cardboard_Fresh_X",
+  "category": "Props",
+  "placement": "range",
+  "description": "NO-SHOOT variant: the human silhouette is crossed out with a big hand-brushed red enamel X (two 7-8 cm strokes corner to corner, ragged edges, dry-brush streaks, heavier paint where they cross, three drips, oil soaked into the kraft at the edges). Decal node 'PaintX' (M_Target_PaintX, alpha-tested) under the board's node; zones JSON carries marking.type = red_x so a game can treat it as do-not-shoot. Fresh board. Early-1960s US Army style practice target: rectangular single-wall corrugated board 61 x 91 cm (4.8 mm, real fluted cut edges, flute washboard, slight bow, dog-eared corner, scuffs) with an olive-drab head-and-torso silhouette, printed scoring contours (head 5, centre-mass 5, inner torso 4, silhouette 3) with an aiming cross, stencilled U.S. / number and nomenclature (FSN, contract, lot), stapled to two 19 x 38 mm lath sticks 1.52 m long with chisel points. Origin = bottom centre of the sticks. Snap into Target_Stand at (0, 0.082, 0). Scoring zones: <id>_zones.json.",
+  "lods": [
+   {
+    "file": "Target_Cardboard_Fresh_X_LOD0.glb",
+    "tris": 3900,
+    "kb": 377.8
+   },
+   {
+    "file": "Target_Cardboard_Fresh_X_LOD1.glb",
+    "tris": 1461,
+    "kb": 123.9
+   },
+   {
+    "file": "Target_Cardboard_Fresh_X_LOD2.glb",
+    "tris": 360,
+    "kb": 32.0
+   }
+  ],
+  "materials": [
+   "M_Cardboard_Target",
+   "M_Cardboard_TargetBack",
+   "M_Lumber_EndGrain",
+   "M_Lumber_Pine",
+   "M_Range_Steel",
+   "M_Target_InkOD",
+   "M_Target_PaintX",
+   "M_Target_Print"
+  ],
+  "bounds_min": [
+   -0.305,
+   0.0,
+   -0.0095
+  ],
+  "bounds_max": [
+   0.305,
+   1.55,
+   0.028
+  ],
+  "size_m": [
+   0.61,
+   1.55,
+   0.037
+  ],
+  "nodes": [
+   {
+    "name": "PaintX",
+    "pivot": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Target_Cardboard_Fresh_X": {
+    "charts": 1230,
+    "fill": 0.277,
+    "texels_per_m_at_128": 50.4
+   },
+   "PaintX": {
+    "charts": 1,
+    "fill": 0.58,
+    "texels_per_m_at_128": 151.3
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "Target_Cardboard_Fresh_X_collider.glb",
+   "hulls": 3,
+   "ucx_combined": "Target_Cardboard_Fresh_X_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Target_Cardboard_Used_X",
+  "category": "Props",
+  "placement": "range",
+  "description": "NO-SHOOT variant: the human silhouette is crossed out with a big hand-brushed red enamel X (two 7-8 cm strokes corner to corner, ragged edges, dry-brush streaks, heavier paint where they cross, three drips, oil soaked into the kraft at the edges). Decal node 'PaintX' (M_Target_PaintX, alpha-tested) under the board's node; zones JSON carries marking.type = red_x so a game can treat it as do-not-shoot. Used board: the X was painted before the shooting, so the 23 bullet holes and the torn top edge go through the paint; the gummed pasters, bullet wipe, tear fringe and mud sit over it. Early-1960s US Army style practice target: rectangular single-wall corrugated board 61 x 91 cm (4.8 mm, real fluted cut edges, flute washboard, slight bow, dog-eared corner, scuffs) with an olive-drab head-and-torso silhouette, printed scoring contours (head 5, centre-mass 5, inner torso 4, silhouette 3) with an aiming cross, stencilled U.S. / number and nomenclature (FSN, contract, lot), stapled to two 19 x 38 mm lath sticks 1.52 m long with chisel points. Origin = bottom centre of the sticks. Snap into Target_Stand at (0, 0.082, 0). Scoring zones: <id>_zones.json.",
+  "lods": [
+   {
+    "file": "Target_Cardboard_Used_X_LOD0.glb",
+    "tris": 5851,
+    "kb": 527.3
+   },
+   {
+    "file": "Target_Cardboard_Used_X_LOD1.glb",
+    "tris": 2722,
+    "kb": 205.5
+   },
+   {
+    "file": "Target_Cardboard_Used_X_LOD2.glb",
+    "tris": 431,
+    "kb": 37.0
+   }
+  ],
+  "materials": [
+   "M_Cardboard_Target",
+   "M_Cardboard_TargetBack",
+   "M_Lumber_EndGrain",
+   "M_Lumber_Pine",
+   "M_Paster_Black",
+   "M_Paster_Tan",
+   "M_Range_Steel",
+   "M_Target_InkOD",
+   "M_Target_PaintX",
+   "M_Target_Print"
+  ],
+  "bounds_min": [
+   -0.305,
+   0.0,
+   -0.0095
+  ],
+  "bounds_max": [
+   0.305,
+   1.558,
+   0.028
+  ],
+  "size_m": [
+   0.61,
+   1.558,
+   0.037
+  ],
+  "nodes": [
+   {
+    "name": "PaintX",
+    "pivot": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Target_Cardboard_Used_X": {
+    "charts": 485,
+    "fill": 0.418,
+    "texels_per_m_at_128": 60.5
+   },
+   "PaintX": {
+    "charts": 4,
+    "fill": 0.646,
+    "texels_per_m_at_128": 160.4
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "Target_Cardboard_Used_X_collider.glb",
+   "hulls": 3,
+   "ucx_combined": "Target_Cardboard_Used_X_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Target_OnStand_X",
+  "category": "Props",
+  "placement": "range",
+  "description": "NO-SHOOT variant: the human silhouette is crossed out with a big hand-brushed red enamel X (two 7-8 cm strokes corner to corner, ragged edges, dry-brush streaks, heavier paint where they cross, three drips, oil soaked into the kraft at the edges). Decal node 'PaintX' (M_Target_PaintX, alpha-tested) under the board's node; zones JSON carries marking.type = red_x so a game can treat it as do-not-shoot. Target_Stand with Target_Cardboard_Fresh_X in its sleeves. The target is child node 'Target' (pivot at the stick tips, (0, 0.082, 0)) and the paint node 'PaintX' is its child, so the X falls with the board when a game knocks it over. Zones: Target_OnStand_X_zones.json (Target node space).",
+  "lods": [
+   {
+    "file": "Target_OnStand_X_LOD0.glb",
+    "tris": 6568,
+    "kb": 558.3
+   },
+   {
+    "file": "Target_OnStand_X_LOD1.glb",
+    "tris": 2629,
+    "kb": 214.9
+   },
+   {
+    "file": "Target_OnStand_X_LOD2.glb",
+    "tris": 960,
+    "kb": 73.5
+   }
+  ],
+  "materials": [
+   "M_Cardboard_Target",
+   "M_Cardboard_TargetBack",
+   "M_Lumber_EndGrain",
+   "M_Lumber_Pine",
+   "M_Lumber_PineDirt",
+   "M_Range_Steel",
+   "M_Target_InkOD",
+   "M_Target_PaintX",
+   "M_Target_Print"
+  ],
+  "bounds_min": [
+   -0.4,
+   0.0,
+   -0.33
+  ],
+  "bounds_max": [
+   0.4,
+   1.632,
+   0.33
+  ],
+  "size_m": [
+   0.8,
+   1.632,
+   0.66
+  ],
+  "nodes": [
+   {
+    "name": "Target",
+    "pivot": [
+     0.0,
+     0.082,
+     0.0
+    ]
+   },
+   {
+    "name": "PaintX",
+    "pivot": [
+     0.0,
+     0.082,
+     0.0
+    ],
+    "parent": "Target"
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Target_OnStand_X": {
+    "charts": 244,
+    "fill": 0.469,
+    "texels_per_m_at_128": 73.3
+   },
+   "Target": {
+    "charts": 1230,
+    "fill": 0.277,
+    "texels_per_m_at_128": 50.4
+   },
+   "PaintX": {
+    "charts": 1,
+    "fill": 0.58,
+    "texels_per_m_at_128": 151.3
+   }
+  },
+  "vertex_ao": true,
+  "collider": {
+   "file": "Target_OnStand_X_collider.glb",
+   "hulls": 18,
+   "ucx_combined": "Target_OnStand_X_LOD0_UCX.glb"
   }
  },
  {
@@ -15919,6 +16168,391 @@
     "Crossarm_Upper": 1
    },
    "ucx_combined": "TelephonePole_Bare_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "HiFi_Credenza",
+  "category": "Furniture",
+  "placement": "waiting room",
+  "description": "Low walnut hi-fi/record credenza, Danish-modern American, 1960: 1.60 x 0.46 x 0.62 m. 25 mm top with eased arris and underside bevel (flat top surface at y = 0.620, usable x -0.796..0.796, z -0.226..0.226) for a turntable and receiver side by side; case on a recessed walnut apron with four splayed, turned, tapered legs in brass ferrules. Left bay: woven-cane door in a walnut frame on brass knife hinges, brass knob, shelf behind. Centre bay: two bypass sliding doors with recessed brass finger cups, shelf behind. Right bay: open record compartment with three radiused walnut dividers holding 64 LP jackets (invented labels). Tempered hardboard back with two cord notches. Nodes: Door_Cane (pivot on the knife-hinge pin axis, 4.5 mm in from the front hinge-side corner; rotate about Y, negative opens, up to -100 deg), Door_SlideFront (translate +X up to 0.33), Door_SlideBack (translate -X up to 0.33), Records (hide to empty the bay). Origin bottom centre, front +Z.",
+  "lods": [
+   {
+    "file": "HiFi_Credenza_LOD0.glb",
+    "tris": 8176,
+    "kb": 438.6
+   },
+   {
+    "file": "HiFi_Credenza_LOD1.glb",
+    "tris": 5150,
+    "kb": 315.2
+   },
+   {
+    "file": "HiFi_Credenza_LOD2.glb",
+    "tris": 758,
+    "kb": 68.1
+   }
+  ],
+  "materials": [
+   "M_Brass",
+   "M_WR_Cane",
+   "M_WR_Hardboard",
+   "M_WR_Records",
+   "M_Walnut"
+  ],
+  "bounds_min": [
+   -0.8,
+   0.0,
+   -0.23
+  ],
+  "bounds_max": [
+   0.8,
+   0.62,
+   0.2365
+  ],
+  "size_m": [
+   1.6,
+   0.62,
+   0.467
+  ],
+  "nodes": [
+   {
+    "name": "Door_Cane",
+    "pivot": [
+     -0.763,
+     0.4075,
+     0.2105
+    ]
+   },
+   {
+    "name": "Door_SlideFront",
+    "pivot": [
+     -0.1677,
+     0.4075,
+     0.215
+    ]
+   },
+   {
+    "name": "Door_SlideBack",
+    "pivot": [
+     0.1677,
+     0.4075,
+     0.194
+    ]
+   },
+   {
+    "name": "Records",
+    "pivot": [
+     0.5655,
+     0.22,
+     0.0
+    ]
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "HiFi_Credenza": {
+    "charts": 444,
+    "fill": 0.305,
+    "texels_per_m_at_128": 23.9
+   },
+   "Door_Cane": {
+    "charts": 82,
+    "fill": 0.54,
+    "texels_per_m_at_128": 108.1
+   },
+   "Door_SlideFront": {
+    "charts": 22,
+    "fill": 0.744,
+    "texels_per_m_at_128": 146.1
+   },
+   "Door_SlideBack": {
+    "charts": 23,
+    "fill": 0.744,
+    "texels_per_m_at_128": 146.1
+   },
+   "Records": {
+    "charts": 384,
+    "fill": 0.341,
+    "texels_per_m_at_128": 20.7
+   }
+  },
+  "vertex_ao": true,
+  "collider": {
+   "file": "HiFi_Credenza_collider.glb",
+   "hulls": 20,
+   "moving_hulls": {
+    "Door_Cane": 1,
+    "Door_SlideFront": 1,
+    "Door_SlideBack": 1
+   },
+   "ucx_combined": "HiFi_Credenza_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "SmokingStand",
+  "category": "Furniture",
+  "placement": "waiting room",
+  "description": "1950s-60s floor smoking stand, 0.26 dia x 0.62 m: weighted cast base in black baked enamel with a chrome trim band, chrome column with collars and a pair of rings at mid height, chrome ash receptacle under a dished bowl with a rolled rim and three cigarette rests, push-button spinner tray with sweep ribs and a black Bakelite knurled knob. Nodes: Spinner (pivot at the tray centre; rotate about Y), Butts (two filter butts and one plain, crushed, with ash; child of Spinner; hide for a clean tray). Origin bottom centre.",
+  "lods": [
+   {
+    "file": "SmokingStand_LOD0.glb",
+    "tris": 10872,
+    "kb": 486.8
+   },
+   {
+    "file": "SmokingStand_LOD1.glb",
+    "tris": 5374,
+    "kb": 270.9
+   },
+   {
+    "file": "SmokingStand_LOD2.glb",
+    "tris": 1618,
+    "kb": 92.7
+   }
+  ],
+  "materials": [
+   "M_PaintBlack",
+   "M_PlasticBlack",
+   "M_WR_Ash",
+   "M_WR_Char",
+   "M_WR_Chrome",
+   "M_WR_CigPaper",
+   "M_WR_CigTip",
+   "M_WR_EnamelBlack"
+  ],
+  "bounds_min": [
+   -0.1326,
+   0.0,
+   -0.1326
+  ],
+  "bounds_max": [
+   0.1326,
+   0.6226,
+   0.1326
+  ],
+  "size_m": [
+   0.265,
+   0.623,
+   0.265
+  ],
+  "nodes": [
+   {
+    "name": "Spinner",
+    "pivot": [
+     0.0,
+     0.5843,
+     0.0
+    ]
+   },
+   {
+    "name": "Butts",
+    "pivot": [
+     0.0,
+     0.5843,
+     0.0
+    ],
+    "parent": "Spinner"
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "SmokingStand": {
+    "charts": 89,
+    "fill": 0.624,
+    "texels_per_m_at_128": 136.9
+   },
+   "Spinner": {
+    "charts": 130,
+    "fill": 0.555,
+    "texels_per_m_at_128": 502.5
+   },
+   "Butts": {
+    "charts": 179,
+    "fill": 0.533,
+    "texels_per_m_at_128": 1421.2
+   }
+  },
+  "vertex_ao": true,
+  "collider": {
+   "file": "SmokingStand_collider.glb",
+   "hulls": 3,
+   "ucx_combined": "SmokingStand_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "CoatTree",
+  "category": "Furniture",
+  "placement": "waiting room",
+  "description": "Bentwood coat tree, 1.80 m, dark-stained beech: turned tapering pole with collar, ball finial and drop end, three S-bent legs screwed to the pole (feet on a 0.72 m circle), umbrella ring screwed inside the legs at 0.30 m, black enamelled drip pan on the floor, three large scroll hooks (hats, 1.56-1.75 m) over three smaller ones (coats, 1.36-1.50 m), turned button ends, brass dome screws. Node Fedora: acorn-brown fur-felt fedora (teardrop crease, front pinches, snap brim, grosgrain band with bow, leather sweatband) hung on the front upper hook; hide to remove. Origin bottom centre, front +Z.",
+  "lods": [
+   {
+    "file": "CoatTree_LOD0.glb",
+    "tris": 19714,
+    "kb": 794.9
+   },
+   {
+    "file": "CoatTree_LOD1.glb",
+    "tris": 9008,
+    "kb": 417.9
+   },
+   {
+    "file": "CoatTree_LOD2.glb",
+    "tris": 2876,
+    "kb": 160.5
+   }
+  ],
+  "materials": [
+   "M_Brass",
+   "M_LeatherCognac",
+   "M_WR_BentBeech",
+   "M_WR_EnamelBlack",
+   "M_WR_Felt",
+   "M_WR_Grosgrain"
+  ],
+  "bounds_min": [
+   -0.3224,
+   0.0,
+   -0.3705
+  ],
+  "bounds_max": [
+   0.3224,
+   1.8038,
+   0.3096
+  ],
+  "size_m": [
+   0.645,
+   1.804,
+   0.68
+  ],
+  "nodes": [
+   {
+    "name": "Fedora",
+    "pivot": [
+     0.0,
+     1.7592,
+     0.1621
+    ]
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "CoatTree": {
+    "charts": 302,
+    "fill": 0.422,
+    "texels_per_m_at_128": 55.5
+   },
+   "Fedora": {
+    "charts": 64,
+    "fill": 0.681,
+    "texels_per_m_at_128": 164.6
+   }
+  },
+  "vertex_ao": true,
+  "collider": {
+   "file": "CoatTree_collider.glb",
+   "hulls": 25,
+   "moving_hulls": {
+    "Fedora": 1
+   },
+   "ucx_combined": "CoatTree_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "WallClock_Starburst",
+  "category": "Decor",
+  "placement": "waiting room wall",
+  "description": "1960 starburst wall clock, 0.60 m dia x 0.066 m: walnut dial disc with eased edge, inlaid brass ring and brass index bars, two brass hub plates carrying 48 brass rays in two planes (12 long, 12 medium, 24 short) with turned collars and ball tips, black movement can behind. Nodes HourHand, MinuteHand, SecondHand: pivot at the dial centre (0, 0, 0.0566), rotate about Z, negative = clockwise seen from the front; shipped at 10:09:36. Wall item: origin at the centre of the back plane (back on the wall at z = 0), face +Z; hang the origin at the chosen height.",
+  "lods": [
+   {
+    "file": "WallClock_Starburst_LOD0.glb",
+    "tris": 14546,
+    "kb": 839.7
+   },
+   {
+    "file": "WallClock_Starburst_LOD1.glb",
+    "tris": 5214,
+    "kb": 348.2
+   },
+   {
+    "file": "WallClock_Starburst_LOD2.glb",
+    "tris": 3484,
+    "kb": 249.2
+   }
+  ],
+  "materials": [
+   "M_BlackSteel",
+   "M_Brass",
+   "M_Walnut"
+  ],
+  "bounds_min": [
+   -0.2948,
+   -0.2948,
+   -0.0
+  ],
+  "bounds_max": [
+   0.2948,
+   0.2948,
+   0.0646
+  ],
+  "size_m": [
+   0.59,
+   0.59,
+   0.065
+  ],
+  "nodes": [
+   {
+    "name": "HourHand",
+    "pivot": [
+     0.0,
+     0.0,
+     0.0566
+    ]
+   },
+   {
+    "name": "MinuteHand",
+    "pivot": [
+     0.0,
+     0.0,
+     0.0566
+    ]
+   },
+   {
+    "name": "SecondHand",
+    "pivot": [
+     0.0,
+     0.0,
+     0.0566
+    ]
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "WallClock_Starburst": {
+    "charts": 931,
+    "fill": 0.195,
+    "texels_per_m_at_128": 89.3
+   },
+   "HourHand": {
+    "charts": 14,
+    "fill": 0.433,
+    "texels_per_m_at_128": 1941.0
+   },
+   "MinuteHand": {
+    "charts": 17,
+    "fill": 0.186,
+    "texels_per_m_at_128": 1292.2
+   },
+   "SecondHand": {
+    "charts": 18,
+    "fill": 0.052,
+    "texels_per_m_at_128": 1183.1
+   }
+  },
+  "vertex_ao": true,
+  "collider": {
+   "file": "WallClock_Starburst_collider.glb",
+   "hulls": 1,
+   "ucx_combined": "WallClock_Starburst_LOD0_UCX.glb"
   }
  },
  {

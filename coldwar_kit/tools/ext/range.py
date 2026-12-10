@@ -7,6 +7,11 @@ Ids
                            pasters (tan on the kraft, black on the silhouette), a torn top edge, mud
   Target_Stand             1960 Douglas-fir 2x4 stand, nailed, two lath sleeves (origin = base bottom centre)
   Target_OnStand           fresh target + stand; the target is node "Target", pivot = stick bottoms
+  Target_Cardboard_Fresh_X, Target_Cardboard_Used_X, Target_OnStand_X
+                           no-shoot variants: the silhouette crossed out with a hand-brushed red enamel X, a decal
+                           node "PaintX" (M_Target_PaintX) under the board's node (root, or "Target" on the stand).
+                           Painted before the shooting: on Used_X the decal is cut by the bullet holes and clipped
+                           by the torn top edge; entry sprites, pasters, mud and tear fringe are lifted over it.
 
 Board: 0.61 x 0.91 m single-wall corrugated, 4.8 mm, 8 mm flutes running vertically. The cut edges
 are real geometry (liners + fluted medium cells); the faces carry the flute washboard in the normal
@@ -25,6 +30,8 @@ Textures (generated here):
   T_Range_Pine_BC.jpg / _N.jpg    1024, planed fir/pine long grain (grain along V), 0.5 m repeat
   T_Range_PineDirt_BC.jpg         1024, same grain with ground dirt (stand feet)
   T_Range_EndGrain_BC.jpg / _N.jpg 512, sawn end grain rings (per-cap UVs)
+  T_Range_PaintX_BC.png           2048 RGBA (alpha-tested) red enamel X over board x -0.30..0.30, y 0.02..0.92 (planar UVs),
+  T_Range_PaintX_N.jpg / _ORM.jpg 2048 normal (brush ridges, drips, washboard through the film) / 1024 ORM (rough in G)
 """
 import math, os, json, functools
 import numpy as np
@@ -644,8 +651,10 @@ def zone_lines(q, used):
     out.append(decal(AIM[0], AIM[1], "aim", off=0.0005, sub=(1, 1)))
     return out
 
-def markings(q, used):
+def markings(q, used, lift=None):
+    """lift: optional callable (x, y) -> extra offset for the layers applied after a painted marking (mud, tear fringe)."""
     if q == 2: return _markings_far()
+    lf = lift or (lambda x, y: 0.0)
     ms = [decal(-0.19, 0.835, "us", rot=D(0.6), off=0.00045), decal(0.236, 0.835, "num", rot=D(-0.8), off=0.00045),
           decal(-0.035, 0.040, "nom1", off=0.00045), decal(-0.085, 0.0145, "nom2", off=0.00045)]
     if q < 2:
@@ -655,13 +664,14 @@ def markings(q, used):
                decal(0.24, 0.012, "scuff1", side=-1, off=0.0003), decal(-0.235, 0.10, "tide", side=-1, off=0.0003),
                decal(0.21, 0.868, "tide", rot=D(180), scale=0.5, off=0.0003)]
         if used:
-            ms += [decal(0.0, 0.03, "mud", off=0.0003, sub=(4, 1)), decal(-0.16, 0.045, "mud", rot=D(178), scale=0.7, off=0.0003),
+            ms += [decal(0.0, 0.03, "mud", off=0.0003 + lf(0.0, 0.03), sub=(4, 1)), decal(-0.16, 0.045, "mud", rot=D(178), scale=0.7, off=0.0003 + lf(-0.16, 0.045)),
                    decal(0.10, 0.03, "mud", side=-1, scale=0.8, off=0.0003), decal(-0.29, 0.30, "scuff0", rot=D(-90), off=0.0003)]
             # light fibre fringe along the tear, both faces
             for s in (1, -1):
                 for i in range(0, len(TEAR) - 1, 2):
                     a, b = np.array(TEAR[i]), np.array(TEAR[min(i + 2, len(TEAR) - 1)]); c = (a + b) / 2 - np.array([0, 0.003])
-                    ms.append(decal(c[0], c[1], "fringe", side=s, rot=math.atan2(*(b - a)[::-1]), w=np.linalg.norm(b - a) * 1.1, h=0.008, off=0.0003, sub=(1, 1)))
+                    ms.append(decal(c[0], c[1], "fringe", side=s, rot=math.atan2(*(b - a)[::-1]), w=np.linalg.norm(b - a) * 1.1, h=0.008,
+                                    off=0.0003 + (lf(c[0], c[1]) if s > 0 else 0.0), sub=(1, 1)))
         for sx in (-1, 1):
             for k, y in enumerate(STAPLES_Y):
                 ms.append(decal(sx * STK_X + 0.003 * math.sin(k * 2.1 + sx), y, "dimple", rot=_staple_rot(sx, k), off=0.0003, sub=(1, 1)))
@@ -674,18 +684,18 @@ def _markings_far():
 
 def _staple_rot(sx, k): return math.radians(90 + 14 * math.sin(3.7 * k + sx) + (8 if k % 2 else -5))
 
-def hole_decals(holes, q):
+def hole_decals(holes, q, lift=None):
     ms = []
     for i, h in enumerate(holes):
-        p = PASTERS.get(i)
+        p = PASTERS.get(i); lf = lift(h["x"], h["y"]) if lift else 0.0
         if p is None or p[2]:   # covered holes: no entry sprite (the paster hides it)
             ms.append(decal(h["x"], h["y"], f"entry{h['var']}", rot=h["rot"], scale=h["r"] / 0.0036 * 0.95, w=0.022 * h["el"], h=0.022,
-                            holes=HOLES, off=0.0006 if p is None else 0.0009, sub=(1, 1)))
+                            holes=HOLES, off=(0.0006 if p is None else 0.0009) + lf, sub=(1, 1)))
         ms.append(decal(h["x"], h["y"], f"exit{h['var'] % 3}", side=-1, rot=h["rot"], scale=h["r"] / 0.0036, w=0.026 * h["el"], h=0.026,
                         holes=HOLES, off=0.00045, sub=(1, 1)))
     return ms
 
-def pasters(q):
+def pasters(q, lift=None):
     out = []
     for i, (col, rd, through, peel) in PASTERS.items():
         h = HOLES[i]; mat = "M_Paster_Black" if col == "black" else "M_Paster_Tan"
@@ -709,7 +719,7 @@ def pasters(q):
             I = np.array([(4, 0, 1), (4, 1, 2), (4, 2, 3), (4, 3, 0)]) if peel else np.array([(0, 1, 2), (0, 2, 3)])
         x = h["x"] + pts2[:, 0] * c - pts2[:, 1] * s; y = h["y"] + pts2[:, 0] * s + pts2[:, 1] * c
         N = surf_n(lambda a, b: zf(a, b, HOLES), x, y, 1)
-        P = np.c_[x, y, zf(x, y, HOLES)] + N * 0.00045
+        P = np.c_[x, y, zf(x, y, HOLES)] + N * (0.00045 + (lift(h["x"], h["y"]) if lift else 0.0))
         if peel: P[1] += np.array([0, 0, 0.0016]); P[1, :2] += (np.array([x[1], y[1]]) - [h["x"], h["y"]]) * -0.08
         UV = np.c_[x, y] * 1.0
         fm = fix_winding(Mesh(P, N, UV, I, mat))
@@ -828,6 +838,11 @@ def staples(q, used):
 # =================================================================== target builder
 @functools.lru_cache(maxsize=None)
 def _target_cached(used, q):
+    return _target_meshes(used, q)
+
+def _target_meshes(used, q, lift=None):
+    """lift: optional callable (x, y) -> extra offset for everything applied after a painted marking
+    (entry sprites, pasters, mud, tear fringe), so it sits over the paint (see the red X variants)."""
     faces, loop, fr, br = board_faces(used, q)
     ms = list(faces)
     torn = (lambda A, B: A[1] > BH - 0.035 and 0.11 < A[0] < 0.2) if used else None
@@ -835,10 +850,10 @@ def _target_cached(used, q):
     if used:
         ms += torn_flaps(q)
         if q < 2: ms += hole_walls(fr, br, HOLES, q)
-    ms += markings(q, used)
+    ms += markings(q, used, lift)
     if q < 2: ms += zone_lines(q, used)
     if used and q < 2:
-        ms += hole_decals(HOLES, q) + pasters(q)
+        ms += hole_decals(HOLES, q, lift) + pasters(q, lift)
     ms = [to_target(m) for m in ms]
     ms += sticks(q) + [to_target(m) for m in staples(q, used)]
     return ms
@@ -857,7 +872,7 @@ def target(used):
     return build
 
 # =================================================================== zones JSON
-def write_zones(aid, used):
+def write_zones(aid, used, extra=None):
     d = os.path.join(ROOT, "assets", aid); os.makedirs(d, exist_ok=True)
     tx = lambda poly: [[round(x, 5), round(y + BOARD_Y, 5)] for x, y in poly]
     data = {
@@ -879,6 +894,7 @@ def write_zones(aid, used):
     }
     if used:
         data["holes"] = [{"x": round(h["x"], 4), "y": round(h["y"] + BOARD_Y, 4), "pasted": i in PASTERS and not PASTERS[i][2]} for i, h in enumerate(HOLES)]
+    if extra: data.update(extra)
     with open(os.path.join(d, f"{aid}_zones.json"), "w") as f: json.dump(data, f, indent=1)
 
 # =================================================================== stand
@@ -995,12 +1011,427 @@ def onstand_builder(q):
         m = m.copy(); m.P = m.P + np.array(SNAP); m.node = "Target"; m.pivot = tuple(SNAP); ms.append(m)
     return ms, stand_hulls() + target_hulls(SNAP[1])
 
+# =================================================================== red painted X (no-shoot variants)
+# Client design: the human-silhouette practice targets on the cat's range are crossed out with a big hand-brushed
+# red enamel X. The X is one planar decal (node "PaintX", parented like the board, so it rides the knock-down rig)
+# a fraction of a millimetre over the printed face: alpha-tested, its own texture set (T_Range_PaintX_*), and
+# the mesh hugs the paint. It was painted after printing and BEFORE the shooting: on the used board the decal
+# is cut by the bullet holes and clipped by the torn top edge, and the entry sprites, pasters, mud and tear
+# fringe are lifted over it.
+PX_DOM = (-0.30, 0.30, 0.02, 0.92)       # texture domain, board coords x0, x1, y0, y1 (u -> +x, v -> -y)
+PX_RES = 2048                            # BC / N resolution (ORM is half)
+PX_T0 = 70e-6                            # nominal brushed enamel film, m
+# strokes in painting order (the second goes over the first): start, end, width (3-in. sash brush), bow, seed
+PX_STROKES = (dict(a=(-0.178, 0.858), b=(0.214, 0.112), w=0.078, bow=0.008, seed=11),
+              dict(a=(0.166, 0.906), b=(-0.222, 0.118), w=0.071, bow=-0.006, seed=23))
+PX_OFF = (0.0008, 0.001, 0.0022)         # decal height over the face per LOD (print <= 0.5 mm; LOD2 markings at 1.5 mm)
+PX_OFF_EDGE = (0.0003, 0.0005, 0.0012)   # ... eased down within 4 mm of the board's cut / torn edge
+PX_LIFT = (0.00075, 0.001)               # entry sprites, pasters, mud and tear fringe go this much higher (LOD0, LOD1)
+PX_CLEAR = (0.0003, 0.0004, 0.0006)      # minimum height over anything under the paint (board facets, print) at its vertices
+PX_TEAR_RIM = 0.003                      # the paint film cracked back this far from the tear (the liner flaps are bare)
+PX_RED = (146, 18, 14)                   # enamel, sRGB (a full coat)
+
+def _n1(n, beta, seed):
+    """1D power-law noise (amplitude ~ k^-beta), zero mean, unit std."""
+    F = np.fft.rfft(np.random.default_rng(seed).standard_normal(n)); k = np.arange(len(F), dtype=float); k[0] = 1
+    F /= k ** beta; F[0] = 0; r = np.fft.irfft(F, n); return r / (r.std() + 1e-12)
+
+def _lerp1(arr, x0, dx, x):
+    """Linear interpolation of a regularly sampled 1D array at x (clamped)."""
+    f = np.clip((x - x0) / dx, 0, len(arr) - 1.000001); i = f.astype(np.int64); t = f - i
+    return arr[i] * (1 - t) + arr[i + 1] * t
+
+class _Brush:
+    """One brushed stroke: centreline with a slight hand bow, ragged edges, paint load running out along the
+    stroke (dry-brush streaks at the end), bristle striations, a few splayed bristle trails and flicked spatter."""
+    def __init__(self, a, b, w, bow, seed):
+        self.A = np.array(a, float); B = np.array(b, float); self.L = float(np.linalg.norm(B - self.A))
+        self.t = (B - self.A) / self.L; self.n = np.array([-self.t[1], self.t[0]]); self.w, self.bow = w, bow
+        rng = np.random.default_rng(seed); L = self.L
+        self.s0, self.ds = -0.03, 0.00025; ns = int((L + 0.08) / self.ds) + 1
+        S = self.s0 + np.arange(ns) * self.ds; u = np.clip(S / L, 0, 1)
+        hw = w / 2 * (1 + 0.035 * _n1(ns, 2.2, seed + 1)) * (1 + 0.05 * np.exp(-((S - 0.05) / 0.05) ** 2)) * (1 - 0.12 * _ss(0.75, 1.0, u))
+        rag = lambda k: 0.0011 * _n1(ns, 2.0, seed + k) + 0.00028 * _n1(ns, 0.55, seed + k + 1) + 0.0005 * _n1(ns, 1.2, seed + k + 2)
+        self.eL, self.eR = hw + rag(2), hw + rag(5)
+        self.load = (0.8 + 0.6 * np.exp(-np.clip(S, 0, None) / 0.07)) * (1 - 0.3 * _ss(0.5, 1.0, u)) * (1 + 0.07 * _n1(ns, 1.8, seed + 8))
+        # across-brush profiles: touchdown edge, lift-off edge (outer bristles lift first)
+        self.dv0, self.dv = -0.07, 0.0001; nv = 1401; V = self.dv0 + np.arange(nv) * self.dv
+        self.start = 0.0024 * _n1(nv, 1.3, seed + 9) + 0.0008 * _n1(nv, 0.5, seed + 12) + 0.12 * V
+        self.end = L + 0.006 * _n1(nv, 1.1, seed + 10) - 0.028 * (np.abs(V) / (w / 2)) ** 3
+        # bristle field: s along rows (1 mm), across columns (0.1 mm); streaks run along the stroke
+        self.bs0, self.bds = -0.03, 0.001; nb = int((L + 0.08) / self.bds) + 1
+        F = np.fft.fft2(rng.standard_normal((nb, nv)))
+        fs = np.fft.fftfreq(nb, self.bds)[:, None]; fv = np.fft.fftfreq(nv, self.dv)[None, :]
+        F *= np.exp(-(fs * 0.045) ** 2) * (np.abs(fv) + 40.0) ** -0.8 * np.exp(-(fv * 0.0003) ** 2)
+        Bf = np.real(np.fft.ifft2(F)); self.B = (Bf - Bf.mean()) / Bf.std()
+        # bristle grooves: the zero crossings of a streaky band-pass field are long, nearly parallel lines
+        G = np.fft.fft2(np.random.default_rng(seed + 13).standard_normal((nb, nv)))
+        G *= np.exp(-(fs * 0.12) ** 2) * np.exp(-((np.abs(fv) - 900.0) / 450.0) ** 2)
+        Gf = np.real(np.fft.ifft2(G)); self.G = Gf / Gf.std()
+        # splayed single-bristle trails just outside an edge
+        self.trails = [dict(side=rng.choice((-1, 1)), s0=rng.uniform(0.25, 0.92) * L, ln=rng.uniform(0.015, 0.07),
+                            e0=rng.uniform(0.0006, 0.0022), dr=rng.uniform(-0.0012, 0.0012), wd=rng.uniform(0.00022, 0.00045))
+                       for _ in range(int(rng.integers(4, 7)))]
+        # flicked spatter: past the lift-off end, a few at the touchdown
+        sp = []
+        for k in range(int(rng.integers(14, 20))):
+            ss_ = L + rng.uniform(-0.01, 0.035) if k % 4 else rng.uniform(-0.012, 0.01)
+            sp.append((ss_, rng.normal(0, 0.016), rng.uniform(0.00022, 0.0009) * (1.6 if rng.random() < 0.15 else 1)))
+        self.spatter = sp
+
+    def local(self, X, Y):
+        rx, ry = X - self.A[0], Y - self.A[1]
+        s = rx * self.t[0] + ry * self.t[1]; p = rx * self.n[0] + ry * self.n[1]
+        u = np.clip(s / self.L, 0, 1); return s, p - 4 * self.bow * u * (1 - u)
+
+    def bristle(self, s, d, B=None):
+        fi = np.clip((s - self.bs0) / self.bds, 0, self.B.shape[0] - 1.000001); fj = np.clip((d - self.dv0) / self.dv, 0, self.B.shape[1] - 1.000001)
+        i, j = fi.astype(np.int64), fj.astype(np.int64); ti, tj = fi - i, fj - j
+        B = self.B if B is None else B
+        return (B[i, j] * (1 - ti) + B[i + 1, j] * ti) * (1 - tj) + (B[i, j + 1] * (1 - ti) + B[i + 1, j + 1] * ti) * tj
+
+    def fields(self, X, Y, px):
+        """Soft coverage (0..1) and film thickness (units of PX_T0) on board-space sample points."""
+        s, d = self.local(X, Y)
+        cov = np.zeros(X.shape); T = np.zeros(X.shape)
+        near = (np.abs(d) < 0.07) & (s > -0.03) & (s < self.L + 0.05)
+        s, d = s[near], d[near]
+        e = np.where(d >= 0, _lerp1(self.eL, self.s0, self.ds, s), _lerp1(self.eR, self.s0, self.ds, s))
+        c_edge = e - np.abs(d)                                         # >0 inside the edges, metres
+        q0 = s - _lerp1(self.start, self.dv0, self.dv, d)              # past the touchdown edge
+        q1 = _lerp1(self.end, self.dv0, self.dv, d) - s                # before the lift-off edge
+        r = 0.006                                                      # rounded touchdown corners
+        cr = np.where((c_edge < r) & (q0 < r), r - np.hypot(r - np.clip(c_edge, None, r), r - np.clip(q0, None, r)), 1.0)
+        Bv = self.bristle(s, d); u = s / self.L
+        groove = np.exp(-(self.bristle(s, d, self.G) / 0.22) ** 2) * (0.6 + 0.4 * np.clip(-Bv, 0, 1))
+        thr = -3.2 + 4.3 * _ss(0.7, 1.03, u)                           # paint running out: streaks break up
+        dry = Bv - thr
+        sd = np.minimum.reduce([c_edge, q0, q1, cr])
+        c = np.clip(0.5 + sd / px, 0, 1) * np.clip(0.5 + dry / 0.22, 0, 1)
+        v = np.abs(d) / np.maximum(e, 1e-4)
+        t = (_lerp1(self.load, self.s0, self.ds, s) * (1 + 0.25 * Bv) * (1 - 0.4 * groove) * (1 + 0.2 * np.exp(-((v - 0.93) / 0.05) ** 2))
+             * np.clip(dry / 1.1, 0.15, 1) * _ss(0.0, 0.0005, sd))
+        # bristle trails
+        for tr in self.trails:
+            k = (s - tr["s0"]) / tr["ln"]; m = (k > 0) & (k < 1)
+            if not m.any(): continue
+            off = e + tr["e0"] + tr["dr"] * k
+            dd = np.abs(tr["side"] * d - off) - tr["wd"] / 2 * np.sin(np.pi * np.clip(k, 0, 1)) ** 0.5
+            ct = np.where(m, np.clip(0.5 - dd / px, 0, 1), 0)
+            t = np.where(ct > c, 0.45, t); c = np.maximum(c, ct)
+        cov[near], T[near] = c, np.where(c > 0, np.maximum(t, 0.1), 0)
+        for (ss_, dd_, rr) in self.spatter:
+            cx, cy = self.A + self.t * ss_ + self.n * dd_
+            m = (np.abs(X - cx) < 0.003) & (np.abs(Y - cy) < 0.003)
+            if not m.any(): continue
+            rd = np.hypot(X[m] - cx, Y[m] - cy); cd = np.clip(0.5 + (rr - rd) / px, 0, 1)
+            T[m] = np.where(cd > cov[m], 0.9 * np.sqrt(np.clip(1 - (rd / rr) ** 2, 0.05, 1)), T[m]); cov[m] = np.maximum(cov[m], cd)
+        return cov, T
+
+@functools.lru_cache(maxsize=None)
+def _px_brushes():
+    return tuple(_Brush(**k) for k in PX_STROKES)
+
+def _isect(p, u, q, v):
+    M = np.array([[u[0], -v[0]], [u[1], -v[1]]]); a = np.linalg.solve(M, q - p); return p + u * a[0]
+
+@functools.lru_cache(maxsize=None)
+def _px_drips():
+    """Runs of paint hanging from the strokes' lower edges where the paint was heaviest: under the crossing,
+    from the first stroke's loaded touchdown, a short one off the second stroke's upper arm. Each run starts
+    3 mm inside the painted edge found straight above its x."""
+    b1, b2 = _px_brushes()
+    # the first stroke's lower edge faces down-left (its right side), the second's down-right (its left side)
+    xc = _isect(b1.A - b1.n * b1.w / 2, b1.t, b2.A + b2.n * b2.w / 2, b2.t)      # bottom corner of the crossing
+    s1, s2 = 0.075, 0.21 * b2.L
+    cand = [(xc[0] + 0.004, xc[1], 0.066, 0.0034, 0.0044, 1.55, 31),
+            (*(b1.A + b1.t * s1 - b1.n * b1.w / 2 * 0.9), 0.044, 0.003, 0.0042, 1.5, 37),
+            (*(b2.A + b2.t * s2 + b2.n * b2.w / 2 * 0.9), 0.023, 0.0026, 0.0036, 1.45, 41)]
+    out = []
+    for x, y, ln, w, neck, bead, seed in cand:
+        ys = y + np.arange(-0.03, 0.03, 0.00025); xs = np.full_like(ys, x)
+        c = np.max([br.fields(xs, ys, 0.0003)[0] for br in (b1, b2)], 0) > 0.95
+        run = np.array([c[i:i + 40].all() for i in range(len(c))])     # 1 cm of solid paint (not a bristle trail or a fleck)
+        y_edge = ys[np.argmax(run)]                                    # the stroke's edge straight above x
+        out.append(dict(x=x, y=y_edge + 0.003, ln=ln + 0.003, w=w, neck=neck, bead=bead, seed=seed))
+    return out
+
+def _drip_fields(X, Y, px):
+    cov = np.zeros(X.shape); T = np.zeros(X.shape)
+    for dr in _px_drips():
+        rng = np.random.default_rng(dr["seed"])
+        m = (np.abs(X - dr["x"]) < 0.014) & (Y < dr["y"] + 0.004) & (Y > dr["y"] - dr["ln"] - 0.008)
+        x, y = X[m], Y[m]; dep = dr["y"] - y                           # depth below the origin
+        ph = rng.uniform(0, 6.3, 3)
+        xc = dr["x"] + 0.0006 * np.sin(dep / 0.011 + ph[0]) + 0.0004 * np.sin(dep / 0.0047 + ph[1]) + 0.025 * dep * rng.uniform(-0.06, 0.06)
+        k = np.clip(dep / dr["ln"], 0, 1)
+        wd = dr["w"] * (1 + 0.12 * np.sin(dep / 0.006 + ph[2])) * (1 - 0.15 * k) + (dr["neck"] - dr["w"]) * np.exp(-np.clip(dep, 0, None) / 0.003)
+        bh, bw = dr["w"] * dr["bead"] * 1.35, dr["w"] * dr["bead"]       # bead at the end of the run
+        by = dr["y"] - dr["ln"] + bh * 0.5
+        sd_run = np.minimum.reduce([wd / 2 - np.abs(x - xc), dep + 0.004, y - by + 0.2 * bh])
+        eb = np.hypot((x - xc) / (bw / 2), (y - by) / (bh / 2))
+        sd_bead = (1 - eb) * min(bw, bh) / 2
+        sd = np.maximum(sd_run, sd_bead)
+        c = np.clip(0.5 + sd / px, 0, 1)
+        prof = np.sqrt(np.clip(1 - ((x - xc) / (np.maximum(wd, 1e-4) / 2)) ** 2, 0, 1))
+        t = np.where(sd_bead > sd_run, 4.6 * np.sqrt(np.clip(1 - eb ** 2, 0, 1)), (2.2 + 0.8 * np.exp(-np.clip(dep, 0, None) / 0.006)) * prof)
+        t *= _ss(-0.004, 0.003, dep)                                   # grows out of the stroke's film, no step at the top
+        cm = cov[m]; T[m] = np.where(c > cm, np.maximum(t, 0.2), T[m]); cov[m] = np.maximum(cm, c)
+    return cov, T
+
+def _blur_fft(a, sx, sy):
+    """Gaussian blur (sigma in pixels along x / y) by FFT; the paint never reaches the borders."""
+    h, w = a.shape; fy = np.fft.fftfreq(h)[:, None]; fx = np.fft.rfftfreq(w)[None, :]
+    return np.fft.irfft2(np.fft.rfft2(a) * np.exp(-2 * (math.pi ** 2) * ((fx * sx) ** 2 + (fy * sy) ** 2)), s=a.shape)
+
+def paintx_fields(nx, ny):
+    """The X on a (ny, nx) grid over PX_DOM (row 0 = top). Returns X, Y, paint coverage, film thickness
+    (PX_T0 units, the strokes add up where they cross), drip mask, soak (oil halo) coverage and final alpha."""
+    x0, x1, y0, y1 = PX_DOM; dx, dy = (x1 - x0) / nx, (y1 - y0) / ny; px = min(dx, dy) * 1.1
+    X, Y = np.meshgrid(x0 + (np.arange(nx) + 0.5) * dx, y1 - (np.arange(ny) + 0.5) * dy)
+    cov = np.zeros(X.shape); T = np.zeros(X.shape)
+    for br in _px_brushes():                                          # the strokes add up where they cross
+        c, t = br.fields(X, Y, px); T += t * c; cov = np.maximum(cov, c)
+    cd, td = _drip_fields(X, Y, px)
+    T = np.where(cd > 0, np.maximum(T, td * cd), T); cov = np.maximum(cov, cd)
+    cov *= np.clip(0.5 + (BH - Y) / px, 0, 1)                         # nothing past the top edge
+    # the enamel's oil wicks into the kraft ahead of the pigment: a thin feathery darker fringe, further along the
+    # (mostly horizontal) liner fibres than across them
+    fib = _blur_fft(np.random.default_rng(77).standard_normal(X.shape), 0.0012 / dx, 0.00012 / dy)
+    fib /= fib.std() + 1e-12
+    H = _blur_fft(cov * np.clip(T / 1.2, 0, 1), 0.0007 / dx, 0.0003 / dy)     # thin dry-brushed paint has little oil to give
+    soak = np.clip(0.5 + (H - np.clip(0.3 - 0.14 * fib, 0.1, 0.6)) / 0.04, 0, 1) * np.clip(0.5 + (BH - Y) / px, 0, 1)
+    alpha = np.maximum(cov, soak)
+    return dict(X=X, Y=Y, dx=dx, dy=dy, cov=cov, T=T, drip=cd, soak=soak, alpha=alpha)
+
+# ------------------------------------------------------------------- decal outline (hugs the paint, per LOD)
+def _maxf(a, rx, ry):
+    """Separable max filter (rectangular dilation) by rx / ry pixels."""
+    t = a.copy()
+    for k in range(1, rx + 1): t[:, k:] = np.maximum(t[:, k:], a[:, :-k]); t[:, :-k] = np.maximum(t[:, :-k], a[:, k:])
+    o = t.copy()
+    for k in range(1, ry + 1): o[k:] = np.maximum(o[k:], t[:-k]); o[:-k] = np.maximum(o[:-k], t[k:])
+    return o
+
+_MS = {1: (("L", "B"),), 2: (("B", "R"),), 3: (("L", "R"),), 4: (("T", "R"),), 5: (("T", "R"), ("B", "L")), 6: (("T", "B"),),
+       7: (("T", "L"),), 8: (("L", "T"),), 9: (("T", "B"),), 10: (("L", "T"), ("R", "B")), 11: (("T", "R"),), 12: (("L", "R"),),
+       13: (("B", "R"),), 14: (("L", "B"),)}
+
+def _contours(M):
+    """Marching squares on a 0/1 grid (row 0 = top): closed loops as (col, row) points (pixel-centre units)."""
+    M = np.pad(M.astype(np.int64), 1)
+    case = M[:-1, :-1] * 8 + M[:-1, 1:] * 4 + M[1:, 1:] * 2 + M[1:, :-1]
+    adj = {}
+    for r, c in zip(*np.nonzero((case > 0) & (case < 15))):
+        ek = {"T": ("h", r, c), "B": ("h", r + 1, c), "L": ("v", r, c), "R": ("v", r, c + 1)}
+        for a, b in _MS[int(case[r, c])]:
+            adj.setdefault(ek[a], []).append(ek[b]); adj.setdefault(ek[b], []).append(ek[a])
+    pt = lambda e: (e[2] + 0.5 - 1, e[1] - 1) if e[0] == "h" else (e[2] - 1, e[1] + 0.5 - 1)
+    seen, loops = set(), []
+    for e0 in adj:
+        if e0 in seen: continue
+        loop, prev, cur = [], None, e0
+        while True:
+            seen.add(cur); loop.append(pt(cur))
+            a = adj[cur]; prev, cur = cur, (a[0] if a[0] != prev else a[1])
+            if cur == e0: break
+        loops.append(np.array(loop, float))
+    return loops
+
+def _dp(P, tol):
+    keep = np.zeros(len(P), bool); keep[0] = keep[-1] = True; st = [(0, len(P) - 1)]
+    while st:
+        i, j = st.pop()
+        if j <= i + 1: continue
+        d = P[j] - P[i]; L = math.hypot(*d); sg = P[i + 1:j] - P[i]
+        dist = np.abs(sg[:, 0] * d[1] - sg[:, 1] * d[0]) / L if L > 1e-12 else np.hypot(sg[:, 0], sg[:, 1])
+        k = int(np.argmax(dist))
+        if dist[k] > tol: keep[i + 1 + k] = True; st += [(i, i + 1 + k), (i + 1 + k, j)]
+    return P[keep]
+
+def _simple(P):
+    """True if the closed polygon has no crossing edges."""
+    A = P; B = np.roll(P, -1, 0); n = len(P)
+    def orient(p, q, r): return np.sign((q[..., 0] - p[..., 0]) * (r[..., 1] - p[..., 1]) - (q[..., 1] - p[..., 1]) * (r[..., 0] - p[..., 0]))
+    for i in range(n):
+        j = np.arange(i + 2, n) if i else np.arange(2, n - 1)
+        if not len(j): continue
+        o1 = orient(A[i], B[i], A[j]); o2 = orient(A[i], B[i], B[j]); o3 = orient(A[j], B[j], A[i]); o4 = orient(A[j], B[j], B[i])
+        if np.any((o1 * o2 < 0) & (o3 * o4 < 0)): return False
+    return True
+
+@functools.lru_cache(maxsize=None)
+def _px_alpha_lo():
+    F = paintx_fields(1024, 1024); return F["alpha"], F["dx"], F["dy"]
+
+PX_DIL = ((0.006, 0.0025), (0.010, 0.004), (0.016, 0.007))    # per LOD: outline margin around the paint, simplification
+
+@functools.lru_cache(maxsize=None)
+def _px_outline(used, q):
+    """Simple polygon (board coords) around everything the X texture paints at LOD q. On the used board, bullet
+    holes next to the paint are pulled inside so the decal can be cut around them."""
+    a, dx, dy = _px_alpha_lo(); x0, x1, y0, y1 = PX_DOM; ny, nx = a.shape
+    m = (a > 0.004).astype(np.uint8)
+    if used:
+        cy, cx = np.mgrid[0:ny, 0:nx]; X = x0 + (cx + 0.5) * dx; Y = y1 - (cy + 0.5) * dy
+        for h in HOLES:
+            near = np.hypot(X - h["x"], Y - h["y"]) < 0.016
+            if (m[near] > 0).any(): m[np.hypot(X - h["x"], Y - h["y"]) < 0.0095] = 1
+    dil, tol = PX_DIL[q]
+    m = _maxf(m, int(math.ceil(dil / dx)), int(math.ceil(dil / dy)))
+    loops = _contours(m)
+    area = lambda L: abs(np.sum(L[:, 0] * np.roll(L[:, 1], -1) - np.roll(L[:, 0], -1) * L[:, 1])) / 2
+    L = max(loops, key=area)
+    P = np.c_[x0 + (L[:, 0] + 0.5) * dx, y1 - (L[:, 1] + 0.5) * dy]
+    k = int(np.argmax(np.hypot(*(P - P[0]).T)))
+    P = np.vstack([_dp(P[:k + 1], tol)[:-1], _dp(np.vstack([P[k:], P[:1]]), tol)[:-1]])
+    assert _simple(P), "paint outline self-intersects"
+    return tuple(map(tuple, P))
+
+def _px_lift(q):
+    """(x, y) -> extra height at LOD q for decals applied after the painting that land on or next to the paint."""
+    poly = _px_outline(True, 0)
+    return lambda x, y: PX_LIFT[q] if (_pip([(x, y)], poly)[0] or _seg_dist([(x, y)], [poly])[0] < 0.02) else 0.0
+
+def _clip_half(poly, nrm, c):
+    """Sutherland-Hodgman: keep the part of a convex polygon with nrm . p <= c."""
+    out = []
+    for i in range(len(poly)):
+        p, q = poly[i], poly[(i + 1) % len(poly)]
+        fp, fq = nrm[0] * p[0] + nrm[1] * p[1] - c, nrm[0] * q[0] + nrm[1] * q[1] - c
+        if fp <= 0: out.append(p)
+        if (fp < 0 < fq) or (fq < 0 < fp): t = fp / (fp - fq); out.append((p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t))
+    return out
+
+def _px_clip(P2, tri, used):
+    """Clip the decal triangles to the board: the top edge, and on the used board the torn notch minus a bare rim
+    PX_TEAR_RIM wide (TEAR is a function of x, so the board top is convex inside each slab between two tear points)."""
+    if used:
+        xs = [p[0] for p in TEAR]; slabs = [(-1.0, xs[0], (0.0, 1.0), BH)]
+        for i in range(len(TEAR) - 1):
+            m_ = (TEAR[i + 1][1] - TEAR[i][1]) / (xs[i + 1] - xs[i])
+            slabs.append((xs[i], xs[i + 1], (-m_, 1.0), TEAR[i][1] - m_ * xs[i] - PX_TEAR_RIM * math.hypot(m_, 1.0)))
+        slabs.append((xs[-1], 1.0, (0.0, 1.0), BH))
+        ylim = min(p[1] for p in TEAR) - PX_TEAR_RIM * 3
+    else:
+        slabs, ylim = [(-1.0, 1.0, (0.0, 1.0), BH)], BH
+    pts = [tuple(p) for p in P2]; idx = {}
+    def vid(p):
+        k = (round(p[0], 9), round(p[1], 9))
+        if k not in idx: idx[k] = len(pts); pts.append(p)
+        return idx[k]
+    out = []
+    for t in tri:
+        tp = [pts[i] for i in t]
+        if max(p[1] for p in tp) <= ylim: out.append(tuple(t)); continue
+        for xlo, xhi, nrm, c in slabs:
+            if max(p[0] for p in tp) <= xlo or min(p[0] for p in tp) >= xhi: continue
+            poly = _clip_half(_clip_half(_clip_half(tp, (-1.0, 0.0), -xlo), (1.0, 0.0), xhi), nrm, c)
+            if len(poly) < 3: continue
+            ids = []
+            for p in poly:
+                hit = [t[k] for k in range(3) if p == tp[k]]
+                ids.append(hit[0] if hit else vid(p))
+            for k in range(1, len(ids) - 1): out.append((ids[0], ids[k], ids[k + 1]))
+    return np.array(pts, float), np.array(out, np.int64)
+
+def _px_under(used, q):
+    """Front-facing triangles (board coords) of everything the paint covers at LOD q: the board face facets and the
+    print laid before the painting (decals whose vertices sit at most 0.5 mm over the face; 1.5 mm at LOD2)."""
+    hp = HOLES if (used and q < 2) else (); lim = 0.0016 if q == 2 else 0.00056; out = []
+    for m in _target_cached(used, q):
+        if m.node is not None or m.mat not in ("M_Cardboard_Target", "M_Target_InkOD", "M_Target_Print") or not len(m.I): continue
+        P = m.P - np.array([0.0, BOARD_Y, 0.0])
+        if np.median(P[:, 2] - zf(P[:, 0], P[:, 1], hp)) > lim: continue
+        t = P[m.I]; fn = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]); L = np.linalg.norm(fn, axis=1) + 1e-18
+        out.append(t[fn[:, 2] / L > 0.3])
+    return np.concatenate(out)
+
+def _z_over(T, pts):
+    """Highest z of the triangle soup T (k,3,3) at the points (n,2); -inf where none covers."""
+    z = np.full(len(pts), -np.inf); mn, mx = T[:, :, :2].min(1), T[:, :, :2].max(1)
+    a, b, c = T[:, 0], T[:, 1], T[:, 2]
+    det = (b[:, 1] - c[:, 1]) * (a[:, 0] - c[:, 0]) + (c[:, 0] - b[:, 0]) * (a[:, 1] - c[:, 1]); ok = np.abs(det) > 1e-14
+    for i, p in enumerate(np.asarray(pts, float)):
+        k = np.nonzero(ok & (p[0] >= mn[:, 0] - 1e-9) & (p[0] <= mx[:, 0] + 1e-9) & (p[1] >= mn[:, 1] - 1e-9) & (p[1] <= mx[:, 1] + 1e-9))[0]
+        if not len(k): continue
+        l1 = ((b[k, 1] - c[k, 1]) * (p[0] - c[k, 0]) + (c[k, 0] - b[k, 0]) * (p[1] - c[k, 1])) / det[k]
+        l2 = ((c[k, 1] - a[k, 1]) * (p[0] - c[k, 0]) + (a[k, 0] - c[k, 0]) * (p[1] - c[k, 1])) / det[k]
+        l3 = 1 - l1 - l2; h = (l1 >= -1e-7) & (l2 >= -1e-7) & (l3 >= -1e-7)
+        if h.any(): z[i] = np.max((l1 * a[k, 2] + l2 * b[k, 2] + l3 * c[k, 2])[h])
+    return z
+
+def paintx_mesh(used, q):
+    """The X decal at LOD q, in target space, node PaintX (pivot = target origin)."""
+    outer = list(_px_outline(used, q)); holes, rims = [], []
+    if used and q < 2:      # the shots went through the paint: cut the same jagged entry rings as the board face
+        fr, _ = hole_rings(HOLES, q)
+        for h, r in zip(HOLES, fr):
+            if not (_pip(r, outer).all() and _seg_dist(r, [outer]).min() > 0.002): continue
+            holes.append(r.tolist())
+            # a ring of vertices just past the printed lines' gap round the hole: the paint follows the dimple inside it
+            rr = h["r"] * h["el"] * 1.16 + 0.0016; a = h["rot"] + np.arange(10) * math.pi / 5
+            c = np.c_[h["x"] + rr * np.cos(a), h["y"] + rr * np.sin(a)]
+            if _pip(c, outer).all() and _seg_dist(c, [outer]).min() > 0.001: rims.append(c.tolist())
+    P2, tri, _ = triangulate(outer, rims, holes, (0.035, 0.06, 0.12)[q], seed=50 + q)
+    P2, tri = _px_clip(P2, tri, used)
+    used_v = np.unique(tri); remap = -np.ones(len(P2), np.int64); remap[used_v] = np.arange(len(used_v)); P2 = P2[used_v]; tri = remap[tri]
+    hp = HOLES if (used and q < 2) else ()
+    f = lambda a, b: zf(a, b, hp)
+    N = surf_n(f, P2[:, 0], P2[:, 1], 1)
+    off = PX_OFF_EDGE[q] + (PX_OFF[q] - PX_OFF_EDGE[q]) * _ss(0.0, 0.004, _seg_dist(P2, [outline(used)]))
+    z = np.maximum(f(P2[:, 0], P2[:, 1]) + off, _z_over(_px_under(used, q), P2) + PX_CLEAR[q])   # over the facets and the print
+    P = np.c_[P2, z]                                    # straight out along z: same footprint as the board's holes
+    x0, x1, y0, y1 = PX_DOM
+    UV = np.c_[(P2[:, 0] - x0) / (x1 - x0), (y1 - P2[:, 1]) / (y1 - y0)]
+    m = fix_winding(Mesh(P, N, UV, tri, "M_Target_PaintX")); m.node = "PaintX"; m.pivot = (0.0, 0.0, 0.0)
+    return to_target(m)
+
+@functools.lru_cache(maxsize=None)
+def _target_x_cached(used, q):
+    return _target_meshes(used, q, lift=_px_lift(q) if q < 2 else None) + [paintx_mesh(used, q)]
+
+def _px_zone_extra(base, node=None):
+    tx_ = lambda p: [round(p[0], 4), round(p[1] + BOARD_Y, 4)]
+    mk = {"type": "red_x", "meaning": "no-shoot (human silhouette)", "no_shoot": True,
+          "note": "The human silhouette is crossed out with a hand-brushed red enamel X: a do-not-shoot target on this range "
+                  "(the cat does not train on people). A game should score any hit on this target as a no-shoot penalty; "
+                  "the scoring zones are kept for reference.",
+          "node": "PaintX", "material": "M_Target_PaintX", "texture": "T_Range_PaintX_BC.png",
+          "color_srgb": list(PX_RED), "finish": "brushed red enamel, one coat, painted after printing and before shooting",
+          "strokes": [{"order": k + 1, "from": tx_(s["a"]), "to": tx_(s["b"]), "width_m": s["w"]} for k, s in enumerate(PX_STROKES)],
+          "drips": [{"x": round(d["x"], 4), "y_top": round(d["y"] + BOARD_Y, 4), "length_m": round(d["ln"], 3)} for d in _px_drips()]}
+    out = {"base_asset": base, "marking": mk}
+    if node: out.update(node=node, space=f"node '{node}' local space (= {base}_X asset space): origin = bottom centre of the lath sticks; "
+                                         f"in {node}'s parent (asset) space add the node pivot {list(SNAP)}. +Y up, the printed face looks down +Z")
+    return out
+
+def target_x(used):
+    def build(q):
+        ms = [m.copy() for m in _target_x_cached(used, q)]
+        if q == 0:
+            base = "Target_Cardboard_Used" if used else "Target_Cardboard_Fresh"
+            write_zones(base + "_X", used, extra=_px_zone_extra(base))
+        return ms, target_hulls()
+    return build
+
+def onstand_x_builder(q):
+    ms = stand_parts(q)
+    for m in _target_x_cached(False, q):
+        m = m.copy(); m.P = m.P + np.array(SNAP); m.node = "PaintX" if m.node == "PaintX" else "Target"; m.pivot = tuple(SNAP); ms.append(m)
+    if q == 0:
+        write_zones("Target_OnStand_X", False, extra=_px_zone_extra("Target_Cardboard_Fresh", node="Target"))
+    return ms, stand_hulls() + target_hulls(SNAP[1])
+
+PARENTS = {"Target_OnStand_X": {"PaintX": "Target"}}
+
 # =================================================================== AO overrides
 # The board is a 5 mm sheet on 6 mm voxels: the baked AO self-shadows its back (and smears the stick contact
 # across big back facets), turning the kraft chocolate brown. Targets: no baked AO (nothing deep to occlude);
 # the composite keeps a gentle bake for the stand's feet and sleeves.
 AO = {"Target_Cardboard_Fresh": dict(off=True), "Target_Cardboard_Used": dict(off=True),
-      "Target_OnStand": dict(strength=0.45)}
+      "Target_OnStand": dict(strength=0.45),
+      "Target_Cardboard_Fresh_X": dict(off=True), "Target_Cardboard_Used_X": dict(off=True), "Target_OnStand_X": dict(strength=0.45)}
 
 # =================================================================== materials
 OD = (60, 62, 40)        # olive-drab ink, sRGB
@@ -1018,9 +1449,16 @@ MATS = {
     "M_Lumber_PineDirt":  dict(bc="T_Range_PineDirt_BC.jpg", n="T_Range_Pine_N.jpg", tile=0.5, rough=0.86, metal=0.0, nscale=1.0),
     "M_Lumber_EndGrain":  dict(bc="T_Range_EndGrain_BC.jpg", n="T_Range_EndGrain_N.jpg", tile=1.0, rough=0.88, metal=0.0, nscale=1.0),
     "M_Range_Steel":      dict(color=(0.24, 0.23, 0.22), metal=0.85, rough=0.62, tile=0.05, **METAL),
+    # brushed red enamel X (no-shoot marking): planar decal UVs over PX_DOM, alpha-tested, semi-gloss (rough in G)
+    "M_Target_PaintX":    dict(bc="T_Range_PaintX_BC.png", n="T_Range_PaintX_N.jpg", mr="T_Range_PaintX_ORM.jpg", mask=0.5,
+                               rough=1.0, metal=0.0, nscale=1.0, tile=1.0),
 }
 
 # =================================================================== registry
+DESC_X = ("NO-SHOOT variant: the human silhouette is crossed out with a big hand-brushed red enamel X (two 7-8 cm strokes "
+          "corner to corner, ragged edges, dry-brush streaks, heavier paint where they cross, three drips, oil soaked into "
+          "the kraft at the edges). Decal node 'PaintX' (M_Target_PaintX, alpha-tested) under the board's node; zones JSON "
+          "carries marking.type = red_x so a game can treat it as do-not-shoot. ")
 DESC_T = ("Early-1960s US Army style practice target: rectangular single-wall corrugated board 61 x 91 cm (4.8 mm, real fluted "
           "cut edges, flute washboard, slight bow, dog-eared corner, scuffs) with an olive-drab head-and-torso silhouette, printed "
           "scoring contours (head 5, centre-mass 5, inner torso 4, silhouette 3) with an aiming cross, stencilled U.S. / number and nomenclature (FSN, contract, lot), stapled to two 19 x 38 mm "
@@ -1036,6 +1474,12 @@ REG = {
                      "stencilled LANE 7, dirt on the feet. 0.80 x 0.66 x 0.38 m. Origin = base bottom centre; target snap point (0, 0.082, 0)."),
     "Target_OnStand": (onstand_builder, "Props", 3, "range", "Target_Stand with Target_Cardboard_Fresh in its sleeves. The target is child node 'Target' "
                        "(pivot at the stick tips, (0, 0.082, 0)) so a game can knock it over or swap it."),
+    "Target_Cardboard_Fresh_X": (target_x(False), "Props", 3, "range", DESC_X + "Fresh board. " + DESC_T),
+    "Target_Cardboard_Used_X": (target_x(True), "Props", 3, "range", DESC_X + "Used board: the X was painted before the shooting, so the 23 bullet "
+                                "holes and the torn top edge go through the paint; the gummed pasters, bullet wipe, tear fringe and mud sit over it. " + DESC_T),
+    "Target_OnStand_X": (onstand_x_builder, "Props", 3, "range", DESC_X + "Target_Stand with Target_Cardboard_Fresh_X in its sleeves. The target is "
+                         "child node 'Target' (pivot at the stick tips, (0, 0.082, 0)) and the paint node 'PaintX' is its child, so the X "
+                         "falls with the board when a game knocks it over. Zones: Target_OnStand_X_zones.json (Target node space)."),
 }
 
 # =================================================================== textures
@@ -1332,6 +1776,71 @@ def tex_print(out):
     img.save(os.path.join(out, "T_Range_Print.png"), optimize=True)
     return ["T_Range_Print.png"]
 
+# ------------------------------------------------------------------- red X texture set
+def _px_substrate(F, out):
+    """What the paint went over, sRGB 0..1 on the texture grid: kraft, the olive-drab silhouette, and the black
+    print (zone contours, digits, aiming cross, stencils) sampled from the print atlas just written."""
+    from PIL import Image, ImageDraw
+    X, Y, dx, dy = F["X"], F["Y"], F["dx"], F["dy"]; ny, nx = X.shape; x0, x1, y0, y1 = PX_DOM
+    ss = 2; W, H = nx * ss, int(round((y1 - y0) / dx)) * ss            # isotropic, supersampled canvas
+    k = W / (x1 - x0); to = lambda p: [((x - x0) * k, (y1 - y) * k) for x, y in p]
+    sil = Image.new("L", (W, H), 0); ImageDraw.Draw(sil).polygon(to(silhouette(0)), fill=255)
+    ink = Image.new("L", (W, H), 0); d = ImageDraw.Draw(ink)
+    for loop in (zone_poly(ZONE_HEAD, 8), zone_poly(ZONE_COM, 8), zone_mid(6)):
+        pts = to(loop + loop[:1]); d.line(pts, fill=255, width=max(1, int(round(LINE_W * k))), joint="curve")
+    rs = lambda im: np.asarray(im.resize((nx, ny), Image.BILINEAR), float) / 255
+    sil, ink = rs(sil), rs(ink)
+    atl = np.asarray(Image.open(os.path.join(out, "T_Range_Print.png")).convert("RGBA"), float)[..., 3] / 255
+    for name, cx, cy, rot in [("us", -0.19, 0.835, D(0.6)), ("num", 0.236, 0.835, D(-0.8)), ("aim", AIM[0], AIM[1], 0.0)] + \
+                             [("d" + dg, x, y, 0.0) for dg, x, y in ZONE_DIGITS]:
+        px_, py_, pw, ph, ew, eh = LAYOUT[name]; c, s_ = math.cos(rot), math.sin(rot)
+        lx = (X - cx) * c + (Y - cy) * s_; ly = -(X - cx) * s_ + (Y - cy) * c
+        us, vs = lx / ew + 0.5, ly / eh + 0.5; m = (us > 0) & (us < 1) & (vs > 0) & (vs < 1)
+        a_ = atl[np.clip((py_ + (1 - vs[m]) * ph).astype(int), 0, 1023), np.clip((px_ + us[m] * pw).astype(int), 0, 1023)]
+        ink[m] = np.maximum(ink[m], _ss(0.4, 0.6, a_))                    # the print is alpha-tested at 0.5
+    tx = _tx()
+    col = tx.lerp(np.broadcast_to(tx.C(*KRAFT), X.shape + (3,)).copy(), tx.C(*OD), sil)
+    return tx.lerp(col, tx.C(*INK), np.clip(ink, 0, 1))
+
+def tex_paintx(out):
+    """T_Range_PaintX_BC.png (RGBA, alpha-tested), _N.jpg, _ORM.jpg: the red X over PX_DOM."""
+    from PIL import Image
+    tx = _tx(); n = PX_RES
+    F = paintx_fields(n, n); X, Y, dx, dy = F["X"], F["Y"], F["dx"], F["dy"]
+    cov, T, soak, drip = F["cov"], F["T"], F["soak"], F["drip"]
+    # keep every painted texel inside the decal outline (the mesh covers it at every LOD)
+    from PIL import ImageDraw
+    poly = _px_outline(False, 0); x0, x1, y0, y1 = PX_DOM
+    im = Image.new("L", (n, n), 0); ImageDraw.Draw(im).polygon([((x - x0) / dx - 0.5, (y1 - y) / dy - 0.5) for x, y in poly], fill=255)
+    inside = np.asarray(im, float) / 255
+    sub = _px_substrate(F, out)
+    mott = tx.noise(n, n, 2.2, seed=301); fine = tx.noise(n, n, 0.9, seed=302)
+    # enamel film: hides the substrate as it thickens; thick paint (crossing, touchdown, drips) is deeper and smoother
+    op = 1 - np.exp(-np.clip(T, 0, None) / 0.22)
+    red = tx.lerp(np.broadcast_to(tx.C(162, 30, 21), X.shape + (3,)).copy(), tx.C(*PX_RED), _ss(0.5, 1.6, T))
+    red = tx.lerp(red, tx.C(126, 13, 12), _ss(2.2, 5.0, T))
+    red *= (1 + 0.035 * mott + 0.02 * fine - 0.07 * np.clip(T - 1, -1, 1.5))[..., None]
+    paint = sub * (1 - op[..., None]) + red * op[..., None]
+    # oil soaked into the liner just outside the paint: darker, warmer paper (the print under it darkens too)
+    soakc = sub * np.array([0.64, 0.54, 0.48]) * (1 + 0.05 * fine)[..., None]
+    rgb = soakc * (1 - cov[..., None]) + paint * cov[..., None]
+    alpha = np.maximum(cov, soak) * inside
+    rgb = np.where((_blur_fft(alpha, 3, 3) > 0.002)[..., None], rgb, sub * np.array([0.64, 0.54, 0.48]))   # flat fill under alpha 0 (compresses)
+    # height (m): enamel film with bristle ridges, the flute washboard telegraphing through (levelled where thick),
+    # fibre tooth in the soaked paper
+    wb = np.sin(2 * math.pi * X / PITCH)
+    h = T * PX_T0 * 1.8 * cov + 83e-6 * wb * (1 - 0.6 * _ss(0.6, 2.5, T) * cov) + 4e-6 * fine * (1 - cov)
+    h = _blur_fft(h, 0.45, 0.45)
+    gx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) / (2 * dx); gy = (np.roll(h, 1, 0) - np.roll(h, -1, 0)) / (2 * dy)
+    nrm = np.dstack([-gx, -gy, np.ones_like(h)]); nrm /= np.linalg.norm(nrm, axis=2, keepdims=True)
+    nrm = np.where(alpha[..., None] > 0.001, nrm, np.array([0, 0, 1.0]))
+    # roughness: semi-gloss enamel (matte where thin / dry-brushed, glossy where it pooled), soaked paper stays matte
+    rough = np.clip(0.56 + 0.16 * (1 - _ss(0.15, 0.8, T)) - 0.14 * _ss(1.2, 3.5, T) + 0.03 * mott, 0.3, 0.9)
+    rough = rough * cov + 0.86 * (1 - cov)
+    orm = np.dstack([np.ones_like(rough), rough, np.zeros_like(rough)])
+    return [tx.save(out, "T_Range_PaintX_BC.png", rgb, alpha=alpha), tx.save(out, "T_Range_PaintX_N.jpg", nrm * 0.5 + 0.5, q=90),
+            tx.save(out, "T_Range_PaintX_ORM.jpg", orm, q=90, size=(n // 2, n // 2))]
+
 def make_textures(out_dir):
     os.makedirs(out_dir, exist_ok=True)
-    return tex_kraft(out_dir) + tex_pine(out_dir) + tex_endgrain(out_dir) + tex_print(out_dir)
+    return tex_kraft(out_dir) + tex_pine(out_dir) + tex_endgrain(out_dir) + tex_print(out_dir) + tex_paintx(out_dir)

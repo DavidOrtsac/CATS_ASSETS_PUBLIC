@@ -724,10 +724,10 @@
   "emit_tex": "T_El_Dial_BC.jpg",
   "emit": [
    1.0,
-   0.78,
-   0.5
+   0.5,
+   0.15
   ],
-  "emit_strength": 1.15,
+  "emit_strength": 0.9,
   "rough": 0.15
  },
  "M_El_DialOff": {
@@ -1085,6 +1085,207 @@
   ],
   "metal": 0.85,
   "rough": 0.62,
+  "tile": 0.05,
+  "mr": "T_Metal_ORM.jpg",
+  "orm": "T_Metal_ORM.jpg"
+ },
+ "M_Target_PaintX": {
+  "bc": "T_Range_PaintX_BC.png",
+  "n": "T_Range_PaintX_N.jpg",
+  "mr": "T_Range_PaintX_ORM.jpg",
+  "mask": 0.5,
+  "rough": 1.0,
+  "metal": 0.0,
+  "nscale": 1.0,
+  "tile": 1.0
+ },
+ "M_RangeHall_Block": {
+  "bc": "T_RangeHall_Block_BC.jpg",
+  "n": "T_RangeHall_Block_N.jpg",
+  "orm": "T_RangeHall_Block_ORM.jpg",
+  "mr": "T_RangeHall_Block_ORM.jpg",
+  "ao": "T_RangeHall_Block_ORM.jpg",
+  "color": [
+   0.8,
+   0.76,
+   0.66
+  ],
+  "tile": 1.6256,
+  "rough": 0.72,
+  "metal": 0.0,
+  "nscale": 1.0
+ },
+ "M_RangeHall_BlockLower": {
+  "bc": "T_RangeHall_Block_BC.jpg",
+  "n": "T_RangeHall_Block_N.jpg",
+  "orm": "T_RangeHall_Block_ORM.jpg",
+  "mr": "T_RangeHall_Block_ORM.jpg",
+  "ao": "T_RangeHall_Block_ORM.jpg",
+  "color": [
+   0.2,
+   0.3,
+   0.22
+  ],
+  "tile": 1.6256,
+  "rough": 0.55,
+  "metal": 0.0,
+  "nscale": 1.0
+ },
+ "M_RangeHall_Concrete": {
+  "bc": "T_RangeHall_Concrete_BC.jpg",
+  "n": "T_RangeHall_Concrete_N.jpg",
+  "orm": "T_RangeHall_Concrete_ORM.jpg",
+  "mr": "T_RangeHall_Concrete_ORM.jpg",
+  "ao": "T_RangeHall_Concrete_ORM.jpg",
+  "tile": 2.0,
+  "rough": 0.62,
+  "metal": 0.0,
+  "nscale": 0.8
+ },
+ "M_RangeHall_Acoustic": {
+  "bc": "T_RangeHall_Acoustic_BC.jpg",
+  "n": "T_RangeHall_Acoustic_N.jpg",
+  "tile": 1.2191999999999998,
+  "rough": 0.96,
+  "metal": 0.0,
+  "nscale": 1.0
+ },
+ "M_RangeHall_Backstop": {
+  "color": [
+   0.085,
+   0.088,
+   0.092
+  ],
+  "metal": 0.35,
+  "rough": 0.5,
+  "tile": 0.25,
+  "mr": "T_Metal_ORM.jpg",
+  "orm": "T_Metal_ORM.jpg"
+ },
+ "M_RangeHall_TrapBar": {
+  "color": [
+   0.2,
+   0.2,
+   0.2
+  ],
+  "metal": 0.45,
+  "rough": 0.42,
+  "tile": 0.25,
+  "mr": "T_Metal_ORM.jpg",
+  "orm": "T_Metal_ORM.jpg"
+ },
+ "M_RangeHall_Throat": {
+  "color": [
+   0.008,
+   0.008,
+   0.008
+  ],
+  "metal": 0.0,
+  "rough": 0.95
+ },
+ "M_RangeHall_Enamel": {
+  "color": [
+   0.075,
+   0.16,
+   0.1
+  ],
+  "rough": 0.22,
+  "metal": 0.0,
+  "tile": 0.25,
+  "mr": "T_Satin_ORM.jpg",
+  "orm": "T_Satin_ORM.jpg"
+ },
+ "M_RangeHall_EnamelIn": {
+  "color": [
+   0.86,
+   0.85,
+   0.81
+  ],
+  "rough": 0.18,
+  "metal": 0.0,
+  "tile": 0.25,
+  "mr": "T_Satin_ORM.jpg",
+  "orm": "T_Satin_ORM.jpg"
+ },
+ "M_RangeHall_MilkGlass": {
+  "color": [
+   0.82,
+   0.81,
+   0.78
+  ],
+  "rough": 0.35,
+  "metal": 0.0
+ },
+ "M_RangeHall_MilkGlassLit": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "emit": [
+   1.0,
+   0.86,
+   0.66
+  ],
+  "emit_strength": 3.0,
+  "rough": 0.35
+ },
+ "M_RangeHall_LinePaint": {
+  "color": [
+   0.48,
+   0.05,
+   0.03
+  ],
+  "rough": 0.5,
+  "metal": 0.0,
+  "tile": 0.15,
+  "n": "T_OrangePeel_N.jpg",
+  "nscale": 0.3
+ },
+ "M_RangeHall_Galv": {
+  "color": [
+   0.62,
+   0.63,
+   0.63
+  ],
+  "metal": 0.5,
+  "rough": 0.55,
+  "tile": 0.25,
+  "mr": "T_Metal_ORM.jpg",
+  "orm": "T_Metal_ORM.jpg"
+ },
+ "M_RangeHall_CastAl": {
+  "color": [
+   0.64,
+   0.64,
+   0.62
+  ],
+  "metal": 0.6,
+  "rough": 0.6,
+  "tile": 0.1,
+  "mr": "T_Metal_ORM.jpg",
+  "orm": "T_Metal_ORM.jpg"
+ },
+ "M_RangeHall_BoxEnamel": {
+  "color": [
+   0.045,
+   0.045,
+   0.045
+  ],
+  "rough": 0.38,
+  "metal": 0.0,
+  "tile": 0.25,
+  "mr": "T_Satin_ORM.jpg",
+  "orm": "T_Satin_ORM.jpg"
+ },
+ "M_RangeHall_Nickel": {
+  "color": [
+   0.72,
+   0.71,
+   0.68
+  ],
+  "metal": 1.0,
+  "rough": 0.28,
   "tile": 0.05,
   "mr": "T_Metal_ORM.jpg",
   "orm": "T_Metal_ORM.jpg"
@@ -2080,6 +2281,155 @@
    },
    "KHR_materials_ior": {
     "ior": 1.52
+   }
+  }
+ },
+ "M_WR_Cane": {
+  "bc": "T_WR_Cane_BC.png",
+  "n": "T_WR_Cane_N.jpg",
+  "tile": 0.016,
+  "rough": 0.42,
+  "nscale": 1.0,
+  "mask": 0.5,
+  "double": true
+ },
+ "M_WR_Hardboard": {
+  "color": [
+   0.0446,
+   0.021,
+   0.0104
+  ],
+  "rough": 0.72,
+  "tile": 0.3,
+  "mr": "T_Satin_ORM.jpg",
+  "orm": "T_Satin_ORM.jpg",
+  "metal": 0.0
+ },
+ "M_WR_Records": {
+  "bc": "T_WR_Records_BC.jpg",
+  "rough": 0.62
+ },
+ "M_WR_Chrome": {
+  "color": [
+   0.6,
+   0.6,
+   0.59
+  ],
+  "metal": 1.0,
+  "rough": 0.1,
+  "tile": 0.25,
+  "mr": "T_Metal_ORM.jpg",
+  "orm": "T_Metal_ORM.jpg"
+ },
+ "M_WR_EnamelBlack": {
+  "color": [
+   0.0046,
+   0.0041,
+   0.0037
+  ],
+  "rough": 0.22,
+  "tile": 0.15,
+  "n": "T_OrangePeel_N.jpg",
+  "nscale": 0.35,
+  "mr": "T_Satin_ORM.jpg",
+  "orm": "T_Satin_ORM.jpg",
+  "metal": 0.0
+ },
+ "M_WR_CigPaper": {
+  "color": [
+   0.8122,
+   0.7818,
+   0.6941
+  ],
+  "rough": 0.82
+ },
+ "M_WR_CigTip": {
+  "bc": "T_Speckle_BC.jpg",
+  "color": [
+   0.6894,
+   0.3146,
+   0.0868
+  ],
+  "rough": 0.7,
+  "tile": 0.02
+ },
+ "M_WR_Char": {
+  "color": [
+   0.0119,
+   0.009,
+   0.0072
+  ],
+  "rough": 0.95
+ },
+ "M_WR_Ash": {
+  "bc": "T_Speckle_BC.jpg",
+  "color": [
+   0.3047,
+   0.2856,
+   0.2582
+  ],
+  "rough": 1.0,
+  "tile": 0.006
+ },
+ "M_WR_BentBeech": {
+  "bc": "T_Walnut_BC.jpg",
+  "n": "T_Walnut_N.jpg",
+  "tile": 0.45,
+  "rough": 0.38,
+  "nscale": 0.6,
+  "color": [
+   0.78,
+   0.66,
+   0.58
+  ],
+  "gltf_ext": {
+   "KHR_materials_clearcoat": {
+    "clearcoatFactor": 0.4,
+    "clearcoatRoughnessFactor": 0.3
+   }
+  }
+ },
+ "M_WR_Felt": {
+  "bc": "T_Velvet_BC.jpg",
+  "n": "T_Velvet_N.jpg",
+  "tile": 0.06,
+  "rough": 0.9,
+  "nscale": 0.5,
+  "color": [
+   0.2317,
+   0.1448,
+   0.0797
+  ],
+  "gltf_ext": {
+   "KHR_materials_sheen": {
+    "sheenColorFactor": [
+     0.1905,
+     0.139,
+     0.0963
+    ],
+    "sheenRoughnessFactor": 0.55
+   }
+  }
+ },
+ "M_WR_Grosgrain": {
+  "bc": "T_Weave_BC.jpg",
+  "n": "T_Weave_N.jpg",
+  "tile": 0.012,
+  "rough": 0.6,
+  "nscale": 0.9,
+  "color": [
+   0.035,
+   0.0173,
+   0.011
+  ],
+  "gltf_ext": {
+   "KHR_materials_sheen": {
+    "sheenColorFactor": [
+     0.0869,
+     0.0582,
+     0.0415
+    ],
+    "sheenRoughnessFactor": 0.35
    }
   }
  }

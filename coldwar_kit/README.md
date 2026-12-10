@@ -1,6 +1,6 @@
 # Living room asset kit: early-1960s USA
 
-160 game-ready assets: a 1960–62 American middle-class living room, plus the cat bowl set, a military range target, the M1911A1 and M14 service-weapon kits, the M60 machine gun with its M151 jeep pedestal mount and ammunition can, a 1962 prototype gunship (breakable for crashes) with its turret, stores and ground equipment, sandbags, sandbag walls and a sandbagged gun pit, street traffic signals, a railroad grade crossing, two telephone poles, a rural outhouse with a cat-head door cutout, and 34 pieces of rural Louisiana vegetation (pines, live oak, bald cypress, sweetgum, understory and ground cover) built for instancing into whole forests. Everything is generated from code in `tools/`. Every file is glTF 2.0 binary (`.glb`). The kit is assembled into a finished room in `room/`.
+167 game-ready assets: a 1960–62 American middle-class living room, plus the furniture of a guest waiting room (hi-fi credenza, smoking stand, coat tree, starburst wall clock), the cat bowl set, a military range target with no-shoot (red X) variants, the M1911A1 and M14 service-weapon kits, the M60 machine gun with its M151 jeep pedestal mount and ammunition can, a 1962 prototype gunship (breakable for crashes) with its turret, stores and ground equipment, sandbags, sandbag walls and a sandbagged gun pit, street traffic signals, a railroad grade crossing, two telephone poles, a rural outhouse with a cat-head door cutout, and 34 pieces of rural Louisiana vegetation (pines, live oak, bald cypress, sweetgum, understory and ground cover) built for instancing into whole forests. Everything is generated from code in `tools/`. Every file is glTF 2.0 binary (`.glb`). The kit is assembled in `room/` into a finished house interior: the living room, a hallway with an indoor shooting range, and a windowless guest waiting room.
 
 Brand names on objects are invented. Weapons and ordnance are visual models only: externally visible parts, with no internal mechanism.
 
@@ -11,11 +11,11 @@ assets/<Id>/<Id>_LOD0.glb … _LODn.glb   render meshes (3 LODs; weapons, gunshi
 assets/<Id>/<Id>_collider.glb           convex collision hulls (UCX_<Id>_NN)
 assets/<Id>/<Id>_LOD0_UCX.glb           LOD0 + hulls in one file (Unreal collision-by-name)
 assets/<Id>/<Id>_lights.glb             KHR_lights_punctual lights, only for assets that emit light
-assets/<Id>/<Id>_zones.json             target scoring polygons (Target_Cardboard_*)
-textures/                               201 shared textures (55 MB), referenced as ../../textures/<file>
+assets/<Id>/<Id>_zones.json             target scoring polygons (Target_Cardboard_*; the _X variants add a "marking" entry)
+textures/                               215 shared textures (59 MB), referenced as ../../textures/<file>
 catalog.json                            per asset: category, placement, description, LOD tris and KB, bounds, materials, collider, nodes, sockets, lights
 materials.json                          the shared material library
-room/                                   assembled room: scene.json, LivingRoom_LOD0.glb, _collider.glb, _lights.glb
+room/                                   assembled house: scene.json, LivingRoom_LOD0.glb, _collider.glb, _lights.glb, room-only Room_*.glb
 viewer/index.html                       asset gallery    viewer/room.html   room walkthrough
 tools/                                  generators (Python + numpy + Pillow)
 ```
@@ -25,9 +25,9 @@ tools/                                  generators (Python + numpy + Pillow)
 ```
 cd tools
 python3 textures.py ../textures     # all textures, about 2 min
-python3 build.py --ucx              # all 160 assets, about 3.5 min on 4 cores (726 GLBs)
+python3 build.py --ucx              # all 167 assets, about 4 min on 4 cores (761 GLBs)
 python3 validate.py                 # structural check of every GLB: 0 issues at ship
-python3 room.py                     # assemble the room (about 12 s)
+python3 room.py                     # assemble the house (about 12 s)
 python3 room_check.py --no-renders  # shell / collision / support / nav / lights checks
 python3 viewer_data.py              # export for the web viewers
 ```
@@ -38,11 +38,11 @@ python3 viewer_data.py              # export for the web viewers
 
 The kit is held to 1960–62:
 - 21-inch black-and-white CRT with VHF channels 2–13 and rabbit ears;
-- tube hi-fi receiver, record player without a dust cover, ultrasonic 4-button remote;
+- tube hi-fi receiver with an amber pilot-lamp dial, record player without a dust cover, ultrasonic 4-button remote;
 - ivory Bakelite two-prong outlets and toggle switches, round dial thermostat;
 - zip cord with molded two-prong plugs, incandescent lamps (2700 K), pinch-pleat drapery, a rubber plant.
 
-The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detectors. The outdoor families keep the same years: incandescent signal lamps behind glass roundels, lettered WALK / DONT WALK glass, a creosoted pole with glass insulators, jute burlap sandbags (no polypropylene), the early-pattern M60, a 1962 helicopter test article, a plank privy with a mail-order catalogue, and the native pine, oak, cypress and sweetgum of rural Louisiana.
+The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detectors. The outdoor families keep the same years: incandescent signal lamps behind glass roundels, lettered WALK / DONT WALK glass, a creosoted pole with glass insulators, jute burlap sandbags (no polypropylene), the early-pattern M60, a 1962 helicopter test article, a plank privy with a mail-order catalogue, and the native pine, oak, cypress and sweetgum of rural Louisiana. The indoor range is built and wired as in 1962: painted concrete block, fiberboard acoustic tile, porcelain-enamel RLM shades and PAR38 floods on surface-run EMT conduit, incandescent lamps throughout. The waiting room has a walnut and cane hi-fi credenza, a chrome push-button smoking stand, a bentwood coat tree and a starburst wall clock.
 
 ## Conventions
 
@@ -116,18 +116,124 @@ Vegetation has its own distances, written per file in the root `extras.lod_dista
 
 ## Assembled room (`room/`)
 
-- `scene.json` is the engine-neutral placement file: 149 instances with asset id, position, rotation quaternion, scale, node states and material overrides.
-  - It also lists world-space lights with on/off states, sockets, sit points, a nav polygon, a day exterior, and toggle groups: lamps, fire, TV, hi-fi, curtains, door, cat bowl state and day/night.
+- The house has three rooms on one floor level:
+  - the living room, 5.5 × 4.5 m, 2.8 m ceiling. The cased opening to the dining room is closed, so the south door is its only door;
+  - behind that door a 1.5 m wide hallway running 13.5 m south, whose west side opens into a 26 m indoor range (see [Hallway and indoor range](#hallway-and-indoor-range-room_rangehall-toolsextrangehallpy));
+  - at the hall's south end a windowless guest waiting room with the hi-fi and the exit to the yard (see [Waiting room](#waiting-room-toolsextwaitingroompy-room_waitingroom)).
+- `scene.json` is the engine-neutral placement file: 264 instances (258 in the default state) with asset id, position, rotation quaternion, scale, node states and material overrides.
+  - It also lists world-space lights with on/off states, sockets, sit points, a nav polygon with per-door dynamic holes, a day exterior, light zones and doors (see [Zones and doors](#zones-and-doors-scenejson-and-the-walkthrough)), and toggle groups: lamps, fire, tv, hifi, curtains, door, door_waiting, door_exit, waiting, range, cat (bowl state) and daylight.
+  - `header.room` gives the dimensions of the living room, `hallway`, `range` (lanes, firing line, target lines, trap toe) and `waiting_room` (its two doors).
   - Layout mapping: layout (x east, y north, z up) maps to world (x, z, −y).
-- `LivingRoom_LOD0.glb`, `LivingRoom_collider.glb` and `LivingRoom_lights.glb` are the same room merged into single files, for quick import or reference.
-- The front door frame and leaf are mirrored (scale z = −1) to put the hinge on the east jamb. Engines must flip the winding for those two instances.
+- `LivingRoom_LOD0.glb`, `LivingRoom_collider.glb` and `LivingRoom_lights.glb` are the whole house merged into single files, for quick import or reference: 560,558 LOD0 triangles drawn (379,816 stored), 540 hulls, 33 punctual lights plus the daylight rect lights and sun.
+- Room-only assets are authored in world space and placed at the origin: `Room_Cords_LOD0.glb` (dressed lamp cords and plugs), `Room_Materials.glb` (swap-target materials such as lamp off and dial off), `Room_RangeHall_LOD0.glb` / `_collider.glb` and `Room_WaitingRoom_LOD0.glb` / `_collider.glb`.
+- The living room's south door and the hall door are mirrored (scale z = −1) so each hinge lands on the wanted jamb. Engines must flip the winding for those four instances (frame and leaf of each). The exit door is not mirrored.
+- The hi-fi (receiver, record player, speakers, record sleeve) moved from the living room's built-in onto the waiting room's credenza. The TV niche in the built-in is refilled with books, a bowl and magazines.
 - `tools/room_check.py` checks:
-  - wall joints and floor coverage;
+  - shell: every wall run tiles its span with unscaled pieces and continuous plaster U; exactly the three door pieces and no windows in the hall and waiting room; the floors of all three rooms and both door sills, and the waiting room ceiling, are covered exactly once;
   - hull interpenetration;
   - support contact;
-  - nav, with a 0.35 m radius agent from the front door to the dining opening and to every seat;
-  - the light budget.
-- `viewer/room.html` is the walkthrough. It has a first-person walk at 1.68 m eye height (WASD and mouse), a third-person orbit and a plan view, every toggle, and white balance per time of day (3300 K at night, 5500 K by day).
+  - nav, with a 0.35 m radius agent from inside the south door through the hallway into the range, up to every 25 yd lane, and through the hall door into the waiting room; each closed door seals its room, and the walkable area stops at the exit door. Every sit point is reachable;
+  - lights: counts, lumens, shadow casters, defaults, every light inside its zone (box and zone polygon), the zones and doors in scene.json, and lumens per zone.
+- `viewer/room.html` is the walkthrough. It has a first-person walk at 1.68 m eye height (WASD and mouse), a third-person orbit and a plan view, every toggle, and white balance per time of day (3300 K at night, 5500 K by day). Lights are gated per zone and pass through open doors; see [Zones and doors](#zones-and-doors-scenejson-and-the-walkthrough).
+
+## Hallway and indoor range (`Room_RangeHall`, `tools/ext/rangehall.py`)
+
+A 1962 private indoor pistol and small-bore range off the hallway. `tools/room.py` builds it as the room-only asset `Room_RangeHall` (instance `RangeHall`); `tools/ext/rangehall.py` holds its materials and textures.
+
+- **Plan (layout metres).**
+  - Hallway: x 4.0–5.5, y −0.15 to −13.6, ceiling 2.8 m. Its east wall continues the living room's east wall as one run. Its west wall stops at y −3.45; from y −3.6 to −13.6 the west side is open to the range.
+  - Range: x −22.0 to 4.0 (26 m), y −13.6 to −3.6 (10 m), ceiling 3.6 m. A plaster header and jambs frame the opening; the step from the hall ceiling (2.8 m) to the range ceiling is on the header.
+  - Eight lanes, 1.25 m wide. The firing line is a 10 cm red stripe at x 3.77, just inside the range. Target lines are 7, 15 and 25 yd from it (x −2.631, −9.946, −19.09).
+  - Escalator bullet trap at the west end: the lower plate rises from the toe (x −20.3) to the throat at 1.25 m, the upper plate drops from the ceiling to 1.55 m. Lane-joint battens and a steel toe angle on the plates; the throat shows an unlit back wall.
+- **Surfaces.** Painted concrete block, green wainscot to 1.219 m (six courses, ending on a bed joint) and cream above, running bond; a steel-troweled sealed slab; 12 in fissured fiberboard acoustic tile. The exterior walls are stucco-painted block down to grade.
+- **Lighting installation.** Every fixture is mounted the way an electrician would have hung it, from surface-run 1/2 in EMT on the tile:
+  - one conduit run per lamp row, box to box, with set-screw connectors, a coupling every 10 ft stick (3.05 m), one-hole straps on clamp-backs and 105 mm hand-bender bends; a cross run joins the two rows, and a home run drops into a 6 × 6 × 4 in pull box on the header, where the circuit goes concealed to `LightSwitch_Hall`;
+  - 8 RLM shades (two rows of four): 18 in green porcelain-enamel domes, white inside, each on a 1/2 in rigid stem under a ball-aligner canopy on a 4 in black-enamel octagon box, with a cast-aluminium socket housing, a PS30 lamp and a wire guard;
+  - 6 PAR38 target floods (two per target line) in green enamel hoods, on trunnion yokes on swivel studs under box covers, fed by short loops of 3/8 in flexible conduit;
+  - 3 flush milk-glass globes down the hallway, with a nickel cap nut and ball finial.
+- **Lights.** 17, all in zone `hall` and toggle group `range` (`LightSwitch_Hall`), none casting shadows, 2850 K in the range and 2700 K in the hall:
+
+  | Lights | Lumens | Notes |
+  |---|---|---|
+  | `Range_RLM_00`–`_03`, `_10`–`_13` | 4000 each | point, bulb 3.04 m up |
+  | `Range_TargetFlood_0` / `_1` | 1700 | spot 22° / 38°, aimed just behind the 25 yd line so the cones also wash the trap |
+  | `Range_TargetFlood_15yd_0` / `_1` | 1700 | spot 22° / 38° |
+  | `Range_TargetFlood_7yd_0` / `_1` | 1400 | spot 28° / 42° |
+  | `Hall_Globe_0`–`_2` | 900 | point, dropped 0.9 m under the globe to stand in for the ceiling bounce |
+
+  Spot intensity is lumens over the cone's solid angle (taken at the mean of the inner and outer angles), not lumens / 4π.
+- **Materials.** `M_RangeHall_Block`, `_BlockLower`, `_Concrete`, `_Acoustic`, `_Backstop`, `_TrapBar`, `_Throat`, `_Enamel`, `_EnamelIn`, `_MilkGlass` / `_MilkGlassLit`, `_LinePaint`, `_Galv`, `_CastAl`, `_BoxEnamel` and `_Nickel`. Textures `T_RangeHall_Block_*`, `_Concrete_*` and `_Acoustic_*` are tileable at 1.626 m, 2.0 m and 1.219 m. The toggle swaps `M_RangeHall_MilkGlass` and `M_LampBulbOff` on `RangeHall` for the lit materials.
+- **Colliders.** `Room_RangeHall_collider.glb`: 8 hulls (three walls, slab, ceiling, header, and the two trap plates as solid wedges). The instance does not cast shadows.
+- **Targets.** Twelve no-shoot targets (see [No-shoot targets](#no-shoot-targets-toolsextrangepy)) face the hallway (east, yaw 90° ± 2.5°): all eight lanes at 25 yd, lanes 2, 6 and 7 at 15 yd and lane 4 at 7 yd. Fresh ones are `Target_OnStand_X`; used ones are a `Target_Stand` with `Target_Cardboard_Used_X` dropped into its sleeves at stand space (0, 0.082, 0).
+
+## No-shoot targets (`tools/ext/range.py`)
+
+- **Ids.** `Target_Cardboard_Fresh_X`, `Target_Cardboard_Used_X` and `Target_OnStand_X`, in the Props category. They are the range target, the used target and the target on its stand, with the human silhouette crossed out by a hand-brushed red enamel X. On this range the cat trains on mice, so a silhouette is a no-shoot target.
+- **The X.** One alpha-tested planar decal, node `PaintX`, material `M_Target_PaintX`, a fraction of a millimetre over the printed face:
+  - two 7–8 cm strokes corner to corner, ragged edges, dry-brush streaks, heavier paint where they cross, three drips and oil soaked into the kraft at the edges;
+  - textures `T_Range_PaintX_BC.png` (2048 RGBA), `_N.jpg` (2048: brush ridges, drips, the flute washboard through the film) and `_ORM.jpg` (1024), mapped over board x −0.30 to 0.30, y 0.02 to 0.92;
+  - the decal mesh hugs the paint outline at every LOD.
+- **Painted before the shooting.** On `Target_Cardboard_Used_X` the decal is cut by the same 23 bullet holes as the board and clipped by the torn top edge; the entry sprites, pasters, mud and tear fringe sit over it.
+- **Nodes.** On the loose boards `PaintX` is a child of the root. On `Target_OnStand_X` it is a child of `Target` (`PARENTS`), so the paint falls with the board.
+- **Still destructible.** The X variants keep the base assets' hulls (3 per board, 18 on the stand) and the stand's `Target` node, so a game can knock the board over or swap it. `Target_Cardboard_Fresh_X` swaps for `Target_Cardboard_Used_X` at the same transform (on a stand, at the stand's snap), and the bullet holes go through the paint.
+- **Zones.** Each `<Id>_zones.json` repeats the base board's scoring zones and adds `base_asset` and a `marking` entry:
+  ```json
+  {"marking": {"type": "red_x", "meaning": "no-shoot (human silhouette)", "no_shoot": true,
+    "node": "PaintX", "material": "M_Target_PaintX", "texture": "T_Range_PaintX_BC.png", "color_srgb": [146, 18, 14],
+    "finish": "brushed red enamel, one coat, painted after printing and before shooting",
+    "strokes": [{"order": 1, "from": [-0.178, 1.498], "to": [0.214, 0.752], "width_m": 0.078}, …],
+    "drips": [{"x": -0.0095, "y_top": 1.1136, "length_m": 0.069}, …]}}
+  ```
+  Score any hit on a target with `marking.no_shoot` as a no-shoot penalty; the scoring zones are kept for reference. `Target_OnStand_X_zones.json` also gives `node: "Target"` and is in that node's space.
+
+## Waiting room (`tools/ext/waitingroom.py`, `Room_WaitingRoom`)
+
+- **Plan.** Interior x 4.0–7.5, y −17.75 to −13.75 (3.5 × 4.0 m), ceiling 2.8 m, no windows.
+  - Hall door in the north wall, opening x 4.2–5.3, hinged west, swinging south into the room (toggle `door_waiting`, open by default).
+  - Exit door in the south wall, opening x 4.2–5.3, hinged west, swinging in (toggle `door_exit`, closed by default). Outside it is a concrete stoop 40 mm below the sill.
+- **Furnishing.** `HiFi_Credenza` centred on the east wall, case back 70 mm off the wall, with the record player, the receiver, the two speakers (toed in toward the chairs) and a record sleeve on top, and `WallClock_Starburst` over it at 1.72 m. Two lounge chairs face each other across a coffee table on a 6 × 9 ft rug (`Rug_9x12` scaled 0.62 × 0.66). Side tables with the ochre and teal table lamps stand in the east corners. The rubber plant and `CoatTree` stand on the west wall between the doors, and `SmokingStand` beside the north chair.
+- **`Room_WaitingRoom`** (instance `WaitingRoom`) holds:
+  - the ceiling fixture, a 1960 semi-flush saucer: spun-brass canopy, stem and hood, a 16 in milk-glass dish, cap nut and finial; 1700 lm at 2700 K, switched with the table lamps by `LightSwitch_Wait` (toggle `waiting`);
+  - two framed prints over the chairs, centre 1.42 m, in the kit's frame with prints from the art atlas that the living room's gallery does not use;
+  - the foundation skirt under the exterior walls and the stoop.
+  - `Room_WaitingRoom_collider.glb` has 3 hulls: the stoop and the two prints.
+- **Lights.** Zone `waiting`: the ceiling fixture, both table lamps and the receiver's dial lamp, 2604 lm in all.
+- **Receiver dial lamp.** `HiFi_TubeReceiver`'s `Receiver_DialLamp` is now a 4 lm, 2300 K amber pilot lamp with a 0.9 m range, standing for two 6.3 V pilot bulbs behind the dial glass (it was 20 lm warm white). `M_El_DialLit` glows amber to match. It is still parented to node `DialLamp` and switched by the `hifi` toggle.
+
+### New ids
+
+| Id | Triangles per LOD | Nodes | Hulls |
+|---|---|---|---|
+| `HiFi_Credenza` | 8176 / 5150 / 758 | `Door_Cane` (knife-hinge pin axis; about Y, negative opens, to −100°), `Door_SlideFront` (+X up to 0.33 m), `Door_SlideBack` (−X up to 0.33 m), `Records` (hide to empty the bay) | 20; one each under the three doors |
+| `SmokingStand` | 10872 / 5374 / 1618 | `Spinner` (tray centre, about Y) > `Butts` (hide for a clean tray) | 3 |
+| `CoatTree` | 19714 / 9008 / 2876 | `Fedora` (hide to remove) | 25; one under `Fedora` |
+| `WallClock_Starburst` | 14546 / 5214 / 3484 | `HourHand`, `MinuteHand`, `SecondHand` (dial centre (0, 0, 0.0566), about Z, negative is clockwise; shipped at 10:09:36) | 1 |
+
+- **HiFi_Credenza.** Danish-modern American walnut credenza, 1960: 1.60 × 0.46 × 0.62 m. The flat top (y = 0.620, usable x ±0.796, z ±0.226) takes a turntable and receiver side by side. Left bay: woven-cane door on brass knife hinges. Centre bay: two bypass sliding doors with brass finger cups. Right bay: open record compartment with 64 LP jackets. Turned, tapered legs in brass ferrules; hardboard back with two cord notches. Origin bottom centre, front +Z.
+- **SmokingStand.** Floor smoking stand, 0.26 m diameter × 0.62 m: weighted black-enamel base with a chrome band, chrome column, ash receptacle under a dished bowl with three cigarette rests, push-button spinner tray with a Bakelite knob. Origin bottom centre.
+- **CoatTree.** Bentwood coat tree, 1.80 m, dark-stained beech: three S-bent legs on a 0.72 m circle, umbrella ring at 0.30 m, enamelled drip pan, three large scroll hooks over three small ones. The fedora hangs on the front upper hook. Origin bottom centre, front +Z.
+- **WallClock_Starburst.** 0.60 m starburst wall clock: walnut dial with brass index bars, 48 brass rays in two planes with ball tips. Wall item: origin at the centre of the back plane, face +Z.
+- **Materials.** `M_WR_Cane` (alpha-tested, double-sided), `M_WR_Hardboard`, `M_WR_Records`, `M_WR_Chrome`, `M_WR_EnamelBlack`, `M_WR_CigPaper`, `M_WR_CigTip`, `M_WR_Char`, `M_WR_Ash`, `M_WR_BentBeech` (clearcoat), `M_WR_Felt` and `M_WR_Grosgrain` (sheen), plus kit walnut, brass and black materials.
+- **Textures.** `T_WR_Cane_BC.png` / `_N.jpg` (tileable six-way pre-woven cane, 16 mm repeat) and `T_WR_Records_BC.jpg` (1024 LP atlas: 32 spines and 8 jacket faces, invented labels and titles).
+
+## Zones and doors (`scene.json` and the walkthrough)
+
+- **`zones`.** One polygon per room in layout xy, counter-clockwise: `living`, `hall` (the hallway and the range) and `waiting`. Neighbouring zones meet at the mid-thickness of the door between them (y −0.075 and y −13.675), so every walkable point, doorways included, lies in exactly one zone.
+  ```json
+  "zones": [{"name": "living", "polygon": [[0, -0.075], [5.5, -0.075], [5.5, 4.5], [0, 4.5]]}, …]
+  ```
+- **`doors`.** One entry per door leaf: the instance, its toggle and the two zones it joins. `outside` stands for the yard.
+  ```json
+  "doors": [{"instance": "Door_S_Leaf", "toggle": "door", "zones": ["living", "hall"]},
+            {"instance": "Door_W_Leaf", "toggle": "door_waiting", "zones": ["hall", "waiting"]},
+            {"instance": "Door_X_Leaf", "toggle": "door_exit", "zones": ["waiting", "outside"]}]
+  ```
+- **Lights.** Every light record carries `zone` (`living`, `hall` or `waiting`) and `group` (its toggle). A point or spot light reaches another zone only while a door joining the two zones is open. Window lights (the daylight rect lights and the sun) light only the living room.
+- **Nav.** `nav.dynamic_holes` gives each door leaf's footprint per state of its toggle (open / closed). Merge the current state with the static holes.
+- **In the walkthrough** (`viewer/room.html`):
+  - The camera's zone is the zone polygon that holds it; inside a wall or a doorway gap it keeps the last zone. Lights are shown when they are on and in the camera's zone, or in a zone joined to it by an open door. Plan view shows every light.
+  - Zones that own a window light (the living room) see daylight. In day mode a windowless zone (hall and range, waiting room) keeps the night look, and its fill is a low neutral ambient (0.35 of the look's fill, grey at the current white balance) instead of the cool skylight. The yard seen through the open exit door keeps the time of day.
+  - The plan view opens on the whole house, fitted to the union of the zone polygons plus the outer walls (living room top right, hallway and range below, waiting room bottom right).
 
 ## Plug-in pipeline: node parents and moving-part colliders
 
@@ -539,8 +645,9 @@ The root extras' `wind` gives `height` (m), `crown_radius` (m) and `stiffness` (
 | GalleryWall | Decor | 2448 / 1256 / 298 | 157.0 × 3.0 × 87.5 | 1 | – | gallery |
 | PictureFrame_Tabletop | Decor | 316 / 206 / 72 | 13.0 × 12.3 × 17.8 | 1 | – | builtin shelf |
 | RubberPlant_Stand | Decor | 10281 / 4426 / 1259 | 75.9 × 75.5 × 170.1 | 2 | – | plant |
-| HiFi_TubeReceiver | Electronics | 6610 / 4186 / 888 | 40.0 × 34.4 × 13.0 | 1 | 1 nodes, 1 light | builtin shelf |
-| Speaker_Bookshelf | Electronics | 3456 / 1558 / 106 | 18.0 × 24.1 × 30.2 | 1 | 1 nodes | builtin shelves (pair) |
+| WallClock_Starburst | Decor | 14546 / 5214 / 3484 | 59.0 × 6.5 × 59.0 | 1 | 3 nodes | waiting room wall |
+| HiFi_TubeReceiver | Electronics | 6610 / 4186 / 888 | 40.0 × 34.4 × 13.0 | 1 | 1 nodes, 1 light | hi-fi credenza top |
+| Speaker_Bookshelf | Electronics | 3456 / 1558 / 106 | 18.0 × 24.1 × 30.2 | 1 | 1 nodes | hi-fi credenza top (pair) |
 | TV_Table_21 | Electronics | 5318 / 2864 / 652 | 64.0 × 44.9 × 85.2 | 3 | 2 nodes | media builtin niche |
 | TV_Table_21_ScreenOn | Electronics | 384 | 44.0 × 1.3 × 33.5 | 0 | 1 nodes, 1 light | media builtin niche |
 | FireplaceFire | FX | 10 | 46.0 × 18.0 × 34.0 | 0 | 2 lights | fire |
@@ -557,11 +664,14 @@ The root extras' `wind` gives `height` (m), `crown_radius` (m) and `stiffness` (
 | Sandbag_Wall_Damaged | Fortification | 4803 / 1989 / 474 / 196 | 230.4 × 247.2 × 113.4 | 7 | 2 sockets | ground; replaces Sandbag_Wall_2m after a blast (same transform) |
 | Sandbag_Wall_FiringSlot | Fortification | 4553 / 1939 / 234 / 62 | 227.2 × 92.0 × 114.9 | 4 | 3 sockets | ground; snaps by SOCKET_End_L / End_R |
 | Sandbag_Wall_Low | Fortification | 2148 / 911 / 124 / 28 | 226.9 × 67.2 × 64.7 | 2 | 2 sockets | ground; snaps by SOCKET_End_L / End_R |
+| CoatTree | Furniture | 19714 / 9008 / 2876 | 64.5 × 68.0 × 180.4 | 25 | 1 nodes | waiting room |
 | CoffeeTable | Furniture | 2446 / 1218 / 284 | 130.0 × 65.0 × 40.0 | 5 | – | coffee |
 | ConsoleTable | Furniture | 4874 / 2250 / 522 | 180.0 × 35.0 × 72.0 | 8 | 2 nodes | console |
+| HiFi_Credenza | Furniture | 8176 / 5150 / 758 | 160.0 × 46.7 × 62.0 | 20 | 4 nodes | waiting room |
 | LoungeChair | Furniture | 10324 / 5914 / 1306 | 85.5 × 81.7 × 87.7 | 4 | – | chairA, chairB |
 | MediaBuiltin | Furniture | 11732 / 6076 / 382 | 165.0 × 47.6 × 220.0 | 11 | 4 nodes, 3 lights | builtin |
 | SideTable | Furniture | 2382 / 1299 / 292 | 50.0 × 50.0 × 58.0 | 1 | – | side |
+| SmokingStand | Furniture | 10872 / 5374 / 1618 | 26.5 × 26.5 × 62.3 | 3 | 2 nodes | waiting room |
 | Sofa_3Seat | Furniture | 19448 / 9912 / 3016 | 220.7 × 90.6 × 82.7 | 4 | – | sofa |
 | Baseboard_100 | Kit | 40 | 100.0 × 1.8 × 14.0 | 1 | – | shell |
 | Ceiling_200 | Kit | 2 | 200.0 × 200.0 × 0.0 | 0 | – | shell |
@@ -608,13 +718,16 @@ The root extras' `wind` gives `height` (m), `crown_radius` (m) and `stiffness` (
 | Magazine | Props | 1112 | 21.3 × 27.5 × 1.3 | 1 | – | coffee |
 | Mug_Coffee | Props | 3578 / 1384 / 528 | 11.4 × 8.7 × 9.3 | 1 | – | coffee |
 | Mug_Empty | Props | 3096 / 1216 / 486 | 11.4 × 8.7 × 9.3 | 1 | – | coffee |
-| RecordPlayer | Props | 6213 / 3183 / 1166 | 42.0 × 34.0 × 16.3 | 2 | – | builtin |
-| RecordSleeve | Props | 36 | 31.4 × 31.4 × 0.4 | 1 | – | builtin |
+| RecordPlayer | Props | 6213 / 3183 / 1166 | 42.0 × 34.0 × 16.3 | 2 | – | hi-fi credenza top |
+| RecordSleeve | Props | 36 | 31.4 × 31.4 × 0.4 | 1 | – | hi-fi credenza top |
 | Remote | Props | 2786 / 916 / 222 | 5.0 × 15.0 × 4.0 | 1 | – | coffee |
 | Rocket_275 | Props | 1040 / 456 / 174 | 15.0 × 132.1 × 15.0 | 2 | 4 nodes, 1 sockets | spawned projectile (launch from a pod SOCKET_Tube_NN) |
 | Target_Cardboard_Fresh | Props | 3628 / 1333 / 326 | 61.0 × 3.7 × 155.0 | 3 | – | range |
+| Target_Cardboard_Fresh_X | Props | 3900 / 1461 / 360 | 61.0 × 3.7 × 155.0 | 3 | 1 nodes | range |
 | Target_Cardboard_Used | Props | 5103 / 2174 / 363 | 61.0 × 3.7 × 155.8 | 3 | – | range |
+| Target_Cardboard_Used_X | Props | 5851 / 2722 / 431 | 61.0 × 3.7 × 155.8 | 3 | 1 nodes | range |
 | Target_OnStand | Props | 6296 / 2501 / 926 | 80.0 × 66.0 × 163.2 | 18 | 1 nodes | range |
+| Target_OnStand_X | Props | 6568 / 2629 / 960 | 80.0 × 66.0 × 163.2 | 18 | 2 nodes | range |
 | Target_Stand | Props | 2124 / 970 / 552 | 80.0 × 66.0 × 38.2 | 15 | – | range |
 | Tray_Walnut | Props | 3054 / 1104 / 138 | 51.8 × 30.0 × 4.0 | 5 | – | coffee |
 | RRCrossing_FlasherMast | Railroad | 11441 / 5191 / 2048 / 880 | 126.8 × 108.0 × 559.0 | 11 | 4 nodes, 4 lights, 3 sockets | ground beside the road at a grade crossing, +Z faces approaching traffic |

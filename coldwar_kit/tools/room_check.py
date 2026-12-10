@@ -7,14 +7,27 @@ usage: python3 room_check.py [--renders DIR] [--no-renders] [--three DIR] [--pla
                coverings (rug pile).  Depth = exact SAT minimum translation distance of the two convex hulls.
   2 support    every supported instance's nearest point lies within 0.5 mm of its support surface, measured along
                the support direction (down; back into the wall for wall-mounted items; up for ceiling hung).
-  3 nav        2-D occupancy grid (2 cm) from the scene's nav polygon: an r = 0.35 m agent walks from inside the
-               south door to the north cased opening; every sit point's approach spot (0.5 m in front of the seat)
-               is reachable by an r = 0.20 m agent (side-stepping into a seat) connected to that walkable region.
-  4 lights     count, lumens = 4 pi cd, shadow casters exactly the fire, the pendant and the reading lamp,
-               default states match the toggles, every light inside the room / its lamp.
+  0 shell      wall runs (Wall_S/N/W/E, Hall_W/S, Wait_N/E/S/W) tile their spans with no gaps, unscaled, plaster u
+               continuous; exactly the three door pieces and no windows in the hall / waiting room; living room, hallway,
+               waiting room (and both door sills) floor samples covered by exactly one oak tile; band shifts in whole
+               strips; the waiting room ceiling covered once.
+  3 nav        2-D occupancy grid (2 cm, layout x -21..8, y -18.2..5.2) from the scene's nav polygon, with every
+               door's dynamic hole in its default state: an r = 0.35 m agent walks from inside the south door
+               through the hallway into the range and up to every 25 yd target lane, and through the hall's south
+               door into the waiting room; with the door closed the living room is sealed from the hallway, with
+               door_waiting closed the waiting room is sealed from it; the walkable area stops at the exit door;
+               every sit point's approach spot (0.5 m in front of the seat) is reachable by an r = 0.20 m agent
+               (side-stepping into a seat) connected to that walkable region.
+  4 lights     count, lumens = 4 pi cd (range flood spots: cd over their cone), shadow casters exactly the fire,
+               the pendant and the reading lamp (+ the day-only sun), default states match the toggles, every light
+               inside its zone (living room / hallway + range / waiting room: box and scene.json zone polygon) and
+               its lamp; hi-fi and waiting-room lights zoned 'waiting'; scene.json zones and doors; lights per zone.
   5 visual     eye-height (1.68 m) renders of viewer/room.html through headless Chromium (playwright), written to
-               --renders DIR: from the south door, from the cased opening, from the sofa to the fireplace, from
-               chair A, top-down plan, close-ups (TV niche, coffee table, console, hearth), the four room corners.
+               --renders DIR: from the south door, the north wall's east end, from the sofa to the fireplace, from
+               chair A, top-down plan, close-ups (TV niche, coffee table, console, hearth, the refilled built-in), the
+               four room corners, the hallway and range (30-34), a plan of the whole complex (35) and the waiting
+               room (40-45: from the hall door, far corner to the credenza, the hi-fi, the exit door, from the
+               credenza, plan).
 Exit code 0 when all checks pass.
 """
 import argparse, json, math, os, re, shutil, subprocess, sys, tempfile
@@ -73,13 +86,26 @@ def render_tris(i):
     if not Ps: return np.zeros((0, 3)), np.zeros((0, 3), int)
     return np.vstack(Ps), np.vstack(Is)
 
+def collider_path(i):
+    """Collider file of an instance: room-only assets (Room_*) live in room/, kit assets in assets/."""
+    if i["asset"].startswith("Room_"):
+        f = os.path.join(ROOT, "room", i["asset"] + "_collider.glb"); return f if os.path.exists(f) else None
+    return asset_file(i["asset"], "collider") if CAT.get(i["asset"], {}).get("collider") else None
+
+def root_state(i):
+    """Matrix of the node_state on the asset's root node (the door leaf: its LOD root is the hinge, and its collider
+    hulls are root nodes, so they take the leaf rotation directly; see room.py root_state)."""
+    st = i.get("node_states", {}).get(i["asset"], {})
+    if "rotation" not in st: return np.eye(4)
+    return trs((0, 0, 0), st["rotation"], (1, 1, 1))
+
 def hulls(i):
-    rec = CAT.get(i["asset"], {})
-    if not rec.get("collider"): return []
-    g = load(asset_file(i["asset"], "collider")); W = g.world(); M = M_of(i); out = []
+    f = collider_path(i)
+    if not f: return []
+    g = load(f); W = g.world(); par = g.parent_of(); M = M_of(i); R0 = root_state(i); out = []
     for k, n in enumerate(g.nodes):
         if "mesh" not in n: continue
-        for mn, P, I in g.mesh_tris(n["mesh"], M @ W[k]): out.append((n.get("name"), P, I))
+        for mn, P, I in g.mesh_tris(n["mesh"], M @ (R0 if k not in par else np.eye(4)) @ W[k]): out.append((n.get("name"), P, I))
     return out
 
 
@@ -153,7 +179,7 @@ def support_mesh(names):
     Ps, Is, o = [], [], 0
     for nm in names:
         if nm in PLANE:
-            y = PLANE[nm]; P = np.array([[-20, y, -20], [20, y, -20], [20, y, 20], [-20, y, 20]], float)
+            y = PLANE[nm]; P = np.array([[-40, y, -40], [40, y, -40], [40, y, 40], [-40, y, 40]], float)   # covers the range (x -22) too
             I = np.array([[0, 2, 1], [0, 3, 2]]) if nm == "floor" else np.array([[0, 1, 2], [0, 2, 3]])   # floor faces up, ceiling down
         elif nm == "wall":
             P, I = support_mesh([k for k, v in INST.items() if v["asset"].startswith("Wall_")])
@@ -222,54 +248,135 @@ def point_in_poly(px, py, poly):
         ins ^= c
     return ins
 
-def clearance(nav, h=0.02):
-    xs = np.arange(-0.3, 5.8 + 1e-9, h); ys = np.arange(-0.5, 6.9 + 1e-9, h)
+NAV_GRID = (-21.0, 8.0, -18.2, 5.2)     # layout x0, x1, y0, y1: the whole outline (living room, hallway, range to the trap toe, waiting room)
+NAV_H = 0.02                             # grid step (m)
+
+def clearance(nav, holes, h=NAV_H):
+    x0, x1, y0, y1 = NAV_GRID
+    xs = np.arange(x0, x1 + 1e-9, h); ys = np.arange(y0, y1 + 1e-9, h)
     X, Y = np.meshgrid(xs, ys, indexing="ij")
     out = nav["outline"]; inside = point_in_poly(X, Y, out)
     D = np.full(X.shape, np.inf)
     for k in range(len(out)): D = np.minimum(D, seg_dist(X, Y, out[k], out[(k + 1) % len(out)]))
     D[~inside] = -1
-    for hole in nav["holes"]:
-        p = hole["polygon"]
+    for p in holes:
         if len(p) < 3: continue
-        bx0, by0 = np.min(p, 0) - 0.5; bx1, by1 = np.max(p, 0) + 0.5
-        sel = (X >= bx0) & (X <= bx1) & (Y >= by0) & (Y <= by1)
-        if not sel.any(): continue
-        x, y = X[sel], Y[sel]; d = np.full(x.shape, np.inf)
+        i0, j0 = np.searchsorted(xs, np.min(p, 0)[0] - 1.25), np.searchsorted(ys, np.min(p, 0)[1] - 1.25)
+        i1, j1 = np.searchsorted(xs, np.max(p, 0)[0] + 1.25), np.searchsorted(ys, np.max(p, 0)[1] + 1.25)
+        if i1 <= i0 or j1 <= j0: continue
+        x, y = X[i0:i1, j0:j1], Y[i0:i1, j0:j1]; d = np.full(x.shape, np.inf)
         for k in range(len(p)): d = np.minimum(d, seg_dist(x, y, p[k], p[(k + 1) % len(p)]))
         d[point_in_poly(x, y, p)] = -1
-        D[sel] = np.minimum(D[sel], d)
+        D[i0:i1, j0:j1] = np.minimum(D[i0:i1, j0:j1], d)
     return xs, ys, D
 
+def components(free):
+    """8-connected component labels of a boolean grid (scanline runs along axis 1 + union-find over runs); -1 = blocked."""
+    par = []
+    def find(a):
+        while par[a] != a: par[a] = par[par[a]]; a = par[a]
+        return a
+    cols = []
+    for i in range(free.shape[0]):
+        d = np.diff(np.r_[0, free[i].view(np.int8), 0])
+        st, en = np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]
+        ids = list(range(len(par), len(par) + len(st))); par += ids
+        cols.append((st, en, ids))
+    for (s0, e0, id0), (s1, e1, id1) in zip(cols, cols[1:]):
+        a = b = 0
+        while a < len(s0) and b < len(s1):
+            if s0[a] <= e1[b] and s1[b] <= e0[a]:          # runs [s, e) touch incl. diagonally
+                ra, rb = find(id0[a]), find(id1[b])
+                if ra != rb: par[ra] = rb
+            if e0[a] < e1[b]: a += 1
+            else: b += 1
+    L = np.full(free.shape, -1, np.int64)
+    for i, (st, en, ids) in enumerate(cols):
+        for s_, e_, k in zip(st, en, ids): L[i, s_:e_] = find(k)
+    return L
+
 def flood(free, seeds):
-    from collections import deque
-    R = np.zeros(free.shape, bool); q = deque()
-    for s in seeds:
-        if free[s]: R[s] = True; q.append(s)
-    while q:
-        i, j = q.popleft()
-        for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
-            a, b = i + di, j + dj
-            if 0 <= a < free.shape[0] and 0 <= b < free.shape[1] and free[a, b] and not R[a, b]: R[a, b] = True; q.append((a, b))
-    return R
+    L = components(free)
+    labs = {int(L[s]) for s in seeds if free[s]}
+    return np.isin(L, list(labs)) if labs else np.zeros(free.shape, bool)
 
 def check_nav():
-    nav = SC["nav"]; xs, ys, D = clearance(nav)
+    nav = SC["nav"]; r = nav["agent_radius"]
+    holes = [h["polygon"] for h in nav["holes"]]
+    dyn = {d["toggle"]: d for d in nav.get("dynamic_holes", [])}
+    door_state = SC["defaults"].get("door", "closed")
+    dyn_now = [d["states"][SC["defaults"].get(t)] for t, d in dyn.items() if SC["defaults"].get(t) in d["states"]]
+    xs, ys, D = clearance(nav, holes + dyn_now)
     ix = lambda x, y: (int(round((x - xs[0]) / (xs[1] - xs[0]))), int(round((y - ys[0]) / (ys[1] - ys[0]))))
-    r = nav["agent_radius"]; free35 = D >= r; free20 = D >= 0.20
-    start, goal = (4.85, 0.40), (4.85, 4.70)
+    EPS = 1e-6                           # float slack: the living room's walkways are built exactly 0.70 m (= 2 r) wide
+    free35 = D >= r - EPS; free20 = D >= 0.20 - EPS
+    start, hall, firing = (4.85, 0.40), (4.75, -6.0), (2.0, -8.6)
+    lines = [f"grid {len(xs)}x{len(ys)} @ {NAV_H * 100:.0f} cm over layout x {xs[0]:.1f}..{xs[-1]:.1f}, y {ys[0]:.1f}..{ys[-1]:.1f}; "
+             f"{len(holes)} obstacle hulls + {len(dyn_now)} dynamic ({', '.join(f'{t}={SC['defaults'].get(t)}' for t in dyn)})"]
     R35 = flood(free35, [ix(*start)])
-    lines = [f"grid {len(xs)}x{len(ys)} @ 2 cm, {len(nav['holes'])} obstacle hulls; door modelled closed (start just inside it)"]
-    ok = bool(R35[ix(*start)]) and bool(R35[ix(*goal)])
-    lines.append(f"r={r:.2f} south door {start} -> cased opening {goal}: {'connected' if ok else 'NOT CONNECTED'}"
-                 f" (start clearance {D[ix(*start)]:.2f} m, goal clearance {D[ix(*goal)]:.2f} m)")
-    # narrowest point on the corridor: max-min clearance path via binary search on the radius
-    lo, hi = r, 1.2
-    for _ in range(14):
-        mid = (lo + hi) / 2; Rm = flood(D >= mid, [ix(*start)])
-        if Rm[ix(*goal)]: lo = mid
-        else: hi = mid
-    lines.append(f"widest agent that still makes the door -> opening trip: r = {lo:.2f} m (clear width {2 * lo:.2f} m)")
+    ok = True
+    # 25 yd target lanes: approach point just east of the target's footprint (stand ~0.66 m deep), on the lane centre
+    goals = [("hallway", hall), ("range firing area", firing)]
+    for i in sorted(SC["instances"], key=lambda i: i["instance"]):
+        m = re.match(r"Target_L(\d)_25yd$", i["instance"])
+        if not m: continue
+        names = {i["instance"]} | support_set(i)
+        P = np.vstack([h["polygon"] for h in nav["holes"] if h["instance"] in names])
+        goals.append((f"lane {m.group(1)} 25 yd target", (round(float(P[:, 0].max()) + r + 0.10, 2), round(-i["position"][2], 3))))
+    n25 = len(goals) - 2
+    if n25 != 8: ok = False; lines.append(f"EXPECTED 8 TARGETS AT 25 YD, found {n25}")
+    for name, g in goals:
+        c = bool(R35[ix(*g)]); ok &= c
+        lines.append(f"r={r:.2f} living room {start} -> {name} {g}: {'connected' if c else 'NOT CONNECTED'} (clearance {D[ix(*g)]:.2f} m)")
+    # narrowest point on the way: max-min clearance path (binary search on the radius) living room -> hallway -> range
+    # narrowest point on the way: max-min clearance path (binary search on the radius).  Seeded in the hallway and
+    # aimed at a region (not a point), so the measure is the passage itself, not the clearance at the start spot
+    # (the open leaf stands 0.47 m from the living-room start point).
+    X, Y = np.meshgrid(xs, ys, indexing="ij")
+    living = (X > 0.3) & (X < 5.2) & (Y > 0.6) & (Y < 4.2)            # living room proper, past the door swing
+    rng = (X < 3.0) & (Y < -4.0) & (Y > -13.2)                        # range floor west of the firing line
+    def widest(seed, goal, lo=r, hi=1.2):
+        reach = lambda rr: (flood(D >= rr - EPS, [ix(*seed)]) & goal).any()
+        if not reach(lo): return None
+        for _ in range(12):
+            mid = (lo + hi) / 2
+            if reach(mid): lo = mid
+            else: hi = mid
+        return lo
+    w_door = widest(hall, living); w_rng = widest(hall, rng)
+    lines.append(f"narrowest passage hallway -> living room (south door, {door_state}): "
+                 + (f"widest agent r = {w_door:.2f} m (clear width {2 * w_door:.2f} m)" if w_door else "NONE"))
+    lines.append(f"narrowest passage along the hallway -> range: " + (f"widest agent r = {w_rng:.2f} m (clear width {2 * w_rng:.2f} m)" if w_rng else "NONE"))
+    # door closed: the living room must be sealed from the hallway
+    if "door" in dyn and "closed" in dyn["door"]["states"]:
+        xs_c, ys_c, Dc = clearance(nav, holes + [d["states"]["closed"] if t == "door" else d["states"][SC["defaults"][t]] for t, d in dyn.items()])
+        Rc = flood(Dc >= r - EPS, [ix(*start)]); leak = bool(Rc[ix(*hall)])
+        ok &= not leak
+        Rc0 = flood(Dc > 0, [ix(*start)])
+        lines.append(f"door closed: r={r:.2f} living room -> hallway {'CONNECTED (door does not seal)' if leak else 'not connected (sealed)'}; "
+                     f"point agent: {'passes the leaf-edge crack (info: the door frame is not a nav hole)' if Rc0[ix(*hall)] else 'not connected'}")
+    else: ok = False; lines.append("MISSING dynamic hole for the door")
+    # waiting room (through the hall's south door): reachable with the doors at their defaults; sealed with door_waiting
+    # closed; its walkable area ends at the exit door's wall line (the outline does not leave the house)
+    wait = (5.2, -15.8); waitR = (X > 4.3) & (X < 7.2) & (Y > -17.45) & (Y < -14.05)
+    if "door_waiting" in dyn and "door_exit" in dyn:
+        c = bool(R35[ix(*wait)]); ok &= c
+        lines.append(f"r={r:.2f} living room {start} -> waiting room {wait} (door_waiting={SC['defaults'].get('door_waiting')}, "
+                     f"door_exit={SC['defaults'].get('door_exit')}): {'connected' if c else 'NOT CONNECTED'} (clearance {D[ix(*wait)]:.2f} m)")
+        w_wait = widest(hall, waitR)
+        lines.append("narrowest passage hallway -> waiting room (hall door): "
+                     + (f"widest agent r = {w_wait:.2f} m (clear width {2 * w_wait:.2f} m)" if w_wait else "NONE"))
+        _, _, Dw = clearance(nav, holes + [d["states"]["closed"] if t == "door_waiting" else d["states"][SC["defaults"][t]] for t, d in dyn.items()])
+        Rw = flood(Dw >= r - EPS, [ix(*hall)]); leak = bool(Rw[ix(*wait)]); ok &= not leak
+        lines.append(f"door_waiting closed: r={r:.2f} hallway -> waiting room {'CONNECTED (door does not seal)' if leak else 'not connected (sealed)'}")
+        out_pt = (4.75, -18.05)                             # outside the exit door
+        _, _, Dx = clearance(nav, holes + [d["states"]["open"] if t == "door_exit" else d["states"][SC["defaults"][t]] for t, d in dyn.items()])
+        inside = point_in_poly(np.array([out_pt[0]]), np.array([out_pt[1]]), nav["outline"])[0]
+        Rx_ = flood(Dx >= r - EPS, [ix(*hall)]); cx = bool(Rx_[ix(*wait)])
+        ok &= (not inside) and cx
+        lines.append(f"door_exit open: waiting room still reached ({'yes' if cx else 'NO'}); walkable area stops at the exit door "
+                     f"({'yes' if not inside else 'NO: the outline reaches the yard'})")
+    else: ok = False; lines.append("MISSING dynamic holes for door_waiting / door_exit")
     R20 = flood(free20, list(zip(*np.nonzero(R35))))
     lines.append("sit points: an r=0.20 agent (side-stepping) connected to the r=0.35 region must stand within 0.75 m of the seat, in front of it")
     I20, J20 = np.nonzero(R20); I35, J35 = np.nonzero(R35)
@@ -286,11 +393,18 @@ def check_nav():
         spot = f"({xs[I20[k]]:.2f}, {ys[J20[k]]:.2f})" if k is not None else "none"
         lines.append(f"sit {sp['name']:9s} at ({seat[0]:.2f}, {seat[1]:.2f}): stand spot {spot} {d20:.2f} m from the seat "
                      f"[{'ok' if good else 'TOO FAR'}]; r=0.35 region {d35:.2f} m away")
-    report("3 nav (r=0.35 door -> opening, every sit point reachable)", ok, lines)
+    report("3 nav (r=0.35 living room -> hall -> range -> 25 yd lanes and -> waiting room, closed doors seal, every sit point reachable)", ok, lines)
     return xs, ys, D, R35
 
 
 # =========================================================================== 4 lights
+# light zones (layout x, y ranges, ceiling): a light must sit inside one of its zone's boxes
+ZONES = {"living": [((0.0, 5.5), (0.0, 4.5), 2.8)],
+         "hall": [((4.0, 5.5), (-13.6, -0.15), 2.8),        # hallway
+                  ((-22.0, 4.0), (-13.6, -3.6), 3.6)],      # range (opens off the hallway's west side)
+         "waiting": [((4.0, 7.5), (-17.75, -13.75), 2.8)]}  # waiting room (south of the hallway, windowless)
+def zone_area(z): return sum((x1 - x0) * (y1 - y0) for (x0, x1), (y0, y1), _ in ZONES[z])
+
 def check_lights():
     L = SC["lights"]; lines = []; ok = True
     punct = [l for l in L if l["type"] in ("point", "spot")]
@@ -303,13 +417,24 @@ def check_lights():
     if len(sun) != 1 or sun[0]["type"] != "directional" or sun[0]["group"] != "daylight": ok = False; lines.append("SUN: expected one day-only directional shadow caster")
     if got_shadow != want_shadow: ok = False; lines.append(f"SHADOW CASTERS {sorted(got_shadow)} != {sorted(want_shadow)}")
     else: lines.append("shadow casters: " + ", ".join(l["name"] for l in L if l.get("shadows")) + " (sun in day mode only)")
-    groups = {}
+    groups, zones = {}, {}
+    for l in L:
+        z = l.get("zone")
+        if z not in ZONES: ok = False; lines.append(f"NO / UNKNOWN ZONE {l['name']}: {z!r}")
+        c = zones.setdefault(z, [0, 0, 0.0]); c[0] += 1; c[1] += bool(l.get("default_on"))
+        if l["type"] in ("point", "spot"): c[2] += l["lumens"] if l.get("default_on") else 0
+    n_room_spot = 0
     for l in punct:
-        lm = 4 * math.pi * l["intensity_cd"]
-        if abs(lm - l["lumens"]) > 0.02 * l["lumens"] + 1: ok = False; lines.append(f"LUMENS {l['name']}: {l['lumens']} vs 4 pi cd = {lm:.0f}")
-        p = l["position"]
-        inside = -0.01 <= p[0] <= 5.51 and 0 < p[1] < SC["header"]["room"]["ceiling"] and -6.66 <= p[2] <= 0.01
-        if not inside: ok = False; lines.append(f"OUTSIDE ROOM {l['name']} {p}")
+        # kit lights: lumens = 4 pi cd.  Room-only fixtures (Room_* assets, the range floods) give their spots' candela
+        # over the cone instead: cd = lm / (2 pi (1 - cos((inner + outer) / 2))).
+        if l["type"] == "spot" and str(l.get("asset") or "").startswith("Room_"):
+            sa = 2 * math.pi * (1 - math.cos((l["inner_cone_rad"] + l["outer_cone_rad"]) / 2)); lm = sa * l["intensity_cd"]; n_room_spot += 1
+            rule = "cd x cone solid angle"
+        else: lm = 4 * math.pi * l["intensity_cd"]; rule = "4 pi cd"
+        if abs(lm - l["lumens"]) > 0.02 * l["lumens"] + 1: ok = False; lines.append(f"LUMENS {l['name']}: {l['lumens']} vs {rule} = {lm:.0f}")
+        p = l["position"]; x, y, h = p[0], -p[2], p[1]
+        inside = any(x0 - .01 <= x <= x1 + .01 and y0 - .01 <= y <= y1 + .01 and 0 < h < ceil for (x0, x1), (y0, y1), ceil in ZONES.get(l.get("zone"), []))
+        if not inside: ok = False; lines.append(f"OUTSIDE ITS ZONE ({l.get('zone')}) {l['name']} {p}")
         g = groups.setdefault(l["group"], [0, 0]); g[0] += l["lumens"]; g[1] += l["lumens"] if l["default_on"] else 0
         inst = INST.get(l["instance"])
         if inst and inst.get("default_visible", True) != False:
@@ -317,35 +442,74 @@ def check_lights():
             if len(P):
                 lo, hi = P.min(0) - .02, P.max(0) + .02
                 if not (np.all(p >= lo) and np.all(p <= hi)): ok = False; lines.append(f"LIGHT OUTSIDE ITS ASSET {l['name']} {p}")
+    if n_room_spot: lines.append(f"lumens: kit lights 4 pi cd; {n_room_spot} room-fixture spots (range floods) cd x cone solid angle")
     for g, (tot, on) in sorted(groups.items()): lines.append(f"group {g:6s}: {tot:5.0f} lm total, {on:5.0f} lm on by default")
-    night = sum(v[1] for v in groups.values())
-    lines.append(f"night default: {night:.0f} lm in {5.5 * 4.5:.1f} m2 -> {night / (5.5 * 4.5):.0f} lm/m2 before bounce")
+    for z, (n, non, lm) in sorted(zones.items(), key=lambda kv: str(kv[0])):
+        lines.append(f"zone {z!s:6s}: {n:2d} lights ({non} on by default); night default {lm:.0f} lm in {zone_area(z) if z in ZONES else 0:.1f} m2"
+                     + (f" -> {lm / zone_area(z):.0f} lm/m2 before bounce" if z in ZONES else ""))
     T = SC["toggles"]; D = SC["defaults"]
-    for name in ("lamps", "fire", "tv", "curtains", "door", "cat", "daylight"):
+    for name in ("lamps", "fire", "tv", "curtains", "door", "cat", "daylight", "range", "hifi", "waiting", "door_waiting", "door_exit"):
         if name not in T: ok = False; lines.append(f"MISSING TOGGLE {name}")
+    # the hi-fi moved to the waiting room: its toggle's light must be zoned there; every 'waiting' light is in the waiting zone
+    for l in L:
+        if l["group"] in ("hifi", "waiting") and l.get("zone") != "waiting": ok = False; lines.append(f"ZONE {l['name']}: {l.get('zone')} (expected waiting)")
+    # scene.json zones / doors for the viewer
+    zn = {z["name"] for z in SC.get("zones", [])}
+    if zn != {"living", "hall", "waiting"}: ok = False; lines.append(f"SCENE ZONES {sorted(zn)}")
+    dz = {d["toggle"]: tuple(d["zones"]) for d in SC.get("doors", [])}
+    if dz != {"door": ("living", "hall"), "door_waiting": ("hall", "waiting"), "door_exit": ("waiting", "outside")}: ok = False; lines.append(f"SCENE DOORS {dz}")
+    for z in SC.get("zones", []):                         # each light's position lies in its zone polygon
+        P = z["polygon"]
+        for l in L:
+            if l.get("zone") != z["name"] or l["type"] not in ("point", "spot"): continue
+            x, y = l["position"][0], -l["position"][2]
+            if not point_in_poly(np.array([x]), np.array([y]), P)[0]: ok = False; lines.append(f"LIGHT OUTSIDE ITS ZONE POLYGON {l['name']}")
+    lines.append(f"scene zones: {', '.join(z['name'] for z in SC.get('zones', []))}; doors: " + ", ".join(f"{d['instance']} ({d['toggle']}: {' / '.join(d['zones'])})" for d in SC.get("doors", [])))
     for l in L:
         gs = l["group"]
         if gs in D and gs != "daylight" and gs in T:
             want = any(a.get("set") == "light" and a.get("light") == l["name"] and a.get("value") for a in T[gs]["states"][D[gs]])
             if want != bool(l["default_on"]): ok = False; lines.append(f"DEFAULT MISMATCH {l['name']}")
     lines.append("toggles: " + ", ".join(f"{k} [{'/'.join(v.get('order') or v['states'])}] default {v['default']}" for k, v in T.items()))
-    report("4 lights (count, lumens, shadow flags, defaults)", ok, lines)
+    report("4 lights (count, lumens, shadow flags, defaults, zones)", ok, lines)
 
 
 # =========================================================================== 0 shell (walls tile exactly, floor covered)
+# Wall runs (instance prefix -> (axis along the run: 0 = world x, 2 = world z; expected world span)).  Layout frame:
+# x east, y north, world = (x, z, -y).  Wall_E is one 18.25 m run from the NE outer corner (layout y 4.65) down the
+# hallway to the hall's south wall back plane (y -13.6); Hall_W is the hallway's west wall from the range's north wall end
+# (y -3.45) to the south wall's back face (y -0.15); Hall_S is the door piece closing the hallway's south end (x 5.5 .. 4.0).
+# Waiting room (interior x 4.0-7.5, y -17.75 .. -13.75): Wait_N x 5.5-7.5 (covers the hall's SE outer corner under Wall_E's
+# end), Wait_E y -13.6 .. -17.9 (both outer corners), Wait_S x 7.5 .. 4.0 (exit door piece at its west end), Wait_W
+# y -17.9 .. -13.75 (SW outer corner, stops under the range's south wall).
+WALL_RUNS = {"Wall_S": (0, (-0.15, 5.60)), "Wall_N": (0, (-0.15, 5.60)), "Wall_W": (2, (-4.5, 0.0)),
+             "Wall_E": (2, (-4.65, 13.6)), "Hall_W": (2, (0.15, 3.45)), "Hall_S": (0, (4.0, 5.5)),
+             "Wait_N": (0, (5.5, 7.5)), "Wait_E": (2, (13.6, 17.9)), "Wait_S": (0, (4.0, 7.5)), "Wait_W": (2, (13.75, 17.9))}
+DOOR_PIECES = {"Wall_S": 1, "Hall_S": 1, "Wait_S": 1}           # Wall_Door_150 pieces per run (the house's three doors)
+FLOOR_AREAS = {"living room": ((0.0, 5.5), (0.0, 4.5)), "hallway": ((4.0, 5.5), (-13.6, -0.15)),   # layout x, y ranges
+               "waiting room": ((4.0, 7.5), (-17.75, -13.75)), "hall door sill": ((4.2, 5.3), (-13.75, -13.6)),
+               "exit door sill": ((4.2, 5.3), (-17.9, -17.75))}
+
 def check_shell():
     lines, ok = [], True
-    runs = {}
-    for i in LIVE:
-        if not i["asset"].startswith("Wall_") or i["instance"].startswith("Dining"): continue
+    walls = [i for i in LIVE if i["asset"].startswith("Wall_")]
+    runs, stray = {}, []
+    for i in walls:
         M = M_of(i); W = CAT[i["asset"]]["bounds_max"][0]
         a = (M @ np.array([0, 0, 0, 1.0]))[:3]; b = (M @ np.array([W, 0, 0, 1.0]))[:3]
-        side = i["instance"].split("_")[1]
-        k = 0 if side in "SN" else 2
-        runs.setdefault(side, []).append(tuple(sorted((round(a[k], 5), round(b[k], 5)))))
-    expect = {"S": (-0.15, 5.60), "N": (-0.15, 5.60), "W": (-4.5, 0.0), "E": (-4.65, 0.15)}
+        m = re.match(r"(.*?)_\d\d_", i["instance"]); run = m.group(1) if m else None
+        if run not in WALL_RUNS: stray.append(i["instance"]); continue
+        k = WALL_RUNS[run][0]
+        runs.setdefault(run, []).append(tuple(sorted((round(a[k], 5), round(b[k], 5)))))
+    if stray: ok = False; lines.append("WALL PIECES OUTSIDE THE KNOWN RUNS: " + ", ".join(stray))
+    doors = {}
+    for i in walls:
+        if i["asset"] == "Wall_Door_150": doors[re.match(r"(.*?)_\d\d_", i["instance"]).group(1)] = doors.get(re.match(r"(.*?)_\d\d_", i["instance"]).group(1), 0) + 1
+    if doors != DOOR_PIECES: ok = False; lines.append(f"DOOR PIECES {doors} != expected {DOOR_PIECES}")
+    win = [i["instance"] for i in walls if i["asset"].startswith("Wall_Window") and i["instance"].startswith(("Wait_", "Hall_"))]
+    if win: ok = False; lines.append("WINDOW PIECES IN THE HALL / WAITING ROOM: " + ", ".join(win))
+    lines.append(f"door pieces: {', '.join(f'{k} {v}' for k, v in sorted(doors.items()))}; hall + waiting room windowless: {'yes' if not win else 'NO'}")
     # no X scaling anywhere (wall UVs are local metric), and each piece's u offset = its distance along its run
-    walls = [i for i in LIVE if i["asset"].startswith("Wall_")]
     scaled = [i["instance"] for i in walls if any(abs(v - 1) > 1e-9 for v in i["scale"])]
     ok &= not scaled
     lines.append(f"wall pieces: {len(walls)}, unscaled: {'all' if not scaled else 'NO, scaled: ' + ', '.join(scaled)}")
@@ -356,28 +520,45 @@ def check_shell():
     drift = max(max(v) - min(v) for v in byrun.values())
     ok &= drift < 1e-4
     lines.append(f"plaster u continuity: {len(byrun)} runs, max (u offset - distance along run) spread {drift * 1000:.3f} mm")
-    for side, segs in sorted(runs.items()):
-        segs.sort(); gaps = [(round(s1[0] - s0[1], 5)) for s0, s1 in zip(segs, segs[1:])]
+    for run, (k, want) in WALL_RUNS.items():
+        segs = sorted(runs.get(run, []))
+        if not segs: ok = False; lines.append(f"wall {run}: MISSING"); continue
+        gaps = [(round(s1[0] - s0[1], 5)) for s0, s1 in zip(segs, segs[1:])]
         span = (segs[0][0], segs[-1][1])
-        good = all(abs(g) < 1e-4 for g in gaps) and abs(span[0] - expect[side][0]) < 1e-4 and abs(span[1] - expect[side][1]) < 1e-4
+        good = all(abs(g) < 1e-4 for g in gaps) and abs(span[0] - want[0]) < 1e-4 and abs(span[1] - want[1]) < 1e-4
         ok &= good
-        lines.append(f"wall {side}: {len(segs)} pieces cover {span[0]:+.3f}..{span[1]:+.3f} (want {expect[side][0]:+.2f}..{expect[side][1]:+.2f}); "
-                     f"joint gaps {', '.join(f'{g * 1000:+.2f}' for g in gaps)} mm")
-    # floor: sample the living-room outline on a 5 cm grid; every sample must be covered by exactly one tile
+        lines.append(f"wall {run}: {len(segs):2d} pieces cover world {'xz'[k // 2]} {span[0]:+.3f}..{span[1]:+.3f} (want {want[0]:+.2f}..{want[1]:+.2f}); "
+                     f"joint gaps max |{max([abs(g) for g in gaps] or [0]) * 1000:.2f}| mm" + ("" if good else "  <-- " + ", ".join(f"{g * 1000:+.2f}" for g in gaps)))
+    # floor: sample the living room and the hallway on a 5 cm grid; every sample must be covered by exactly one tile
     tiles = [i for i in LIVE if i["asset"] == "Floor_Oak_200"]
-    xs = np.arange(0.025, 5.5, 0.05); ys = np.arange(0.025, 4.5, 0.05); X, Y = np.meshgrid(xs, ys, indexing="ij")
-    cnt = np.zeros(X.shape, int)
-    for t in tiles:
-        M = M_of(t); Mi = np.linalg.inv(M)
-        P = np.c_[X.ravel(), np.zeros(X.size), -Y.ravel(), np.ones(X.size)] @ Mi.T
-        cnt += ((P[:, 0] >= -1e-6) & (P[:, 0] <= 2 + 1e-6) & (P[:, 2] >= -1e-6) & (P[:, 2] <= 2 + 1e-6)).reshape(X.shape)
-    fl = (cnt == 1).all()
-    ok &= bool(fl)
-    lines.append(f"floor: {len(tiles)} oak tiles; room samples covered once: {int((cnt == 1).sum())}/{cnt.size}, uncovered {int((cnt == 0).sum())}, double {int((cnt > 1).sum())}")
+    for area, ((x0, x1), (y0, y1)) in FLOOR_AREAS.items():
+        xs = np.arange(x0 + 0.025, x1, 0.05); ys = np.arange(y0 + 0.025, y1, 0.05); X, Y = np.meshgrid(xs, ys, indexing="ij")
+        cnt = np.zeros(X.shape, int)
+        for t in tiles:
+            M = M_of(t); Mi = np.linalg.inv(M)
+            P = np.c_[X.ravel(), np.zeros(X.size), -Y.ravel(), np.ones(X.size)] @ Mi.T
+            cnt += ((P[:, 0] >= -1e-6) & (P[:, 0] <= 2 + 1e-6) & (P[:, 2] >= -1e-6) & (P[:, 2] <= 2 + 1e-6)).reshape(X.shape)
+        fl = (cnt == 1).all()
+        ok &= bool(fl)
+        lines.append(f"floor {area} (x {x0:g}..{x1:g}, y {y0:g}..{y1:g}): samples covered once {int((cnt == 1).sum())}/{cnt.size}, "
+                     f"uncovered {int((cnt == 0).sum())}, double {int((cnt > 1).sum())}")
+    lines.append(f"floor: {len(tiles)} oak tiles ({sum(t['instance'].startswith('Floor_H') for t in tiles)} in the hallway, "
+                 f"{sum(t['instance'].startswith('Floor_W') for t in tiles)} in the waiting room)")
+    # ceiling: the waiting room's samples covered once by Ceiling_200 tiles (2 m in world x / z, scaled), at the ceiling height
+    ceil = [i for i in LIVE if i["asset"] == "Ceiling_200"]
+    for area, ((x0, x1), (y0, y1)) in (("waiting room", FLOOR_AREAS["waiting room"]),):
+        xs = np.arange(x0 + 0.025, x1, 0.05); ys = np.arange(y0 + 0.025, y1, 0.05); X, Y = np.meshgrid(xs, ys, indexing="ij")
+        cnt = np.zeros(X.shape, int)
+        for t in ceil:
+            M = M_of(t); P = np.c_[X.ravel(), np.full(X.size, M[1, 3]), -Y.ravel(), np.ones(X.size)] @ np.linalg.inv(M).T
+            cnt += ((P[:, 0] >= -1e-6) & (P[:, 0] <= 2 + 1e-6) & (P[:, 2] >= -1e-6) & (P[:, 2] <= 2 + 1e-6)).reshape(X.shape)
+        good = (cnt == 1).all() and all(abs(t["position"][1] - PLANE["ceiling"]) < 1e-6 for t in ceil)
+        ok &= bool(good)
+        lines.append(f"ceiling {area}: samples covered once {int((cnt == 1).sum())}/{cnt.size}, uncovered {int((cnt == 0).sum())}, double {int((cnt > 1).sum())}")
     sh = [(t["uv_world"]["band_y0"], t["uv_world"]["du"] * 35) for t in tiles]
     whole = all(abs(v - round(v)) < 1e-6 for _, v in sh)
     ok &= whole
-    lines.append("floor band u shifts in whole 57 mm strips: " + ", ".join(sorted({f'y0 {a:+.2f}: {round(v)} strips' for a, v in sh})))
+    lines.append("floor band u shifts in whole 57 mm strips: " + ", ".join(f'y0 {a:+.2f}: {round(v)}' for a, v in sorted(set((a, round(v)) for a, v in sh), reverse=True)))
     report("0 shell (wall runs tile exactly, floor covered once, strip-aligned band shifts)", ok, lines)
 
 
@@ -399,22 +580,39 @@ const S=JSON.parse(fs.readFileSync(shotsf,'utf8'));
 """
 
 def W3(x, y, z): return [x, z, -y]
+RANGE_V31 = ((4.75, -6.5, 1.68), (-19.0, -8.6, 1.0))      # layout cam, look of 31_hall_look_right_range (also its range-off toggle shot)
 def shots():
     E = 1.68
     def eye(name, cam, look, fov=70): return dict(name=name, cam=W3(*cam), look=W3(*look), fov=fov)
     def corner(name, cx, cy, dx, dy): return eye(name, (cx + dx * 2.3, cy + dy * 2.3, E), (cx, cy, 1.4), fov=88)
     return [
         eye("01_eye_south_door", (4.85, 0.30, E), (1.6, 3.4, 1.0), 70),
-        eye("02_eye_cased_opening", (4.85, 4.35, E), (1.6, 0.9, 1.0), 70),
+        eye("02_eye_north_wall_east", (2.4, 1.4, E), (5.1, 4.5, 1.25), 70),        # the closed north wall's east end + NE corner
         eye("03_eye_sofa_to_fireplace", (3.62, 2.25, E), (0.2, 1.45, 1.15), 65),
         eye("04_eye_chairA", (2.00, 3.30, E), (3.6, 0.5, 0.85), 65),
-        dict(name="05_plan", mode="plan", center=[2.75, 3.2], half=3.6),
+        dict(name="05_plan", mode="plan", center=[2.75, 2.25], half=2.9),
         eye("06_close_tv_niche", (1.45, 3.475, 1.25), (0.2, 3.475, 0.9), 55),
         eye("07_close_coffee_table", (2.43, 1.08, 1.35), (2.43, 1.98, 0.42), 55),
         eye("08_close_console", (5.15, 2.25, 1.45), (4.3, 2.25, 0.8), 60),
         eye("09_close_hearth", (1.55, 1.05, 1.35), (0.25, 1.5, 0.55), 60),
         corner("10_corner_SW", 0.0, 0.0, 1, 1), corner("11_corner_SE", 5.5, 0.0, -1, 1),
         corner("12_corner_NE", 5.5, 4.5, -1, -1), corner("13_corner_NW", 0.0, 4.5, 1, -1),
+        # hallway + indoor range (behind the south door; door open by default)
+        eye("30_hall_from_door", (4.85, -0.5, E), (4.75, -8.0, 1.3), 70),
+        eye("31_hall_look_right_range", *RANGE_V31, 75),
+        eye("32_firing_line", (3.5, -8.6, 1.5), (-19.1, -8.6, 1.0), 60),
+        eye("33_targets_close", (-16.5, -7.0, 1.6), (-19.1, -8.0, 1.0), 70),
+        eye("34_range_back_to_hall", (-14.0, -8.6, E), (4.5, -6.0, 1.3), 70),
+        dict(name="35_plan_complex", mode="plan", center=[-8.3, -4.5], half=12.5),
+        # the built-in after the hi-fi moved out (refilled niche, bare top)
+        eye("14_close_mediabuiltin_refill", (2.15, 3.30, 1.45), (0.2, 3.475, 1.15), 62),
+        # waiting room (through the hall's south door; door_waiting open by default)
+        eye("40_wait_from_hall_door", (4.75, -12.6, E), (6.3, -16.4, 0.95), 72),
+        eye("41_wait_far_corner_to_credenza", (4.45, -17.35, E), (7.3, -15.5, 0.95), 78),
+        eye("42_wait_hifi_close", (6.05, -15.75, 1.40), (7.25, -15.75, 0.72), 58),
+        eye("43_wait_exit_door", (6.75, -14.35, E), (4.75, -17.6, 1.05), 72),
+        eye("44_wait_from_credenza", (6.95, -15.0, E), (4.2, -16.2, 1.0), 80),
+        dict(name="45_wait_plan", mode="plan", center=[5.75, -15.75], half=2.6),
     ]
 
 def check_visual(outdir, three, pw, port, extra):
@@ -433,7 +631,7 @@ def check_visual(outdir, three, pw, port, extra):
                 if "error" in o or "errors" in o: ok = False; lines.append("PAGE ERROR " + json.dumps(o)[:300])
                 else: lines.append(f"{os.path.join(outdir, o['name'] + '.png')}  ({o['calls']} draw calls, {o['tris'] / 1000:.0f}k tris)")
             if p.returncode: ok = False; lines.append("renderer failed: " + p.stderr[-400:])
-    report("5 visual (eye height 1.68 m renders + plan + close-ups + corners)", ok, lines)
+    report("5 visual (eye height 1.68 m renders + plans + close-ups + corners + hallway / range)", ok, lines)
 
 def toggle_shots():
     E = 1.68
@@ -445,7 +643,13 @@ def toggle_shots():
                   dict(name="22_night_lamps_off_fire_only", toggles={"daylight": "night", "lamps": "off"}, **v1),
                   dict(name="23_night_tv_on_curtains_closed_door_open", toggles={"lamps": "on", "tv": "on", "curtains": "closed", "door": "open"},
                        cam=W3(2.4, 2.6, E), look=W3(4.85, -0.1, 1.0), fov=75),
-                  dict(name="24_tv_on_close", toggles={"tv": "on", "door": "closed", "curtains": "open"}, cam=W3(1.45, 3.475, 1.25), look=W3(0.2, 3.475, 0.9), fov=55)])]
+                  dict(name="24_tv_on_close", toggles={"tv": "on", "door": "closed", "curtains": "open"}, cam=W3(1.45, 3.475, 1.25), look=W3(0.2, 3.475, 0.9), fov=55),
+                  dict(name="26_range_off_hall_look_right", toggles={"range": "off", "door": "open"},
+                       cam=W3(*RANGE_V31[0]), look=W3(*RANGE_V31[1]), fov=75),
+                  dict(name="46_wait_lights_off_hifi_on", toggles={"waiting": "off", "hifi": "on", "door": "open", "door_waiting": "open"},
+                       cam=W3(4.45, -17.35, E), look=W3(7.3, -15.5, 0.95), fov=78),
+                  dict(name="47_wait_exit_open", toggles={"door_exit": "open", "door_waiting": "closed", "daylight": "day"},
+                       cam=W3(6.75, -14.35, E), look=W3(4.75, -17.6, 1.05), fov=72)])]
 
 
 def main():
