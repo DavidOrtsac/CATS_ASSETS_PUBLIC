@@ -5360,6 +5360,2955 @@
   }
  },
  {
+  "id": "F4B_Phantom",
+  "category": "Vehicles",
+  "placement": "ground (tyres on the floor plane, gear down) or in flight",
+  "description": "US Navy F-4B Phantom II (F4H-1 until September 1962), carrier fighter as delivered late 1962: gloss light gull grey FS 16440 over gloss insignia white FS 17875 (undersides, flaps, ailerons, spoilers and rudder white; stabilator grey on top, white below, titanium inboard on both faces), soft demarcation, satin black ogive radome (flush joint, drooped rounded tip) and anti-glare panel, a thin red band on the C-shaped intake lips (the inboard wall is the fuselage-grey perforated splitter plate / ramp, standing off the fuselage on a gap ahead of the lip), trunk interiors white at the lip and dark within 0.3-0.6 m, ogive radome with a small black IR seeker teardrop under the chin, low rounded clamshell canopies on painted sills, slim red/white warning chevrons, thin red edges on the white gear doors, red speed brakes and wells, bare heat-stained dark metal on the lower aft fuselage round the exposed afterburner cans and the keel (spine and boom top stay painted), dark heat-stained steel nozzle petals; a clean gloss finish (faint panel-line wash, light belly and exhaust staining, slight leading-edge erosion). Markings (invented, matching no 1962 F4H-1/F-4B unit or aircraft): modex 107, tail code KZ inside a black cat-head badge (fin both sides; tail code alone on the upper starboard wing), modex also on the fin tip, squadron VF-269 above NAVY, BuNo block 147967 on the boom under the fin, an orange-yellow lightning flash with a thin black border along the upper fuselage deck and up the fin leading edge; star-and-bar just aft of the intake lips, upper port and lower starboard wing; large NAVY above the wing trailing edge; stencils NO STEP, RESCUE / canopy jettison, EJECTION SEAT triangles, DANGER JET INTAKE, JP-5, HOIST, JACK PT, walkway outlines, intake ramp boundary. Low-poly open-cockpit shell (dark tub, two ejection-seat silhouettes with headbox and face-curtain handle, coamings, plain dark panel faces); 8 mm two-surface acrylic canopies (M_F4_Canopy: dark grey-green tint, transmission 0.25, IOR 1.49, gloss clearcoat, alpha-blended fallback), opaque at LOD3. Frame: metres, +Y up, nose +Z, port/left = +X; origin on the ground (tyre bottoms y = 0) on the centreline at the main-axle station. STANCE: nose-high on the catapult-extended nose strut (NoseStrut extended 0.508 m = 20 in): the whole airframe is pitched 4.61 deg nose-up about the main-axle line (0, 0.381, 0); every pivot, axis, socket and light below is given in that pitched asset frame. Dimensions in the level datum: length 17.76 m (+0.26 m pitot), span 11.71 m (11.83 over the nav lenses; folded 8.41 m), height 4.92 m (static, level; 4.46 m to the fin tip as posed), 48 deg leading-edge sweep (plan view), wing reference area 49.2 m^2 (530 ft^2, incl. carry-through), root chord 7.0 m, 12 deg outer-panel dihedral with the dogtooth at the fold, 23 deg stabilator anhedral (spindle 2.50 m, span 5.00 m), width over the intake trunks 3.40 m, main track 5.46 m, wheelbase 6.30 m. Moving nodes (pivot, axis; right-hand rule about the axis). Every *_L node has a *_R twin with x mirrored and the mirrored axis (x, -y, -z), so the same signed angle gives the symmetric motion (ailerons: opposite signs): MainGear_L pivot (2.780, 1.637, 0.185) axis (0.388, -0.312, 0.867): retract -98.2 deg about the oblique axis in its extras (up, inboard and forward; the wheel turns flat and lies in the wing root; leg, leg door and wheel ride along; stowed, everything is inside the wing and both doors close flush, no bulge); MainWheel_L pivot (2.730, 0.381, 0.000) axis (1.000, 0.000, 0.000): roll (positive = forward roll); MainLegDoor_L pivot (2.882, 1.434, 0.205): rides MainGear_L (fixed to the leg); MainWellDoor_L pivot (1.369, 1.553, 0.906) axis (0.000, -0.033, -1.000): wheel-well door, hinged on its inboard edge: -82 deg closes it (gear up), 0 = open with the gear down; NoseGear pivot (0.000, 2.069, 6.144) axis (1.000, 0.000, 0.000): retract aft +90 deg; NoseSteer pivot (0.000, 1.620, 6.180) axis (0.000, 0.997, -0.080): steer +/-70 deg (positive = wheels point to port); NoseStrut pivot (0.000, 0.695, 6.255) axis (0.000, 0.997, -0.080): catapult extension, modelled EXTENDED 0.508 m (20 in; the static nose-high stance); slide +0.508 m along its axis to compress (do this before NoseGear retracts; the airframe then sits level); NoseWheels pivot (0.000, 0.229, 6.333) axis (1.000, 0.000, 0.000): roll; NoseLegDoor pivot (0.000, 1.558, 6.286): rides NoseGear; NoseDoor_L pivot (0.181, 1.664, 5.404) axis (0.000, 0.080, 0.997): modelled hanging open; close -90 deg; Canopy_Front pivot (0.000, 3.372, 5.578) axis (1.000, 0.000, 0.000): open -40 deg (front edge up); Canopy_Rear pivot (0.000, 3.242, 4.304) axis (1.000, 0.000, 0.000): open -40 deg; OuterWing_L pivot (4.130, 1.722, 0.243) axis (0.000, 0.080, 0.997): fold +100 deg (tip up and over); LEFlapIn_L pivot (3.045, 1.661, 1.762) axis (0.712, -0.032, -0.701): droop +30 deg; LEFlapOut_L pivot (4.971, 1.744, -0.132) axis (0.700, 0.114, -0.705): droop +30 deg (rides OuterWing_L); Flap_L pivot (2.225, 1.579, -0.565) axis (0.929, -0.030, -0.369): down -30 deg (positive = trailing edge up); Aileron_L pivot (3.442, 1.540, -1.049) axis (0.929, -0.030, -0.369): +/-20 deg (positive = trailing edge up); Spoiler_L pivot (3.450, 1.675, -0.328) axis (0.866, -0.064, -0.496): raise +45 deg; SpeedBrake_L pivot (1.512, 1.539, 0.449) axis (1.000, 0.004, -0.000): open -55 deg (front-hinged on a spanwise axis, trailing edge down; red inside and red well); Stabilator pivot (0.000, 2.043, -5.752) axis (1.000, 0.000, 0.000): spindle, -10..+18 deg (positive = trailing edge up; limits in node extras range_deg); Stabilator_L/_R ride it; Rudder pivot (0.000, 3.243, -6.929) axis (0.000, 0.901, -0.433): +/-30 deg (positive = trailing edge to starboard); Tailhook pivot (0.000, 1.913, -3.685) axis (1.000, 0.000, 0.000): lower -30 deg (hook point down/aft); RefuelProbe pivot (-0.612, 2.832, 6.524) axis (0.000, 0.997, -0.080): extend -40 deg (probe nose swings out to starboard); RATDoor pivot (-0.581, 2.370, 7.765) axis (0.000, 0.997, -0.080): open +60 deg; DragChuteDoor pivot (0.000, 2.429, -7.268) axis (1.000, 0.000, 0.000): open +60 deg (rides TailCone); Nozzle_L pivot (0.560, 1.523, -3.001) axis (0.000, -0.080, -0.997): petal holder (static); node extras control 'nozzle' 0..1 drives the 12 petals; Nozzle_L_P00 pivot (0.997, 1.639, -3.011) axis (0.259, -0.963, 0.078): 12 petals Nozzle_L_P00..P11, each opens +15.6 deg about its own tangential hinge axis (pivot on the hinge ring): exit diameter 0.62 m closed (0) to 0.86 m open (+15.6); TurbineGlow_L pivot (0.560, 1.591, -2.154): emissive turbine disc (M_F4_TurbineGlow; drive emissive strength with throttle); Radome pivot (0.000, 2.682, 8.593): break part; TailCone pivot (0.000, 2.243, -6.992): break part; Fin pivot (0.000, 2.315, -4.871): break part (Rudder rides it). Breakable parts for the crash system (each node pivots on its joint; the intact aircraft is the same geometry): Radome (0.000, 2.682, 8.593) (with pitot), TailCone (0.000, 2.243, -6.992) (with DragChuteDoor), Fin (0.000, 2.808, -4.610) (with Rudder), OuterWing_L/_R (4.130, 1.722, 0.243) at the fold (with LEFlapOut, nav light), Stabilator_L/_R (0.300, 2.043, -5.752) at the root (on the Stabilator spindle). Each joint has two closed torn caps, BreakCap_<Part>_Body (stays; the stabilator body caps ride Stabilator) and BreakCap_<Part>_Part (child of the part), M_F4_BreakCap, HIDDEN BY DEFAULT (glTF node extras hidden=true, break_cap=<Part>, side=Body|Part): show both when the part detaches. Caps sit inside the intact skin. LOD0-2; LOD3 has none. Sockets SOCKET_* (+Z forward unless noted; all carry the 4.61 deg nose-up airframe pitch, i.e. rotation -4.61 deg about +X, except Boarding, which sits level on the ground): Sta1, Sta9, Sta2, Sta8, Sta5, Well_LF, Well_RF, Well_LR, Well_RR, Exhaust_L, TurbineFace_L, Exhaust_R, TurbineFace_R, ReflectionProbe, Seat_Front, Eye_Front, Seat_Rear, Eye_Rear, Refuel, Bridle_L, Bridle_R, Holdback, HookPoint, DragChute, Boarding. Sta1/2/8/9 sit on pylon attach pads that are level in the airframe datum (pad bottom = socket), Sta5 on the flat belly; Well_* are the AIM-7 hook faces in four semi-recessed troughs with 45 deg wing and fin slots; Exhaust_L/R and TurbineFace_L/R point aft (+Z aft, attach F4B_Burner_Plume / F4B_Dry_Exhaust, scale x/y by exit diameter / 0.80); ReflectionProbe (0.000, 3.319, 5.718) with box half-extents (0.650, 0.550, 1.550) m: use its cube map for the canopy; Refuel rides RefuelProbe, Bridle_L/_R are the catapult bridle hooks under the wing roots, HookPoint rides Tailhook, DragChute rides DragChuteDoor. Lights: red port / green starboard nav (on the outer panels), white tail (Fin), red top and bottom anti-collision beacons, trunk formation lights, nose taxi spot (NoseSteer), two red cockpit floods. Materials: M_F4_Exterior (atlas T_F4_Ext_BC 4096 / N, ORM 2048, unique UVs per port and centre part, all markings painted into the base colour: no decal geometry), M_F4_Exterior_R (the mirrored starboard parts: same UVs and N / ORM, own base colour T_F4_Ext_BC_R with the starboard markings), M_F4_Canopy, M_F4_CanopyOpaque, M_F4_LensRed/Green/Clear, M_F4_TurbineGlow, M_F4_BreakCap. Colliders: convex hulls for the fuselage segments, radome, tail cone, windscreen, each canopy, trunks, nozzles, inner and outer wings, stabilators, fin, gear legs, wheels and doors, tailhook; none spans a joint, moving-part hulls sit under their nodes.",
+  "lods": [
+   {
+    "file": "F4B_Phantom_LOD0.glb",
+    "tris": 97892,
+    "kb": 4275.2
+   },
+   {
+    "file": "F4B_Phantom_LOD1.glb",
+    "tris": 43592,
+    "kb": 2365.6
+   },
+   {
+    "file": "F4B_Phantom_LOD2.glb",
+    "tris": 11892,
+    "kb": 863.0
+   },
+   {
+    "file": "F4B_Phantom_LOD3.glb",
+    "tris": 2728,
+    "kb": 226.8
+   }
+  ],
+  "materials": [
+   "M_F4_BreakCap",
+   "M_F4_Canopy",
+   "M_F4_Exterior",
+   "M_F4_Exterior_R",
+   "M_F4_LensClear",
+   "M_F4_LensGreen",
+   "M_F4_LensRed",
+   "M_F4_TurbineGlow"
+  ],
+  "bounds_min": [
+   -5.9137,
+   0.0007,
+   -7.7604
+  ],
+  "bounds_max": [
+   5.9137,
+   4.4557,
+   10.5076
+  ],
+  "size_m": [
+   11.827,
+   4.455,
+   18.268
+  ],
+  "nodes": [
+   {
+    "name": "TailCone",
+    "pivot": [
+     0.0,
+     2.2428,
+     -6.9921
+    ]
+   },
+   {
+    "name": "DragChuteDoor",
+    "pivot": [
+     0.0,
+     2.4295,
+     -7.268
+    ],
+    "parent": "TailCone"
+   },
+   {
+    "name": "Canopy_Front",
+    "pivot": [
+     0.0,
+     3.3719,
+     5.5778
+    ]
+   },
+   {
+    "name": "Canopy_Rear",
+    "pivot": [
+     0.0,
+     3.2424,
+     4.3041
+    ]
+   },
+   {
+    "name": "Radome",
+    "pivot": [
+     0.0,
+     2.6824,
+     8.593
+    ]
+   },
+   {
+    "name": "LEFlapIn_L",
+    "pivot": [
+     3.045,
+     1.6609,
+     1.7622
+    ]
+   },
+   {
+    "name": "LEFlapIn_R",
+    "pivot": [
+     -3.045,
+     1.6609,
+     1.7622
+    ]
+   },
+   {
+    "name": "Flap_L",
+    "pivot": [
+     2.225,
+     1.5785,
+     -0.5648
+    ]
+   },
+   {
+    "name": "Flap_R",
+    "pivot": [
+     -2.225,
+     1.5785,
+     -0.5648
+    ]
+   },
+   {
+    "name": "Aileron_L",
+    "pivot": [
+     3.4425,
+     1.5395,
+     -1.0487
+    ]
+   },
+   {
+    "name": "Aileron_R",
+    "pivot": [
+     -3.4425,
+     1.5395,
+     -1.0487
+    ]
+   },
+   {
+    "name": "Spoiler_L",
+    "pivot": [
+     3.45,
+     1.6753,
+     -0.3283
+    ]
+   },
+   {
+    "name": "Spoiler_R",
+    "pivot": [
+     -3.45,
+     1.6753,
+     -0.3283
+    ]
+   },
+   {
+    "name": "SpeedBrake_L",
+    "pivot": [
+     1.5125,
+     1.5389,
+     0.4485
+    ]
+   },
+   {
+    "name": "SpeedBrake_R",
+    "pivot": [
+     -1.5125,
+     1.5389,
+     0.4485
+    ]
+   },
+   {
+    "name": "OuterWing_L",
+    "pivot": [
+     4.13,
+     1.7217,
+     0.2431
+    ]
+   },
+   {
+    "name": "OuterWing_R",
+    "pivot": [
+     -4.13,
+     1.7217,
+     0.2431
+    ]
+   },
+   {
+    "name": "LEFlapOut_L",
+    "pivot": [
+     4.9713,
+     1.7442,
+     -0.1324
+    ],
+    "parent": "OuterWing_L"
+   },
+   {
+    "name": "LEFlapOut_R",
+    "pivot": [
+     -4.9713,
+     1.7442,
+     -0.1324
+    ],
+    "parent": "OuterWing_R"
+   },
+   {
+    "name": "Fin",
+    "pivot": [
+     0.0,
+     2.3151,
+     -4.871
+    ]
+   },
+   {
+    "name": "Rudder",
+    "pivot": [
+     0.0,
+     3.2429,
+     -6.9288
+    ],
+    "parent": "Fin"
+   },
+   {
+    "name": "Stabilator_L",
+    "pivot": [
+     0.3,
+     2.0435,
+     -5.7521
+    ],
+    "parent": "Stabilator"
+   },
+   {
+    "name": "Stabilator_R",
+    "pivot": [
+     -0.3,
+     2.0435,
+     -5.7521
+    ],
+    "parent": "Stabilator"
+   },
+   {
+    "name": "Stabilator",
+    "pivot": [
+     0.0,
+     2.0435,
+     -5.7521
+    ]
+   },
+   {
+    "name": "TurbineGlow_L",
+    "pivot": [
+     0.56,
+     1.5909,
+     -2.1541
+    ]
+   },
+   {
+    "name": "TurbineGlow_R",
+    "pivot": [
+     -0.56,
+     1.5909,
+     -2.1541
+    ]
+   },
+   {
+    "name": "Nozzle_L_P00",
+    "pivot": [
+     0.9966,
+     1.6393,
+     -3.0108
+    ],
+    "parent": "Nozzle_L"
+   },
+   {
+    "name": "Nozzle_R_P00",
+    "pivot": [
+     -0.9966,
+     1.6393,
+     -3.0108
+    ],
+    "parent": "Nozzle_R"
+   },
+   {
+    "name": "Nozzle_L_P01",
+    "pivot": [
+     0.8683,
+     1.83,
+     -3.0261
+    ],
+    "parent": "Nozzle_L"
+   },
+   {
+    "name": "Nozzle_R_P01",
+    "pivot": [
+     -0.8683,
+     1.83,
+     -3.0261
+    ],
+    "parent": "Nozzle_R"
+   },
+   {
+    "name": "Nozzle_L_P02",
+    "pivot": [
+     0.677,
+     1.9579,
+     -3.0364
+    ],
+    "parent": "Nozzle_L"
+   },
+   {
+    "name": "Nozzle_R_P02",
+    "pivot": [
+     -0.677,
+     1.9579,
+     -3.0364
+    ],
+    "parent": "Nozzle_R"
+   },
+   {
+    "name": "Nozzle_L_P03",
+    "pivot": [
+     0.4472,
+     1.9424,
+     -3.0352
+    ],
+    "parent": "Nozzle_L"
+   },
+   {
+    "name": "Nozzle_R_P03",
+    "pivot": [
+     -0.4472,
+     1.9424,
+     -3.0352
+    ],
+    "parent": "Nozzle_R"
+   },
+   {
+    "name": "Nozzle_L_P04",
+    "pivot": [
+     0.2404,
+     1.8413,
+     -3.027
+    ],
+    "parent": "Nozzle_L"
+   },
+   {
+    "name": "Nozzle_R_P04",
+    "pivot": [
+     -0.2404,
+     1.8413,
+     -3.027
+    ],
+    "parent": "Nozzle_R"
+   },
+   {
+    "name": "Nozzle_L_P05",
+    "pivot": [
+     0.1389,
+     1.6351,
+     -3.0104
+    ],
+    "parent": "Nozzle_L"
+   },
+   {
+    "name": "Nozzle_R_P05",
+    "pivot": [
+     -0.1389,
+     1.6351,
+     -3.0104
+    ],
+    "parent": "Nozzle_R"
+   },
+   {
+    "name": "Nozzle_L_P06",
+    "pivot": [
+     0.1234,
+     1.4061,
+     -2.992
+    ],
+    "parent": "Nozzle_L"
+   },
+   {
+    "name": "Nozzle_R_P06",
+    "pivot": [
+     -0.1234,
+     1.4061,
+     -2.992
+    ],
+    "parent": "Nozzle_R"
+   },
+   {
+    "name": "Nozzle_L_P07",
+    "pivot": [
+     0.2517,
+     1.2154,
+     -2.9766
+    ],
+    "parent": "Nozzle_L"
+   },
+   {
+    "name": "Nozzle_R_P07",
+    "pivot": [
+     -0.2517,
+     1.2154,
+     -2.9766
+    ],
+    "parent": "Nozzle_R"
+   },
+   {
+    "name": "Nozzle_L_P08",
+    "pivot": [
+     0.443,
+     1.0875,
+     -2.9663
+    ],
+    "parent": "Nozzle_L"
+   },
+   {
+    "name": "Nozzle_R_P08",
+    "pivot": [
+     -0.443,
+     1.0875,
+     -2.9663
+    ],
+    "parent": "Nozzle_R"
+   },
+   {
+    "name": "Nozzle_L_P09",
+    "pivot": [
+     0.6728,
+     1.1029,
+     -2.9676
+    ],
+    "parent": "Nozzle_L"
+   },
+   {
+    "name": "Nozzle_R_P09",
+    "pivot": [
+     -0.6728,
+     1.1029,
+     -2.9676
+    ],
+    "parent": "Nozzle_R"
+   },
+   {
+    "name": "Nozzle_L_P10",
+    "pivot": [
+     0.8796,
+     1.2041,
+     -2.9757
+    ],
+    "parent": "Nozzle_L"
+   },
+   {
+    "name": "Nozzle_R_P10",
+    "pivot": [
+     -0.8796,
+     1.2041,
+     -2.9757
+    ],
+    "parent": "Nozzle_R"
+   },
+   {
+    "name": "Nozzle_L_P11",
+    "pivot": [
+     0.9811,
+     1.4103,
+     -2.9923
+    ],
+    "parent": "Nozzle_L"
+   },
+   {
+    "name": "Nozzle_R_P11",
+    "pivot": [
+     -0.9811,
+     1.4103,
+     -2.9923
+    ],
+    "parent": "Nozzle_R"
+   },
+   {
+    "name": "Nozzle_L",
+    "pivot": [
+     0.56,
+     1.5227,
+     -3.0014
+    ]
+   },
+   {
+    "name": "Nozzle_R",
+    "pivot": [
+     -0.56,
+     1.5227,
+     -3.0014
+    ]
+   },
+   {
+    "name": "MainGear_L",
+    "pivot": [
+     2.78,
+     1.6373,
+     0.1854
+    ]
+   },
+   {
+    "name": "MainGear_R",
+    "pivot": [
+     -2.78,
+     1.6373,
+     0.1854
+    ]
+   },
+   {
+    "name": "MainLegDoor_L",
+    "pivot": [
+     2.8824,
+     1.4338,
+     0.2048
+    ],
+    "parent": "MainGear_L"
+   },
+   {
+    "name": "MainLegDoor_R",
+    "pivot": [
+     -2.8824,
+     1.4338,
+     0.2048
+    ],
+    "parent": "MainGear_R"
+   },
+   {
+    "name": "MainWellDoor_L",
+    "pivot": [
+     1.369,
+     1.5529,
+     0.9065
+    ]
+   },
+   {
+    "name": "MainWellDoor_R",
+    "pivot": [
+     -1.369,
+     1.5529,
+     0.9065
+    ]
+   },
+   {
+    "name": "MainWheel_L",
+    "pivot": [
+     2.73,
+     0.381,
+     0.0
+    ],
+    "parent": "MainGear_L"
+   },
+   {
+    "name": "MainWheel_R",
+    "pivot": [
+     -2.73,
+     0.381,
+     0.0
+    ],
+    "parent": "MainGear_R"
+   },
+   {
+    "name": "NoseGear",
+    "pivot": [
+     0.0,
+     2.0688,
+     6.1443
+    ]
+   },
+   {
+    "name": "NoseSteer",
+    "pivot": [
+     0.0,
+     1.6203,
+     6.1804
+    ],
+    "parent": "NoseGear"
+   },
+   {
+    "name": "NoseStrut",
+    "pivot": [
+     0.0,
+     0.6953,
+     6.255
+    ],
+    "parent": "NoseSteer"
+   },
+   {
+    "name": "NoseLegDoor",
+    "pivot": [
+     0.0,
+     1.5585,
+     6.2857
+    ],
+    "parent": "NoseGear"
+   },
+   {
+    "name": "NoseWheels",
+    "pivot": [
+     0.0,
+     0.2285,
+     6.3327
+    ],
+    "parent": "NoseStrut"
+   },
+   {
+    "name": "NoseDoor_L",
+    "pivot": [
+     0.181,
+     1.6638,
+     5.4044
+    ]
+   },
+   {
+    "name": "NoseDoor_R",
+    "pivot": [
+     -0.181,
+     1.6638,
+     5.4044
+    ]
+   },
+   {
+    "name": "RefuelProbe",
+    "pivot": [
+     -0.6123,
+     2.8318,
+     6.5243
+    ]
+   },
+   {
+    "name": "RATDoor",
+    "pivot": [
+     -0.5813,
+     2.37,
+     7.7654
+    ]
+   },
+   {
+    "name": "Tailhook",
+    "pivot": [
+     0.0,
+     1.9126,
+     -3.6849
+    ]
+   },
+   {
+    "name": "BreakCap_Radome_Body",
+    "pivot": [
+     0.0,
+     2.6824,
+     8.593
+    ]
+   },
+   {
+    "name": "BreakCap_Radome_Part",
+    "pivot": [
+     0.0,
+     2.6824,
+     8.593
+    ],
+    "parent": "Radome"
+   },
+   {
+    "name": "BreakCap_TailCone_Body",
+    "pivot": [
+     0.0,
+     2.2428,
+     -6.9921
+    ]
+   },
+   {
+    "name": "BreakCap_TailCone_Part",
+    "pivot": [
+     0.0,
+     2.2428,
+     -6.9921
+    ],
+    "parent": "TailCone"
+   },
+   {
+    "name": "BreakCap_Fin_Body",
+    "pivot": [
+     0.0,
+     2.8077,
+     -4.6097
+    ]
+   },
+   {
+    "name": "BreakCap_Fin_Part",
+    "pivot": [
+     0.0,
+     2.8077,
+     -4.6097
+    ],
+    "parent": "Fin"
+   },
+   {
+    "name": "BreakCap_OuterWing_L_Body",
+    "pivot": [
+     4.13,
+     1.7217,
+     0.2431
+    ]
+   },
+   {
+    "name": "BreakCap_OuterWing_L_Part",
+    "pivot": [
+     4.13,
+     1.7217,
+     0.2431
+    ],
+    "parent": "OuterWing_L"
+   },
+   {
+    "name": "BreakCap_Stabilator_L_Body",
+    "pivot": [
+     0.3,
+     2.0435,
+     -5.7521
+    ],
+    "parent": "Stabilator"
+   },
+   {
+    "name": "BreakCap_Stabilator_L_Part",
+    "pivot": [
+     0.3,
+     2.0435,
+     -5.7521
+    ],
+    "parent": "Stabilator_L"
+   },
+   {
+    "name": "BreakCap_OuterWing_R_Body",
+    "pivot": [
+     -4.13,
+     1.7217,
+     0.2431
+    ]
+   },
+   {
+    "name": "BreakCap_OuterWing_R_Part",
+    "pivot": [
+     -4.13,
+     1.7217,
+     0.2431
+    ],
+    "parent": "OuterWing_R"
+   },
+   {
+    "name": "BreakCap_Stabilator_R_Body",
+    "pivot": [
+     -0.3,
+     2.0435,
+     -5.7521
+    ],
+    "parent": "Stabilator"
+   },
+   {
+    "name": "BreakCap_Stabilator_R_Part",
+    "pivot": [
+     -0.3,
+     2.0435,
+     -5.7521
+    ],
+    "parent": "Stabilator_R"
+   }
+  ],
+  "lights_file": "F4B_Phantom_lights.glb",
+  "lights": [
+   {
+    "type": "point",
+    "pos": [
+     5.8843,
+     1.9073,
+     -1.1278
+    ],
+    "color": [
+     1.0,
+     0.1,
+     0.05
+    ],
+    "lumens": 60,
+    "candela": 4.775,
+    "range_m": 10.0,
+    "node": "OuterWing_L",
+    "name": "Nav_Red_Port"
+   },
+   {
+    "type": "point",
+    "pos": [
+     -5.8843,
+     1.9073,
+     -1.1278
+    ],
+    "color": [
+     0.1,
+     1.0,
+     0.35
+    ],
+    "lumens": 60,
+    "candela": 4.775,
+    "range_m": 10.0,
+    "node": "OuterWing_R",
+    "name": "Nav_Green_Stbd"
+   },
+   {
+    "type": "point",
+    "pos": [
+     0.0,
+     4.1908,
+     -7.7405
+    ],
+    "color": [
+     1.0,
+     0.88,
+     0.72
+    ],
+    "lumens": 50,
+    "candela": 3.979,
+    "range_m": 10.0,
+    "node": "Fin",
+    "name": "Tail_White",
+    "kelvin": 2900
+   },
+   {
+    "type": "point",
+    "pos": [
+     0.0,
+     3.4725,
+     2.8108
+    ],
+    "color": [
+     1.0,
+     0.08,
+     0.04
+    ],
+    "lumens": 300,
+    "candela": 23.873,
+    "range_m": 30.0,
+    "node": null,
+    "name": "Beacon_Top"
+   },
+   {
+    "type": "point",
+    "pos": [
+     0.0,
+     1.1745,
+     0.0866
+    ],
+    "color": [
+     1.0,
+     0.08,
+     0.04
+    ],
+    "lumens": 300,
+    "candela": 23.873,
+    "range_m": 30.0,
+    "node": null,
+    "name": "Beacon_Bottom"
+   },
+   {
+    "type": "point",
+    "pos": [
+     1.3633,
+     2.4671,
+     3.243
+    ],
+    "color": [
+     1.0,
+     0.9,
+     0.75
+    ],
+    "lumens": 15,
+    "candela": 1.194,
+    "range_m": 5.0,
+    "node": null,
+    "name": "Formation_Port"
+   },
+   {
+    "type": "point",
+    "pos": [
+     -1.3633,
+     2.4671,
+     3.243
+    ],
+    "color": [
+     1.0,
+     0.9,
+     0.75
+    ],
+    "lumens": 15,
+    "candela": 1.194,
+    "range_m": 5.0,
+    "node": null,
+    "name": "Formation_Stbd"
+   },
+   {
+    "type": "spot",
+    "pos": [
+     0.0,
+     1.4936,
+     6.3512
+    ],
+    "color": [
+     1.0,
+     0.86,
+     0.66
+    ],
+    "lumens": 5000,
+    "candela": 397.887,
+    "range_m": 120.0,
+    "node": "NoseSteer",
+    "dir": [
+     0.0,
+     -0.0194,
+     1.0048
+    ],
+    "inner_deg": 8,
+    "outer_deg": 20,
+    "name": "Taxi_Light",
+    "kelvin": 3000,
+    "shadows": true
+   },
+   {
+    "type": "point",
+    "pos": [
+     0.0,
+     3.1918,
+     5.7629
+    ],
+    "color": [
+     1.0,
+     0.35,
+     0.3
+    ],
+    "lumens": 10,
+    "candela": 0.796,
+    "range_m": 1.2,
+    "node": null,
+    "name": "Cockpit_Flood_Front"
+   },
+   {
+    "type": "point",
+    "pos": [
+     0.0,
+     3.1321,
+     4.5237
+    ],
+    "color": [
+     1.0,
+     0.35,
+     0.3
+    ],
+    "lumens": 10,
+    "candela": 0.796,
+    "range_m": 1.2,
+    "node": null,
+    "name": "Cockpit_Flood_Rear"
+   }
+  ],
+  "sockets": [
+   {
+    "name": "Sta1",
+    "node": "SOCKET_Sta1",
+    "pos": [
+     3.55,
+     1.49334,
+     -0.18993
+    ],
+    "rot": [
+     -0.040181,
+     0.0,
+     -0.0,
+     0.999192
+    ],
+    "parent": null
+   },
+   {
+    "name": "Sta9",
+    "node": "SOCKET_Sta9",
+    "pos": [
+     -3.55,
+     1.49334,
+     -0.18993
+    ],
+    "rot": [
+     -0.040181,
+     0.0,
+     -0.0,
+     0.999192
+    ],
+    "parent": null
+   },
+   {
+    "name": "Sta2",
+    "node": "SOCKET_Sta2",
+    "pos": [
+     2.13,
+     1.52684,
+     0.91093
+    ],
+    "rot": [
+     -0.040181,
+     0.0,
+     -0.0,
+     0.999192
+    ],
+    "parent": null
+   },
+   {
+    "name": "Sta8",
+    "node": "SOCKET_Sta8",
+    "pos": [
+     -2.13,
+     1.52684,
+     0.91093
+    ],
+    "rot": [
+     -0.040181,
+     0.0,
+     -0.0,
+     0.999192
+    ],
+    "parent": null
+   },
+   {
+    "name": "Sta5",
+    "node": "SOCKET_Sta5",
+    "pos": [
+     0.0,
+     1.30465,
+     1.07932
+    ],
+    "rot": [
+     -0.040181,
+     0.0,
+     -0.0,
+     0.999192
+    ],
+    "parent": null
+   },
+   {
+    "name": "Well_LF",
+    "node": "SOCKET_Well_LF",
+    "pos": [
+     0.76,
+     1.58663,
+     3.5647
+    ],
+    "rot": [
+     -0.040181,
+     0.0,
+     -0.0,
+     0.999192
+    ],
+    "parent": null
+   },
+   {
+    "name": "Well_RF",
+    "node": "SOCKET_Well_RF",
+    "pos": [
+     -0.76,
+     1.58663,
+     3.5647
+    ],
+    "rot": [
+     -0.040181,
+     0.0,
+     -0.0,
+     0.999192
+    ],
+    "parent": null
+   },
+   {
+    "name": "Well_LR",
+    "node": "SOCKET_Well_LR",
+    "pos": [
+     0.76,
+     1.28953,
+     -0.12335
+    ],
+    "rot": [
+     -0.040181,
+     0.0,
+     -0.0,
+     0.999192
+    ],
+    "parent": null
+   },
+   {
+    "name": "Well_RR",
+    "node": "SOCKET_Well_RR",
+    "pos": [
+     -0.76,
+     1.28953,
+     -0.12335
+    ],
+    "rot": [
+     -0.040181,
+     0.0,
+     -0.0,
+     0.999192
+    ],
+    "parent": null
+   },
+   {
+    "name": "Exhaust_L",
+    "node": "SOCKET_Exhaust_L",
+    "pos": [
+     0.56,
+     1.48896,
+     -3.42001
+    ],
+    "rot": [
+     0.0,
+     0.999192,
+     -0.040181,
+     0.0
+    ],
+    "parent": null
+   },
+   {
+    "name": "TurbineFace_L",
+    "node": "SOCKET_TurbineFace_L",
+    "pos": [
+     0.56,
+     1.59094,
+     -2.15411
+    ],
+    "rot": [
+     0.0,
+     0.999192,
+     -0.040181,
+     0.0
+    ],
+    "parent": null
+   },
+   {
+    "name": "Exhaust_R",
+    "node": "SOCKET_Exhaust_R",
+    "pos": [
+     -0.56,
+     1.48896,
+     -3.42001
+    ],
+    "rot": [
+     0.0,
+     0.999192,
+     -0.040181,
+     0.0
+    ],
+    "parent": null
+   },
+   {
+    "name": "TurbineFace_R",
+    "node": "SOCKET_TurbineFace_R",
+    "pos": [
+     -0.56,
+     1.59094,
+     -2.15411
+    ],
+    "rot": [
+     0.0,
+     0.999192,
+     -0.040181,
+     0.0
+    ],
+    "parent": null
+   },
+   {
+    "name": "ReflectionProbe",
+    "node": "SOCKET_ReflectionProbe",
+    "pos": [
+     0.0,
+     3.31859,
+     5.71758
+    ],
+    "rot": [
+     -0.040181,
+     0.0,
+     -0.0,
+     0.999192
+    ],
+    "parent": null
+   },
+   {
+    "name": "Seat_Front",
+    "node": "SOCKET_Seat_Front",
+    "pos": [
+     0.0,
+     2.59029,
+     6.76444
+    ],
+    "rot": [
+     -0.040181,
+     0.0,
+     -0.0,
+     0.999192
+    ],
+    "parent": null
+   },
+   {
+    "name": "Eye_Front",
+    "node": "SOCKET_Eye_Front",
+    "pos": [
+     0.0,
+     3.39801,
+     6.57899
+    ],
+    "rot": [
+     -0.040181,
+     0.0,
+     -0.0,
+     0.999192
+    ],
+    "parent": null
+   },
+   {
+    "name": "Seat_Rear",
+    "node": "SOCKET_Seat_Rear",
+    "pos": [
+     0.0,
+     2.59187,
+     5.28955
+    ],
+    "rot": [
+     -0.040181,
+     0.0,
+     -0.0,
+     0.999192
+    ],
+    "parent": null
+   },
+   {
+    "name": "Eye_Rear",
+    "node": "SOCKET_Eye_Rear",
+    "pos": [
+     0.0,
+     3.39959,
+     5.1041
+    ],
+    "rot": [
+     -0.040181,
+     0.0,
+     -0.0,
+     0.999192
+    ],
+    "parent": null
+   },
+   {
+    "name": "Refuel",
+    "node": "SOCKET_Refuel",
+    "pos": [
+     -0.61804,
+     2.93537,
+     7.81011
+    ],
+    "rot": [
+     -0.040181,
+     0.0,
+     -0.0,
+     0.999192
+    ],
+    "parent": "RefuelProbe"
+   },
+   {
+    "name": "Bridle_L",
+    "node": "SOCKET_Bridle_L",
+    "pos": [
+     1.5,
+     1.60174,
+     2.96154
+    ],
+    "rot": [
+     -0.040181,
+     0.0,
+     -0.0,
+     0.999192
+    ],
+    "parent": null
+   },
+   {
+    "name": "Bridle_R",
+    "node": "SOCKET_Bridle_R",
+    "pos": [
+     -1.5,
+     1.60174,
+     2.96154
+    ],
+    "rot": [
+     -0.040181,
+     0.0,
+     -0.0,
+     0.999192
+    ],
+    "parent": null
+   },
+   {
+    "name": "Holdback",
+    "node": "SOCKET_Holdback",
+    "pos": [
+     0.0,
+     1.26159,
+     0.73165
+    ],
+    "rot": [
+     0.0,
+     0.999192,
+     -0.040181,
+     0.0
+    ],
+    "parent": null
+   },
+   {
+    "name": "HookPoint",
+    "node": "SOCKET_HookPoint",
+    "pos": [
+     0.0,
+     1.89199,
+     -5.33857
+    ],
+    "rot": [
+     -0.040181,
+     0.0,
+     -0.0,
+     0.999192
+    ],
+    "parent": "Tailhook"
+   },
+   {
+    "name": "DragChute",
+    "node": "SOCKET_DragChute",
+    "pos": [
+     0.0,
+     2.02821,
+     -7.43628
+    ],
+    "rot": [
+     0.0,
+     0.999192,
+     -0.040181,
+     0.0
+    ],
+    "parent": "DragChuteDoor"
+   },
+   {
+    "name": "Boarding",
+    "node": "SOCKET_Boarding",
+    "pos": [
+     2.05,
+     0.0,
+     6.0112
+    ],
+    "rot": [
+     0.0,
+     -0.707107,
+     -0.0,
+     0.707107
+    ],
+    "parent": null
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "F4B_Phantom": {
+    "charts": 1535,
+    "fill": 0.127,
+    "texels_per_m_at_128": 2.5
+   },
+   "TailCone": {
+    "charts": 4,
+    "fill": 0.548,
+    "texels_per_m_at_128": 155.0
+   },
+   "DragChuteDoor": {
+    "charts": 20,
+    "fill": 0.54,
+    "texels_per_m_at_128": 177.9
+   },
+   "Canopy_Front": {
+    "charts": 36,
+    "fill": 0.593,
+    "texels_per_m_at_128": 35.6
+   },
+   "Canopy_Rear": {
+    "charts": 76,
+    "fill": 0.555,
+    "texels_per_m_at_128": 33.8
+   },
+   "Radome": {
+    "charts": 174,
+    "fill": 0.601,
+    "texels_per_m_at_128": 42.9
+   },
+   "LEFlapIn_L": {
+    "charts": 5,
+    "fill": 0.395,
+    "texels_per_m_at_128": 36.3
+   },
+   "LEFlapIn_R": {
+    "charts": 5,
+    "fill": 0.395,
+    "texels_per_m_at_128": 36.3
+   },
+   "Flap_L": {
+    "charts": 5,
+    "fill": 0.526,
+    "texels_per_m_at_128": 52.5
+   },
+   "Flap_R": {
+    "charts": 5,
+    "fill": 0.526,
+    "texels_per_m_at_128": 52.5
+   },
+   "Aileron_L": {
+    "charts": 5,
+    "fill": 0.67,
+    "texels_per_m_at_128": 63.2
+   },
+   "Aileron_R": {
+    "charts": 5,
+    "fill": 0.67,
+    "texels_per_m_at_128": 63.2
+   },
+   "Spoiler_L": {
+    "charts": 6,
+    "fill": 0.81,
+    "texels_per_m_at_128": 85.4
+   },
+   "Spoiler_R": {
+    "charts": 6,
+    "fill": 0.81,
+    "texels_per_m_at_128": 85.4
+   },
+   "SpeedBrake_L": {
+    "charts": 6,
+    "fill": 0.744,
+    "texels_per_m_at_128": 177.1
+   },
+   "SpeedBrake_R": {
+    "charts": 6,
+    "fill": 0.744,
+    "texels_per_m_at_128": 177.1
+   },
+   "OuterWing_L": {
+    "charts": 24,
+    "fill": 0.511,
+    "texels_per_m_at_128": 25.5
+   },
+   "OuterWing_R": {
+    "charts": 24,
+    "fill": 0.511,
+    "texels_per_m_at_128": 25.5
+   },
+   "LEFlapOut_L": {
+    "charts": 5,
+    "fill": 0.337,
+    "texels_per_m_at_128": 47.9
+   },
+   "LEFlapOut_R": {
+    "charts": 5,
+    "fill": 0.337,
+    "texels_per_m_at_128": 47.9
+   },
+   "Fin": {
+    "charts": 118,
+    "fill": 0.693,
+    "texels_per_m_at_128": 23.0
+   },
+   "Rudder": {
+    "charts": 64,
+    "fill": 0.755,
+    "texels_per_m_at_128": 74.9
+   },
+   "Stabilator_L": {
+    "charts": 9,
+    "fill": 0.578,
+    "texels_per_m_at_128": 27.5
+   },
+   "Stabilator_R": {
+    "charts": 9,
+    "fill": 0.578,
+    "texels_per_m_at_128": 27.5
+   },
+   "Stabilator": {
+    "charts": 6,
+    "fill": 0.438,
+    "texels_per_m_at_128": 185.3
+   },
+   "TurbineGlow_L": {
+    "charts": 1,
+    "fill": 0.969,
+    "texels_per_m_at_128": 156.1
+   },
+   "TurbineGlow_R": {
+    "charts": 1,
+    "fill": 0.969,
+    "texels_per_m_at_128": 156.1
+   },
+   "Nozzle_L_P00": {
+    "charts": 5,
+    "fill": 0.66,
+    "texels_per_m_at_128": 211.4
+   },
+   "Nozzle_R_P00": {
+    "charts": 5,
+    "fill": 0.66,
+    "texels_per_m_at_128": 211.4
+   },
+   "Nozzle_L_P01": {
+    "charts": 7,
+    "fill": 0.67,
+    "texels_per_m_at_128": 217.4
+   },
+   "Nozzle_R_P01": {
+    "charts": 7,
+    "fill": 0.67,
+    "texels_per_m_at_128": 217.4
+   },
+   "Nozzle_L_P02": {
+    "charts": 5,
+    "fill": 0.681,
+    "texels_per_m_at_128": 217.9
+   },
+   "Nozzle_R_P02": {
+    "charts": 5,
+    "fill": 0.681,
+    "texels_per_m_at_128": 217.9
+   },
+   "Nozzle_L_P03": {
+    "charts": 5,
+    "fill": 0.681,
+    "texels_per_m_at_128": 218.4
+   },
+   "Nozzle_R_P03": {
+    "charts": 5,
+    "fill": 0.681,
+    "texels_per_m_at_128": 218.4
+   },
+   "Nozzle_L_P04": {
+    "charts": 12,
+    "fill": 0.681,
+    "texels_per_m_at_128": 200.6
+   },
+   "Nozzle_R_P04": {
+    "charts": 12,
+    "fill": 0.681,
+    "texels_per_m_at_128": 200.6
+   },
+   "Nozzle_L_P05": {
+    "charts": 5,
+    "fill": 0.67,
+    "texels_per_m_at_128": 214.7
+   },
+   "Nozzle_R_P05": {
+    "charts": 5,
+    "fill": 0.67,
+    "texels_per_m_at_128": 214.7
+   },
+   "Nozzle_L_P06": {
+    "charts": 5,
+    "fill": 0.66,
+    "texels_per_m_at_128": 211.4
+   },
+   "Nozzle_R_P06": {
+    "charts": 5,
+    "fill": 0.66,
+    "texels_per_m_at_128": 211.4
+   },
+   "Nozzle_L_P07": {
+    "charts": 7,
+    "fill": 0.681,
+    "texels_per_m_at_128": 218.0
+   },
+   "Nozzle_R_P07": {
+    "charts": 7,
+    "fill": 0.681,
+    "texels_per_m_at_128": 218.0
+   },
+   "Nozzle_L_P08": {
+    "charts": 5,
+    "fill": 0.67,
+    "texels_per_m_at_128": 214.5
+   },
+   "Nozzle_R_P08": {
+    "charts": 5,
+    "fill": 0.67,
+    "texels_per_m_at_128": 214.5
+   },
+   "Nozzle_L_P09": {
+    "charts": 5,
+    "fill": 0.67,
+    "texels_per_m_at_128": 215.3
+   },
+   "Nozzle_R_P09": {
+    "charts": 5,
+    "fill": 0.67,
+    "texels_per_m_at_128": 215.3
+   },
+   "Nozzle_L_P10": {
+    "charts": 7,
+    "fill": 0.67,
+    "texels_per_m_at_128": 213.5
+   },
+   "Nozzle_R_P10": {
+    "charts": 7,
+    "fill": 0.67,
+    "texels_per_m_at_128": 213.5
+   },
+   "Nozzle_L_P11": {
+    "charts": 5,
+    "fill": 0.66,
+    "texels_per_m_at_128": 213.0
+   },
+   "Nozzle_R_P11": {
+    "charts": 5,
+    "fill": 0.66,
+    "texels_per_m_at_128": 213.0
+   },
+   "Nozzle_L": {
+    "charts": 9,
+    "fill": 0.632,
+    "texels_per_m_at_128": 96.1
+   },
+   "Nozzle_R": {
+    "charts": 9,
+    "fill": 0.632,
+    "texels_per_m_at_128": 96.1
+   },
+   "MainGear_L": {
+    "charts": 72,
+    "fill": 0.57,
+    "texels_per_m_at_128": 90.7
+   },
+   "MainGear_R": {
+    "charts": 72,
+    "fill": 0.57,
+    "texels_per_m_at_128": 90.7
+   },
+   "MainLegDoor_L": {
+    "charts": 6,
+    "fill": 0.783,
+    "texels_per_m_at_128": 119.8
+   },
+   "MainLegDoor_R": {
+    "charts": 6,
+    "fill": 0.783,
+    "texels_per_m_at_128": 119.8
+   },
+   "MainWellDoor_L": {
+    "charts": 6,
+    "fill": 0.483,
+    "texels_per_m_at_128": 80.5
+   },
+   "MainWellDoor_R": {
+    "charts": 6,
+    "fill": 0.483,
+    "texels_per_m_at_128": 80.5
+   },
+   "MainWheel_L": {
+    "charts": 12,
+    "fill": 0.766,
+    "texels_per_m_at_128": 80.4
+   },
+   "MainWheel_R": {
+    "charts": 12,
+    "fill": 0.766,
+    "texels_per_m_at_128": 80.4
+   },
+   "NoseGear": {
+    "charts": 18,
+    "fill": 0.689,
+    "texels_per_m_at_128": 149.9
+   },
+   "NoseSteer": {
+    "charts": 24,
+    "fill": 0.691,
+    "texels_per_m_at_128": 181.7
+   },
+   "NoseStrut": {
+    "charts": 48,
+    "fill": 0.616,
+    "texels_per_m_at_128": 125.8
+   },
+   "NoseLegDoor": {
+    "charts": 6,
+    "fill": 0.632,
+    "texels_per_m_at_128": 162.1
+   },
+   "NoseWheels": {
+    "charts": 24,
+    "fill": 0.701,
+    "texels_per_m_at_128": 89.0
+   },
+   "NoseDoor_L": {
+    "charts": 6,
+    "fill": 0.411,
+    "texels_per_m_at_128": 74.6
+   },
+   "NoseDoor_R": {
+    "charts": 6,
+    "fill": 0.411,
+    "texels_per_m_at_128": 74.6
+   },
+   "RefuelProbe": {
+    "charts": 13,
+    "fill": 0.325,
+    "texels_per_m_at_128": 104.1
+   },
+   "RATDoor": {
+    "charts": 1,
+    "fill": 0.533,
+    "texels_per_m_at_128": 276.2
+   },
+   "Tailhook": {
+    "charts": 12,
+    "fill": 0.199,
+    "texels_per_m_at_128": 78.6
+   },
+   "BreakCap_Radome_Body": {
+    "charts": 6,
+    "fill": 0.497,
+    "texels_per_m_at_128": 64.1
+   },
+   "BreakCap_Radome_Part": {
+    "charts": 6,
+    "fill": 0.504,
+    "texels_per_m_at_128": 64.3
+   },
+   "BreakCap_TailCone_Body": {
+    "charts": 6,
+    "fill": 0.601,
+    "texels_per_m_at_128": 149.1
+   },
+   "BreakCap_TailCone_Part": {
+    "charts": 6,
+    "fill": 0.608,
+    "texels_per_m_at_128": 150.6
+   },
+   "BreakCap_Fin_Body": {
+    "charts": 41,
+    "fill": 0.289,
+    "texels_per_m_at_128": 33.5
+   },
+   "BreakCap_Fin_Part": {
+    "charts": 65,
+    "fill": 0.293,
+    "texels_per_m_at_128": 35.5
+   },
+   "BreakCap_OuterWing_L_Body": {
+    "charts": 31,
+    "fill": 0.162,
+    "texels_per_m_at_128": 41.3
+   },
+   "BreakCap_OuterWing_L_Part": {
+    "charts": 55,
+    "fill": 0.172,
+    "texels_per_m_at_128": 40.5
+   },
+   "BreakCap_Stabilator_L_Body": {
+    "charts": 62,
+    "fill": 0.222,
+    "texels_per_m_at_128": 61.5
+   },
+   "BreakCap_Stabilator_L_Part": {
+    "charts": 58,
+    "fill": 0.181,
+    "texels_per_m_at_128": 62.1
+   },
+   "BreakCap_OuterWing_R_Body": {
+    "charts": 32,
+    "fill": 0.162,
+    "texels_per_m_at_128": 41.3
+   },
+   "BreakCap_OuterWing_R_Part": {
+    "charts": 52,
+    "fill": 0.176,
+    "texels_per_m_at_128": 40.5
+   },
+   "BreakCap_Stabilator_R_Body": {
+    "charts": 64,
+    "fill": 0.224,
+    "texels_per_m_at_128": 61.5
+   },
+   "BreakCap_Stabilator_R_Part": {
+    "charts": 46,
+    "fill": 0.177,
+    "texels_per_m_at_128": 62.1
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "F4B_Phantom_collider.glb",
+   "hulls": 38,
+   "moving_hulls": {
+    "TailCone": 1,
+    "Radome": 1,
+    "Canopy_Front": 1,
+    "Canopy_Rear": 1,
+    "Nozzle_L": 1,
+    "Nozzle_R": 1,
+    "OuterWing_L": 1,
+    "Stabilator_L": 1,
+    "OuterWing_R": 1,
+    "Stabilator_R": 1,
+    "Fin": 1,
+    "MainGear_L": 1,
+    "MainWheel_L": 1,
+    "MainLegDoor_L": 1,
+    "MainWellDoor_L": 1,
+    "MainGear_R": 1,
+    "MainWheel_R": 1,
+    "MainLegDoor_R": 1,
+    "MainWellDoor_R": 1,
+    "NoseGear": 1,
+    "NoseSteer": 1,
+    "NoseStrut": 1,
+    "NoseWheels": 1,
+    "Tailhook": 1
+   },
+   "ucx_combined": "F4B_Phantom_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Pylon_F4_Inboard",
+  "category": "Vehicles",
+  "placement": "attach to F4B_Phantom SOCKET_Sta2 / SOCKET_Sta8 (identity rotation)",
+  "description": "F-4B inboard wing pylon (stations 2 / 8, the Navy Sparrow-launcher pylon) with two LAU-7/A Sidewinder rails on shoulder standoffs. Gloss insignia white swept pylon, footprint 2.20 x 0.15 m (attach face), 0.36 m deep to the ejector rack; raked leading edge, tapered trailing edge, panel lines, rivet rows, screwed access panel, light gull grey rack plate with two hook slots 30 in (0.762 m) apart, four cad-plated sway-brace arms and pads, cartridge breech caps, stencils. Rails: light gull grey, 2.79 x 0.107 x 0.137 m, rounded nose fairing, hanger slot, canted 45 deg outboard-down. Origin = top centre of the attach face (= SOCKET_Sta2 / Sta8, identity); hangs in -Y; symmetric, one asset for both wings. Sockets: Store (0,-0.36,0) at the rack face, lug midpoint (tanks / bombs); Rail_L (0.315,-0.425,0.55) euler (0,0,+45) and Rail_R (-0.315,-0.425,0.55) euler (0,0,-45): forward missile-hanger point on each rail's slot face, oriented so AIM9B_Sidewinder attaches with no extra rotation (its +Y points at the rail). Nodes Rail_L / Rail_R (rail + standoffs; hide both for a clean pylon; the rail sockets ride them). Node SafetyPin (extras remove_before_flight): ejector safety pin with a red REMOVE BEFORE FLIGHT streamer; hide it in flight. Hulls: pylon body, plus one per rail under holders Rail_L / Rail_R.",
+  "lods": [
+   {
+    "file": "Pylon_F4_Inboard_LOD0.glb",
+    "tris": 2892,
+    "kb": 155.5
+   },
+   {
+    "file": "Pylon_F4_Inboard_LOD1.glb",
+    "tris": 1316,
+    "kb": 79.5
+   },
+   {
+    "file": "Pylon_F4_Inboard_LOD2.glb",
+    "tris": 532,
+    "kb": 36.7
+   }
+  ],
+  "materials": [
+   "M_F4S_Atlas"
+  ],
+  "bounds_min": [
+   -0.3412,
+   -0.5399,
+   -1.59
+  ],
+  "bounds_max": [
+   0.3412,
+   -0.0,
+   1.2
+  ],
+  "size_m": [
+   0.682,
+   0.54,
+   2.79
+  ],
+  "nodes": [
+   {
+    "name": "SafetyPin",
+    "pivot": [
+     0.0,
+     -0.198,
+     -0.2
+    ]
+   },
+   {
+    "name": "Rail_L",
+    "pivot": [
+     0.06,
+     -0.24,
+     0.0
+    ]
+   },
+   {
+    "name": "Rail_R",
+    "pivot": [
+     -0.06,
+     -0.24,
+     0.0
+    ]
+   }
+  ],
+  "sockets": [
+   {
+    "name": "Store",
+    "node": "SOCKET_Store",
+    "pos": [
+     0.0,
+     -0.36,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "parent": null
+   },
+   {
+    "name": "Rail_L",
+    "node": "SOCKET_Rail_L",
+    "pos": [
+     0.315,
+     -0.425,
+     0.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.382683,
+     0.92388
+    ],
+    "parent": "Rail_L"
+   },
+   {
+    "name": "Rail_R",
+    "node": "SOCKET_Rail_R",
+    "pos": [
+     -0.315,
+     -0.425,
+     0.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -0.382683,
+     0.92388
+    ],
+    "parent": "Rail_R"
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Pylon_F4_Inboard": {
+    "charts": 132,
+    "fill": 0.485,
+    "texels_per_m_at_128": 57.3
+   },
+   "SafetyPin": {
+    "charts": 18,
+    "fill": 0.444,
+    "texels_per_m_at_128": 384.5
+   },
+   "Rail_L": {
+    "charts": 47,
+    "fill": 0.264,
+    "texels_per_m_at_128": 45.1
+   },
+   "Rail_R": {
+    "charts": 50,
+    "fill": 0.266,
+    "texels_per_m_at_128": 45.1
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "Pylon_F4_Inboard_collider.glb",
+   "hulls": 3,
+   "moving_hulls": {
+    "Rail_L": 1,
+    "Rail_R": 1
+   },
+   "ucx_combined": "Pylon_F4_Inboard_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Pylon_F4_Outboard",
+  "category": "Vehicles",
+  "placement": "attach to F4B_Phantom SOCKET_Sta1 / SOCKET_Sta9 (identity rotation)",
+  "description": "F-4B outboard wing pylon (stations 1 / 9, wet, for the 370 gal tank). Gloss insignia white, footprint 1.60 x 0.14 m, 0.30 m deep; raked leading edge, panel lines, rivets, access panel, grey rack plate with hook slots 0.762 m apart, four sway braces seated on the 0.73 m 370 gal tank, stencils. Origin = top centre of the attach face (= SOCKET_Sta1 / Sta9, identity); hangs in -Y; symmetric. Socket Store (0,-0.30,0): Tank_F4_370 attaches with identity rotation. Node SafetyPin (extras remove_before_flight): ejector safety pin with a red REMOVE BEFORE FLIGHT streamer; hide it in flight. 1 hull.",
+  "lods": [
+   {
+    "file": "Pylon_F4_Outboard_LOD0.glb",
+    "tris": 1692,
+    "kb": 92.6
+   },
+   {
+    "file": "Pylon_F4_Outboard_LOD1.glb",
+    "tris": 776,
+    "kb": 46.0
+   },
+   {
+    "file": "Pylon_F4_Outboard_LOD2.glb",
+    "tris": 292,
+    "kb": 21.4
+   }
+  ],
+  "materials": [
+   "M_F4S_Atlas"
+  ],
+  "bounds_min": [
+   -0.1353,
+   -0.3971,
+   -0.8005
+  ],
+  "bounds_max": [
+   0.2552,
+   -0.0,
+   0.7995
+  ],
+  "size_m": [
+   0.39,
+   0.397,
+   1.6
+  ],
+  "nodes": [
+   {
+    "name": "SafetyPin",
+    "pivot": [
+     0.0,
+     -0.165,
+     -0.2
+    ]
+   }
+  ],
+  "sockets": [
+   {
+    "name": "Store",
+    "node": "SOCKET_Store",
+    "pos": [
+     0.0,
+     -0.3,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "parent": null
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Pylon_F4_Outboard": {
+    "charts": 151,
+    "fill": 0.603,
+    "texels_per_m_at_128": 78.8
+   },
+   "SafetyPin": {
+    "charts": 20,
+    "fill": 0.776,
+    "texels_per_m_at_128": 571.7
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "Pylon_F4_Outboard_collider.glb",
+   "hulls": 1,
+   "ucx_combined": "Pylon_F4_Outboard_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Pylon_F4_Centerline",
+  "category": "Vehicles",
+  "placement": "attach to F4B_Phantom SOCKET_Sta5 (identity rotation)",
+  "description": "F-4B centreline pylon (station 5). Gloss insignia white, footprint 1.40 x 0.20 m, 0.18 m deep; panel lines, rivets, rack with hook slots 0.762 m apart, sway braces seated on the 0.78 m 600 gal tank, STA 5 stencil. Origin = top centre of the attach face (= SOCKET_Sta5, identity); hangs in -Y. Socket Store (0,-0.18,0): Tank_F4_600 attaches with identity rotation. Node SafetyPin (extras remove_before_flight): ejector safety pin with a red REMOVE BEFORE FLIGHT streamer; hide it in flight. 1 hull.",
+  "lods": [
+   {
+    "file": "Pylon_F4_Centerline_LOD0.glb",
+    "tris": 1692,
+    "kb": 90.0
+   },
+   {
+    "file": "Pylon_F4_Centerline_LOD1.glb",
+    "tris": 776,
+    "kb": 46.9
+   },
+   {
+    "file": "Pylon_F4_Centerline_LOD2.glb",
+    "tris": 292,
+    "kb": 21.3
+   }
+  ],
+  "materials": [
+   "M_F4S_Atlas"
+  ],
+  "bounds_min": [
+   -0.1752,
+   -0.3257,
+   -0.7005
+  ],
+  "bounds_max": [
+   0.3112,
+   -0.0,
+   0.6995
+  ],
+  "size_m": [
+   0.486,
+   0.326,
+   1.4
+  ],
+  "nodes": [
+   {
+    "name": "SafetyPin",
+    "pivot": [
+     0.0,
+     -0.099,
+     -0.2
+    ]
+   }
+  ],
+  "sockets": [
+   {
+    "name": "Store",
+    "node": "SOCKET_Store",
+    "pos": [
+     0.0,
+     -0.18,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "parent": null
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Pylon_F4_Centerline": {
+    "charts": 116,
+    "fill": 0.627,
+    "texels_per_m_at_128": 90.0
+   },
+   "SafetyPin": {
+    "charts": 22,
+    "fill": 0.781,
+    "texels_per_m_at_128": 558.6
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "Pylon_F4_Centerline_collider.glb",
+   "hulls": 1,
+   "ucx_combined": "Pylon_F4_Centerline_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Tank_F4_370",
+  "category": "Vehicles",
+  "placement": "attach to Pylon_F4_Outboard SOCKET_Store (identity rotation)",
+  "description": "370 US gal external wing tank (outboard stations): welded gloss insignia white shell 0.73 m dia x 4.94 m (lathed volume 371 gal), ogive nose, long tapering tail cone, seam beads, bottom seam, two cad-plated lugs 30 in apart on riveted doublers, fuel / air couplings, gravity filler cap, drain valve, 370 GAL / FUEL TANK - JP-5 / NO STEP stencils, filler weep and belly grime. Origin = top centreline at the lug midpoint (axis at y = -0.36); attaches to Pylon_F4_Outboard SOCKET_Store with identity rotation. Node Flange: small horizontal stabilising flange on the tail cone, modelled on the +X side (left wing outboard); for the RIGHT wing rotate Flange 180 deg about +Z (pivot on the tank axis) so it sits outboard. 2 hulls.",
+  "lods": [
+   {
+    "file": "Tank_F4_370_LOD0.glb",
+    "tris": 2580,
+    "kb": 126.5
+   },
+   {
+    "file": "Tank_F4_370_LOD1.glb",
+    "tris": 1092,
+    "kb": 64.7
+   },
+   {
+    "file": "Tank_F4_370_LOD2.glb",
+    "tris": 424,
+    "kb": 29.6
+   }
+  ],
+  "materials": [
+   "M_F4S_Atlas"
+  ],
+  "bounds_min": [
+   -0.363,
+   -0.7276,
+   -2.555
+  ],
+  "bounds_max": [
+   0.363,
+   0.042,
+   2.38
+  ],
+  "size_m": [
+   0.726,
+   0.77,
+   4.935
+  ],
+  "nodes": [
+   {
+    "name": "Flange",
+    "pivot": [
+     0.0,
+     -0.363,
+     0.0
+    ]
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Tank_F4_370": {
+    "charts": 82,
+    "fill": 0.448,
+    "texels_per_m_at_128": 25.6
+   },
+   "Flange": {
+    "charts": 14,
+    "fill": 0.702,
+    "texels_per_m_at_128": 192.7
+   }
+  },
+  "vertex_ao": true,
+  "collider": {
+   "file": "Tank_F4_370_collider.glb",
+   "hulls": 2,
+   "ucx_combined": "Tank_F4_370_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "Tank_F4_600",
+  "category": "Vehicles",
+  "placement": "attach to Pylon_F4_Centerline SOCKET_Store (identity rotation)",
+  "description": "600 US gal external centreline tank: welded gloss insignia white shell 0.78 m dia x 6.58 m (lathed volume 604 gal), pointed ogive nose and tail, seam beads, two lugs 30 in apart on riveted doublers, couplings, filler cap, aft sway-brace fitting on the tail cone, drain valve, 600 GAL / JP-5 / NO STEP stencils, weep and grime. Origin = top centreline at the lug midpoint (axis at y = -0.39); attaches to Pylon_F4_Centerline SOCKET_Store with identity rotation. 2 hulls.",
+  "lods": [
+   {
+    "file": "Tank_F4_600_LOD0.glb",
+    "tris": 2704,
+    "kb": 129.4
+   },
+   {
+    "file": "Tank_F4_600_LOD1.glb",
+    "tris": 1120,
+    "kb": 63.4
+   },
+   {
+    "file": "Tank_F4_600_LOD2.glb",
+    "tris": 408,
+    "kb": 27.2
+   }
+  ],
+  "materials": [
+   "M_F4S_Atlas"
+  ],
+  "bounds_min": [
+   -0.39,
+   -0.7824,
+   -3.335
+  ],
+  "bounds_max": [
+   0.39,
+   0.042,
+   3.25
+  ],
+  "size_m": [
+   0.78,
+   0.824,
+   6.585
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Tank_F4_600": {
+    "charts": 101,
+    "fill": 0.361,
+    "texels_per_m_at_128": 19.2
+   }
+  },
+  "vertex_ao": true,
+  "collider": {
+   "file": "Tank_F4_600_collider.glb",
+   "hulls": 2,
+   "ucx_combined": "Tank_F4_600_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "AIM9B_Sidewinder",
+  "category": "Vehicles",
+  "placement": "attach to Pylon_F4_Inboard SOCKET_Rail_L / SOCKET_Rail_R",
+  "description": "AIM-9B Sidewinder (ex AAM-N-7), visual model: 2.83 m, 0.127 m body, gloss white, blunt dark IR seeker dome, guidance section with four delta canards (span 0.46 m), warhead and rocket-motor sections with screwed joint rings, four swept tail fins (span 0.56 m) with natural-metal rollerons, three cad-plated hangers on the top centreline (z = 0, -0.62, -1.57), umbilical fairing, nozzle soot, black stencils. Bands are swappable materials (KHR_materials_variants): Live = yellow warhead band + brown motor band; Practice = blue warhead band; Inert = both blue. Origin = forward hanger on the top centreline at the rail slot face, 12 mm above the skin (body axis at y = -0.0755); +Z forward; attaches to Pylon_F4_Inboard SOCKET_Rail_L / _R with no extra rotation. Canards and fins in an X (45 deg off the hangers). Nodes: Canard_0..3 (moving controls: rotate about the radial axis (cos a, sin a, 0), a = 45/135/225/315 deg, pivot on the shaft at z = 0.35); Fin_0..3 (fixed, separate for damage); Rolleron_0..3 (children of Fin_k, spin about the fin normal (-sin a, cos a, 0)); DomeCover (red seeker-dome cover with a REMOVE BEFORE FLIGHT streamer, extras remove_before_flight; hide before launch). Sockets Exhaust (tail, +Z aft) and Seeker (dome tip). 5 hulls.",
+  "lods": [
+   {
+    "file": "AIM9B_Sidewinder_LOD0.glb",
+    "tris": 2694,
+    "kb": 155.5
+   },
+   {
+    "file": "AIM9B_Sidewinder_LOD1.glb",
+    "tris": 1460,
+    "kb": 111.5
+   },
+   {
+    "file": "AIM9B_Sidewinder_LOD2.glb",
+    "tris": 440,
+    "kb": 46.2
+   }
+  ],
+  "materials": [
+   "M_F4S_Atlas",
+   "M_F4S_BandMotor",
+   "M_F4S_BandWarhead",
+   "M_F4S_Dome"
+  ],
+  "bounds_min": [
+   -0.2091,
+   -0.4018,
+   -2.081
+  ],
+  "bounds_max": [
+   0.2091,
+   0.1336,
+   0.757
+  ],
+  "size_m": [
+   0.418,
+   0.535,
+   2.838
+  ],
+  "nodes": [
+   {
+    "name": "Canard_0",
+    "pivot": [
+     0.0449,
+     -0.0306,
+     0.35
+    ]
+   },
+   {
+    "name": "Fin_0",
+    "pivot": [
+     0.0449,
+     -0.0306,
+     -1.88
+    ]
+   },
+   {
+    "name": "Rolleron_0",
+    "pivot": [
+     0.1853,
+     0.1098,
+     -2.05
+    ],
+    "parent": "Fin_0"
+   },
+   {
+    "name": "Canard_1",
+    "pivot": [
+     -0.0449,
+     -0.0306,
+     0.35
+    ]
+   },
+   {
+    "name": "Fin_1",
+    "pivot": [
+     -0.0449,
+     -0.0306,
+     -1.88
+    ]
+   },
+   {
+    "name": "Rolleron_1",
+    "pivot": [
+     -0.1853,
+     0.1098,
+     -2.05
+    ],
+    "parent": "Fin_1"
+   },
+   {
+    "name": "Canard_2",
+    "pivot": [
+     -0.0449,
+     -0.1204,
+     0.35
+    ]
+   },
+   {
+    "name": "Fin_2",
+    "pivot": [
+     -0.0449,
+     -0.1204,
+     -1.88
+    ]
+   },
+   {
+    "name": "Rolleron_2",
+    "pivot": [
+     -0.1853,
+     -0.2608,
+     -2.05
+    ],
+    "parent": "Fin_2"
+   },
+   {
+    "name": "Canard_3",
+    "pivot": [
+     0.0449,
+     -0.1204,
+     0.35
+    ]
+   },
+   {
+    "name": "Fin_3",
+    "pivot": [
+     0.0449,
+     -0.1204,
+     -1.88
+    ]
+   },
+   {
+    "name": "Rolleron_3",
+    "pivot": [
+     0.1853,
+     -0.2608,
+     -2.05
+    ],
+    "parent": "Fin_3"
+   },
+   {
+    "name": "DomeCover",
+    "pivot": [
+     0.0,
+     -0.0755,
+     0.75
+    ]
+   }
+  ],
+  "sockets": [
+   {
+    "name": "Exhaust",
+    "node": "SOCKET_Exhaust",
+    "pos": [
+     0.0,
+     -0.0755,
+     -2.08
+    ],
+    "rot": [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   },
+   {
+    "name": "Seeker",
+    "node": "SOCKET_Seeker",
+    "pos": [
+     0.0,
+     -0.0755,
+     0.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "parent": null
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "AIM9B_Sidewinder": {
+    "charts": 57,
+    "fill": 0.144,
+    "texels_per_m_at_128": 44.8
+   },
+   "Canard_0": {
+    "charts": 9,
+    "fill": 0.456,
+    "texels_per_m_at_128": 308.9
+   },
+   "Fin_0": {
+    "charts": 7,
+    "fill": 0.582,
+    "texels_per_m_at_128": 213.6
+   },
+   "Rolleron_0": {
+    "charts": 12,
+    "fill": 0.624,
+    "texels_per_m_at_128": 882.6
+   },
+   "Canard_1": {
+    "charts": 10,
+    "fill": 0.449,
+    "texels_per_m_at_128": 310.5
+   },
+   "Fin_1": {
+    "charts": 14,
+    "fill": 0.533,
+    "texels_per_m_at_128": 204.3
+   },
+   "Rolleron_1": {
+    "charts": 15,
+    "fill": 0.64,
+    "texels_per_m_at_128": 897.4
+   },
+   "Canard_2": {
+    "charts": 6,
+    "fill": 0.469,
+    "texels_per_m_at_128": 319.5
+   },
+   "Fin_2": {
+    "charts": 7,
+    "fill": 0.626,
+    "texels_per_m_at_128": 225.0
+   },
+   "Rolleron_2": {
+    "charts": 9,
+    "fill": 0.681,
+    "texels_per_m_at_128": 1017.8
+   },
+   "Canard_3": {
+    "charts": 10,
+    "fill": 0.449,
+    "texels_per_m_at_128": 310.5
+   },
+   "Fin_3": {
+    "charts": 12,
+    "fill": 0.519,
+    "texels_per_m_at_128": 204.3
+   },
+   "Rolleron_3": {
+    "charts": 15,
+    "fill": 0.733,
+    "texels_per_m_at_128": 1030.0
+   },
+   "DomeCover": {
+    "charts": 11,
+    "fill": 0.66,
+    "texels_per_m_at_128": 364.8
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "AIM9B_Sidewinder_collider.glb",
+   "hulls": 5,
+   "ucx_combined": "AIM9B_Sidewinder_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "AIM7D_Sparrow",
+  "category": "Vehicles",
+  "placement": "attach to F4B_Phantom SOCKET_Well_LF / LR / RF / RR (identity rotation)",
+  "description": "AIM-7D Sparrow III (ex AAM-N-6a), visual model: 3.66 m, 0.203 m (8 in) body, gloss white with a cream ogive radome, guidance, control, warhead and motor sections with screwed joint rings, four moving delta wings (span 1.02 m) on hinge fairings, four fixed clipped-delta tail fins (span 0.81 m), two cad-plated suspension hooks 30 in (0.762 m) apart, umbilical fairing, aft rear-receiver fairings, nozzle soot, black stencils. Bands as AIM9B (Live / Practice / Inert variants). Origin = midpoint between the hooks on their shoulder face, 25 mm above the skin (body axis at y = -0.1265); +Z forward; attaches to F4B_Phantom SOCKET_Well_LF / LR / RF / RR with identity rotation (semi-recessed: the top ~0.06 m of the body sits in the well). Wings and fins in an X. Nodes Wing_0..3 (rotate about the radial axis (cos a, sin a, 0), a = 45/135/225/315 deg, pivot at z = 0.16) and Fin_0..3 (fixed). Sockets Exhaust (+Z aft) and Seeker. 6 hulls.",
+  "lods": [
+   {
+    "file": "AIM7D_Sparrow_LOD0.glb",
+    "tris": 3020,
+    "kb": 153.0
+   },
+   {
+    "file": "AIM7D_Sparrow_LOD1.glb",
+    "tris": 1612,
+    "kb": 103.7
+   },
+   {
+    "file": "AIM7D_Sparrow_LOD2.glb",
+    "tris": 536,
+    "kb": 51.1
+   }
+  ],
+  "materials": [
+   "M_F4S_Atlas",
+   "M_F4S_BandMotor",
+   "M_F4S_BandWarhead"
+  ],
+  "bounds_min": [
+   -0.3617,
+   -0.4882,
+   -1.96
+  ],
+  "bounds_max": [
+   0.3617,
+   0.2352,
+   1.7
+  ],
+  "size_m": [
+   0.723,
+   0.723,
+   3.66
+  ],
+  "nodes": [
+   {
+    "name": "Wing_0",
+    "pivot": [
+     0.0718,
+     -0.0547,
+     0.16
+    ]
+   },
+   {
+    "name": "Fin_0",
+    "pivot": [
+     0.0718,
+     -0.0547,
+     -1.76
+    ]
+   },
+   {
+    "name": "Wing_1",
+    "pivot": [
+     -0.0718,
+     -0.0547,
+     0.16
+    ]
+   },
+   {
+    "name": "Fin_1",
+    "pivot": [
+     -0.0718,
+     -0.0547,
+     -1.76
+    ]
+   },
+   {
+    "name": "Wing_2",
+    "pivot": [
+     -0.0718,
+     -0.1983,
+     0.16
+    ]
+   },
+   {
+    "name": "Fin_2",
+    "pivot": [
+     -0.0718,
+     -0.1983,
+     -1.76
+    ]
+   },
+   {
+    "name": "Wing_3",
+    "pivot": [
+     0.0718,
+     -0.1983,
+     0.16
+    ]
+   },
+   {
+    "name": "Fin_3",
+    "pivot": [
+     0.0718,
+     -0.1983,
+     -1.76
+    ]
+   }
+  ],
+  "sockets": [
+   {
+    "name": "Exhaust",
+    "node": "SOCKET_Exhaust",
+    "pos": [
+     0.0,
+     -0.1265,
+     -1.96
+    ],
+    "rot": [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   },
+   {
+    "name": "Seeker",
+    "node": "SOCKET_Seeker",
+    "pos": [
+     0.0,
+     -0.1265,
+     1.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "parent": null
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "AIM7D_Sparrow": {
+    "charts": 59,
+    "fill": 0.164,
+    "texels_per_m_at_128": 34.5
+   },
+   "Wing_0": {
+    "charts": 16,
+    "fill": 0.526,
+    "texels_per_m_at_128": 109.6
+   },
+   "Fin_0": {
+    "charts": 8,
+    "fill": 0.54,
+    "texels_per_m_at_128": 165.1
+   },
+   "Wing_1": {
+    "charts": 17,
+    "fill": 0.578,
+    "texels_per_m_at_128": 111.0
+   },
+   "Fin_1": {
+    "charts": 10,
+    "fill": 0.533,
+    "texels_per_m_at_128": 167.0
+   },
+   "Wing_2": {
+    "charts": 16,
+    "fill": 0.526,
+    "texels_per_m_at_128": 109.6
+   },
+   "Fin_2": {
+    "charts": 7,
+    "fill": 0.526,
+    "texels_per_m_at_128": 169.3
+   },
+   "Wing_3": {
+    "charts": 15,
+    "fill": 0.469,
+    "texels_per_m_at_128": 88.7
+   },
+   "Fin_3": {
+    "charts": 8,
+    "fill": 0.538,
+    "texels_per_m_at_128": 172.9
+   }
+  },
+  "vertex_ao": false,
+  "collider": {
+   "file": "AIM7D_Sparrow_collider.glb",
+   "hulls": 6,
+   "ucx_combined": "AIM7D_Sparrow_LOD0_UCX.glb"
+  }
+ },
+ {
+  "id": "F4B_Burner_Plume",
+  "category": "FX",
+  "placement": "attach to F4B_Phantom SOCKET_Exhaust_L / SOCKET_Exhaust_R",
+  "description": "J79 afterburner plume FX for one engine, built for the OPEN nozzle: 0.86 m exit (F4B_Phantom control nozzle = 1), starting at the open petal lip 33 mm aft of the socket (layer pivots there; for a smaller opening scale X/Y by D / 0.86 about the pivot; scale Z for thrust). Crossed cards about the jet axis, unlit, alpha-blended, double-sided, textures premultiplied: DRAW ADDITIVELY in-engine. Nodes (one per layer, pivot at the open-lip centre, scale / fade each): Plume_Core (blue-white core cone 1.9 m + end-on exit disc), Plume_Flame (orange outer flame, 5.6 m), Plume_Diamonds (five shock diamonds over 4.4 m); TurbineFace (optional emissive disc, 0.70 m dia, 1.08 m up the tailpipe, faces aft; HIDDEN BY DEFAULT (node extras hidden=true) because F4B_Phantom carries its own TurbineGlow_L/_R and tail cone 1.27 m inside the exit; show it only on an airframe without one). Origin = closed-nozzle exit centre, +Z downstream: attach at F4B_Phantom SOCKET_Exhaust_L / _R (its +Z points aft). One orange point light (BurnerGlow, 90,000 lm, node Plume_Flame) in the lights file. No collider.",
+  "lods": [
+   {
+    "file": "F4B_Burner_Plume_LOD0.glb",
+    "tris": 84,
+    "kb": 11.6
+   },
+   {
+    "file": "F4B_Burner_Plume_LOD1.glb",
+    "tris": 34,
+    "kb": 8.8
+   }
+  ],
+  "materials": [
+   "M_F4S_PlumeCap",
+   "M_F4S_PlumeCore",
+   "M_F4S_PlumeDiamonds",
+   "M_F4S_PlumeFlame",
+   "M_F4S_TurbineFace"
+  ],
+  "bounds_min": [
+   -0.4271,
+   -0.4271,
+   -1.08
+  ],
+  "bounds_max": [
+   0.4271,
+   0.4271,
+   5.633
+  ],
+  "size_m": [
+   0.854,
+   0.854,
+   6.713
+  ],
+  "nodes": [
+   {
+    "name": "Plume_Core",
+    "pivot": [
+     0.0,
+     0.0,
+     0.033
+    ]
+   },
+   {
+    "name": "Plume_Flame",
+    "pivot": [
+     0.0,
+     0.0,
+     0.033
+    ]
+   },
+   {
+    "name": "Plume_Diamonds",
+    "pivot": [
+     0.0,
+     0.0,
+     0.033
+    ]
+   },
+   {
+    "name": "TurbineFace",
+    "pivot": [
+     0.0,
+     0.0,
+     -1.08
+    ]
+   }
+  ],
+  "lights_file": "F4B_Burner_Plume_lights.glb",
+  "lights": [
+   {
+    "type": "point",
+    "pos": [
+     0.0,
+     0.0,
+     1.433
+    ],
+    "color": [
+     1.0,
+     0.48,
+     0.16
+    ],
+    "lumens": 90000,
+    "candela": 7161.972,
+    "range_m": 35.0,
+    "node": "Plume_Flame",
+    "name": "BurnerGlow",
+    "shadows": false,
+    "flicker": 0.15
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Plume_Core": {
+    "charts": 5,
+    "fill": 0.65,
+    "texels_per_m_at_128": 42.1
+   },
+   "Plume_Flame": {
+    "charts": 4,
+    "fill": 0.64,
+    "texels_per_m_at_128": 22.5
+   },
+   "Plume_Diamonds": {
+    "charts": 4,
+    "fill": 0.632,
+    "texels_per_m_at_128": 29.0
+   },
+   "TurbineFace": {
+    "charts": 1,
+    "fill": 0.969,
+    "texels_per_m_at_128": 181.0
+   }
+  },
+  "vertex_ao": false
+ },
+ {
+  "id": "F4B_Dry_Exhaust",
+  "category": "FX",
+  "placement": "attach to F4B_Phantom SOCKET_Exhaust_L / SOCKET_Exhaust_R",
+  "description": "J79 dry (military / cruise) exhaust FX for one engine, same frame as F4B_Burner_Plume but built for the CLOSED nozzle: 0.62 m exit (control nozzle = 0), starting at the socket (layer pivots there; scale X/Y by D / 0.62 for another opening). Dry_Glow (faint dull-orange heat glow 0.9 m + end-on disc, additive), Dry_Smoke (the J79's charcoal smoke trail, 9 m, normal alpha blend, lit) and TurbineFace (optional emissive disc, hidden by default as in the burner plume). Swap with the burner plume when the afterburner lights. No collider, no light.",
+  "lods": [
+   {
+    "file": "F4B_Dry_Exhaust_LOD0.glb",
+    "tris": 84,
+    "kb": 9.9
+   },
+   {
+    "file": "F4B_Dry_Exhaust_LOD1.glb",
+    "tris": 34,
+    "kb": 7.4
+   }
+  ],
+  "materials": [
+   "M_F4S_DryCap",
+   "M_F4S_DryGlow",
+   "M_F4S_DrySmoke",
+   "M_F4S_TurbineFace"
+  ],
+  "bounds_min": [
+   -0.9308,
+   -0.9308,
+   -1.08
+  ],
+  "bounds_max": [
+   0.9308,
+   0.9308,
+   9.0
+  ],
+  "size_m": [
+   1.862,
+   1.862,
+   10.08
+  ],
+  "nodes": [
+   {
+    "name": "Dry_Glow",
+    "pivot": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "Dry_Smoke",
+    "pivot": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "TurbineFace",
+    "pivot": [
+     0.0,
+     0.0,
+     -1.08
+    ]
+   }
+  ],
+  "lightmap_uv": "TEXCOORD_1",
+  "lightmap": {
+   "Dry_Glow": {
+    "charts": 6,
+    "fill": 0.81,
+    "texels_per_m_at_128": 67.6
+   },
+   "Dry_Smoke": {
+    "charts": 4,
+    "fill": 0.878,
+    "texels_per_m_at_128": 14.2
+   },
+   "TurbineFace": {
+    "charts": 1,
+    "fill": 0.969,
+    "texels_per_m_at_128": 181.0
+   }
+  },
+  "vertex_ao": false
+ },
+ {
   "id": "MG_M60",
   "category": "Weapons",
   "placement": "hand / weapon (first- and third-person); Mount_M151_Pedestal SOCKET_Gun",

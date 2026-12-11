@@ -830,6 +830,289 @@
   "blend": true,
   "double": true
  },
+ "M_F4_Canopy": {
+  "color": [
+   0.11,
+   0.13,
+   0.14
+  ],
+  "alpha": 0.72,
+  "rough": 0.02,
+  "metal": 0.0,
+  "blend": true,
+  "gltf_ext": {
+   "KHR_materials_transmission": {
+    "transmissionFactor": 0.25
+   },
+   "KHR_materials_ior": {
+    "ior": 1.49
+   },
+   "KHR_materials_clearcoat": {
+    "clearcoatFactor": 1.0,
+    "clearcoatRoughnessFactor": 0.02
+   }
+  }
+ },
+ "M_F4_CanopyOpaque": {
+  "color": [
+   0.035,
+   0.04,
+   0.042
+  ],
+  "rough": 0.12,
+  "metal": 0.0
+ },
+ "M_F4_Lens": {
+  "color": [
+   0.9,
+   0.2,
+   0.15
+  ],
+  "alpha": 0.75,
+  "rough": 0.08,
+  "metal": 0.0,
+  "blend": true
+ },
+ "M_F4_Exterior": {
+  "bc": "T_F4_Ext_BC.jpg",
+  "n": "T_F4_Ext_N.jpg",
+  "orm": "T_F4_Ext_ORM.jpg",
+  "tile": 1.0,
+  "rough": 1.0,
+  "metal": 1.0,
+  "nscale": 1.0
+ },
+ "M_F4_LensRed": {
+  "color": [
+   1.0,
+   0.12,
+   0.08
+  ],
+  "alpha": 0.82,
+  "rough": 0.06,
+  "metal": 0.0,
+  "blend": true,
+  "emit": [
+   1.0,
+   0.1,
+   0.05
+  ],
+  "emit_strength": 0.4
+ },
+ "M_F4_LensGreen": {
+  "color": [
+   0.15,
+   1.0,
+   0.4
+  ],
+  "alpha": 0.82,
+  "rough": 0.06,
+  "metal": 0.0,
+  "blend": true,
+  "emit": [
+   0.1,
+   1.0,
+   0.35
+  ],
+  "emit_strength": 0.4
+ },
+ "M_F4_LensClear": {
+  "color": [
+   0.95,
+   0.95,
+   0.92
+  ],
+  "alpha": 0.55,
+  "rough": 0.04,
+  "metal": 0.0,
+  "blend": true
+ },
+ "M_F4_Exterior_R": {
+  "bc": "T_F4_Ext_BC_R.jpg",
+  "n": "T_F4_Ext_N.jpg",
+  "orm": "T_F4_Ext_ORM.jpg",
+  "tile": 1.0,
+  "rough": 1.0,
+  "metal": 1.0,
+  "nscale": 1.0
+ },
+ "M_F4_BreakCap": {
+  "color": [
+   0.16,
+   0.15,
+   0.14
+  ],
+  "rough": 0.72,
+  "metal": 0.55
+ },
+ "M_F4_TurbineGlow": {
+  "color": [
+   0.08,
+   0.03,
+   0.02
+  ],
+  "rough": 0.6,
+  "metal": 0.0,
+  "emit": [
+   1.0,
+   0.35,
+   0.08
+  ],
+  "emit_strength": 3.0
+ },
+ "M_F4S_Atlas": {
+  "bc": "T_F4S_BC.jpg",
+  "n": "T_F4S_N.jpg",
+  "orm": "T_F4S_ORM.jpg",
+  "mr": "T_F4S_ORM.jpg",
+  "tile": 1.0,
+  "rough": 1.0,
+  "metal": 1.0,
+  "nscale": 1.0
+ },
+ "M_F4S_BandWarhead": {
+  "color": [
+   0.68,
+   0.3993,
+   0.0055
+  ],
+  "n": "T_F4S_N.jpg",
+  "orm": "T_F4S_ORM.jpg",
+  "mr": "T_F4S_ORM.jpg",
+  "tile": 1.0,
+  "rough": 1.0,
+  "metal": 1.0,
+  "nscale": 1.0,
+  "variants": {
+   "Live": "M_F4S_BandWarhead",
+   "Practice": "M_F4S_BandPractice",
+   "Inert": "M_F4S_BandPractice"
+  }
+ },
+ "M_F4S_BandMotor": {
+  "color": [
+   0.139,
+   0.0511,
+   0.0152
+  ],
+  "n": "T_F4S_N.jpg",
+  "orm": "T_F4S_ORM.jpg",
+  "mr": "T_F4S_ORM.jpg",
+  "tile": 1.0,
+  "rough": 1.0,
+  "metal": 1.0,
+  "nscale": 1.0,
+  "variants": {
+   "Live": "M_F4S_BandMotor",
+   "Practice": "M_F4S_BandMotor",
+   "Inert": "M_F4S_BandPractice"
+  }
+ },
+ "M_F4S_BandPractice": {
+  "color": [
+   0.0152,
+   0.0915,
+   0.3587
+  ],
+  "n": "T_F4S_N.jpg",
+  "orm": "T_F4S_ORM.jpg",
+  "mr": "T_F4S_ORM.jpg",
+  "tile": 1.0,
+  "rough": 1.0,
+  "metal": 1.0,
+  "nscale": 1.0
+ },
+ "M_F4S_Dome": {
+  "color": [
+   0.0385,
+   0.0446,
+   0.0385
+  ],
+  "rough": 0.06,
+  "metal": 0.0,
+  "tile": 1.0,
+  "gltf_ext": {
+   "KHR_materials_clearcoat": {
+    "clearcoatFactor": 1.0,
+    "clearcoatRoughnessFactor": 0.03
+   }
+  }
+ },
+ "M_F4S_PlumeCore": {
+  "bc": "T_F4S_FX_Core.png",
+  "tile": 1.0,
+  "unlit": true,
+  "blend": true,
+  "double": true
+ },
+ "M_F4S_PlumeCap": {
+  "bc": "T_F4S_FX_Cap.png",
+  "color": [
+   0.85,
+   0.92,
+   1.0
+  ],
+  "tile": 1.0,
+  "unlit": true,
+  "blend": true,
+  "double": true
+ },
+ "M_F4S_PlumeFlame": {
+  "bc": "T_F4S_FX_Flame.png",
+  "tile": 1.0,
+  "unlit": true,
+  "blend": true,
+  "double": true
+ },
+ "M_F4S_PlumeDiamonds": {
+  "bc": "T_F4S_FX_Diamonds.png",
+  "tile": 1.0,
+  "unlit": true,
+  "blend": true,
+  "double": true
+ },
+ "M_F4S_DryGlow": {
+  "bc": "T_F4S_FX_Glow.png",
+  "tile": 1.0,
+  "unlit": true,
+  "blend": true,
+  "double": true
+ },
+ "M_F4S_DryCap": {
+  "bc": "T_F4S_FX_Cap.png",
+  "color": [
+   0.55,
+   0.2,
+   0.06
+  ],
+  "alpha": 0.5,
+  "tile": 1.0,
+  "unlit": true,
+  "blend": true,
+  "double": true
+ },
+ "M_F4S_DrySmoke": {
+  "bc": "T_F4S_FX_Smoke.png",
+  "tile": 1.0,
+  "rough": 1.0,
+  "metal": 0.0,
+  "blend": true,
+  "double": true
+ },
+ "M_F4S_TurbineFace": {
+  "bc": "T_F4S_FX_Turbine.png",
+  "emit_tex": "T_F4S_FX_Turbine.png",
+  "emit": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "emit_strength": 2.0,
+  "tile": 1.0,
+  "rough": 0.9,
+  "metal": 0.0,
+  "double": true
+ },
  "M_MG_Gun": {
   "bc": "T_MG_Gun_BC.jpg",
   "n": "T_MG_Gun_N.jpg",

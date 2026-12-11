@@ -1,18 +1,18 @@
 # Living room asset kit: early-1960s USA
 
-167 game-ready assets: a 1960–62 American middle-class living room, plus the furniture of a guest waiting room (hi-fi credenza, smoking stand, coat tree, starburst wall clock), the cat bowl set, a military range target with no-shoot (red X) variants, the M1911A1 and M14 service-weapon kits, the M60 machine gun with its M151 jeep pedestal mount and ammunition can, a 1962 prototype gunship (breakable for crashes) with its turret, stores and ground equipment, sandbags, sandbag walls and a sandbagged gun pit, street traffic signals, a railroad grade crossing, two telephone poles, a rural outhouse with a cat-head door cutout, and 34 pieces of rural Louisiana vegetation (pines, live oak, bald cypress, sweetgum, understory and ground cover) built for instancing into whole forests. Everything is generated from code in `tools/`. Every file is glTF 2.0 binary (`.glb`). The kit is assembled in `room/` into a finished house interior: the living room, a hallway with an indoor shooting range, and a windowless guest waiting room.
+177 game-ready assets: a 1960–62 American middle-class living room, plus the furniture of a guest waiting room (hi-fi credenza, smoking stand, coat tree, starburst wall clock), the cat bowl set, a military range target with no-shoot (red X) variants, the M1911A1 and M14 service-weapon kits, the M60 machine gun with its M151 jeep pedestal mount and ammunition can, a 1962 US Navy F-4B Phantom II carrier fighter (moving gear, wing fold, flight controls, nozzles and break-apart parts) with its pylons, drop tanks, AIM-7D Sparrow and AIM-9B Sidewinder missiles and J79 afterburner and dry-exhaust effects, a 1962 prototype gunship (breakable for crashes) with its turret, stores and ground equipment, sandbags, sandbag walls and a sandbagged gun pit, street traffic signals, a railroad grade crossing, two telephone poles, a rural outhouse with a cat-head door cutout, and 34 pieces of rural Louisiana vegetation (pines, live oak, bald cypress, sweetgum, understory and ground cover) built for instancing into whole forests. Everything is generated from code in `tools/`. Every file is glTF 2.0 binary (`.glb`). The kit is assembled in `room/` into a finished house interior: the living room, a hallway with an indoor shooting range, and a windowless guest waiting room.
 
 Brand names on objects are invented. Weapons and ordnance are visual models only: externally visible parts, with no internal mechanism.
 
 ## Layout
 
 ```
-assets/<Id>/<Id>_LOD0.glb … _LODn.glb   render meshes (3 LODs; weapons, gunship, stores, street pieces, sandbag walls, the outhouse and trees 4)
+assets/<Id>/<Id>_LOD0.glb … _LODn.glb   render meshes (3 LODs; weapons, gunship and its stores, F-4B, street pieces, sandbag walls, the outhouse and trees 4; the F-4B FX 2)
 assets/<Id>/<Id>_collider.glb           convex collision hulls (UCX_<Id>_NN)
 assets/<Id>/<Id>_LOD0_UCX.glb           LOD0 + hulls in one file (Unreal collision-by-name)
 assets/<Id>/<Id>_lights.glb             KHR_lights_punctual lights, only for assets that emit light
 assets/<Id>/<Id>_zones.json             target scoring polygons (Target_Cardboard_*; the _X variants add a "marking" entry)
-textures/                               215 shared textures (59 MB), referenced as ../../textures/<file>
+textures/                               229 shared textures (60 MB), referenced as ../../textures/<file>
 catalog.json                            per asset: category, placement, description, LOD tris and KB, bounds, materials, collider, nodes, sockets, lights
 materials.json                          the shared material library
 room/                                   assembled house: scene.json, LivingRoom_LOD0.glb, _collider.glb, _lights.glb, room-only Room_*.glb
@@ -25,7 +25,7 @@ tools/                                  generators (Python + numpy + Pillow)
 ```
 cd tools
 python3 textures.py ../textures     # all textures, about 2 min
-python3 build.py --ucx              # all 167 assets, about 4 min on 4 cores (761 GLBs)
+python3 build.py --ucx              # all 177 assets, about 5 min on 4 cores (808 GLBs)
 python3 validate.py                 # structural check of every GLB: 0 issues at ship
 python3 room.py                     # assemble the house (about 12 s)
 python3 room_check.py --no-renders  # shell / collision / support / nav / lights checks
@@ -62,6 +62,7 @@ The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detec
   - Slide, Hammer, Trigger, Magazine, Bolt and OpRod on the weapons;
   - rotors, canopies, turret yaw and pitch, the crossing gate arm, the controller cabinet door, crossarms and insulators;
   - the gunship's breakable parts (see [Breakable gunship](#breakable-gunship-crash-parts));
+  - the F-4B's gear and doors, wing fold, flaps, ailerons, spoilers, stabilator, rudder, speed brakes, canopies, hook, nozzle petals and breakable parts (see [F-4B Phantom II](#f-4b-phantom-ii-toolsextjetpy));
   - the M60's feed cover, barrel, bipod legs and sights, the pedestal mount's yaw and pitch, and the ammo can lid;
   - the outhouse's walls, door, latch, roof and seat lid (see [Outhouse](#outhouse-toolsextouthousepy));
   - every tree's upper trunk, for felling (see [Destruction](#destruction-felling));
@@ -83,7 +84,7 @@ The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detec
   - The sandbags use COLOR_0 for a per-bag tint (RGB multiplier) instead, with no baked AO.
   - Vegetation uses COLOR_0 for baked canopy-interior and ground-contact darkening (no vertex AO bake), and carries the `_WIND` attribute (see [Wind](#wind-_wind)).
 - **Extensions used.**
-  - `KHR_materials_emissive_strength`, `KHR_materials_unlit`, `KHR_materials_sheen` (textiles, canvas), `KHR_materials_clearcoat` (lacquer, glaze), `KHR_materials_transmission` and `KHR_materials_ior` (canopy acrylic, glass insulators), `KHR_materials_variants` (sandbag conditions, Summer / Fall foliage), `KHR_materials_specular` (pine needles), `KHR_texture_transform` and `KHR_lights_punctual`, the last in the lights files only.
+  - `KHR_materials_emissive_strength`, `KHR_materials_unlit`, `KHR_materials_sheen` (textiles, canvas), `KHR_materials_clearcoat` (lacquer, glaze), `KHR_materials_transmission` and `KHR_materials_ior` (canopy acrylic, glass insulators), `KHR_materials_variants` (sandbag conditions, Summer / Fall foliage, Live / Practice / Inert missile bands), `KHR_materials_specular` (pine needles), `KHR_texture_transform` and `KHR_lights_punctual`, the last in the lights files only.
   - Transmission materials are also flagged `BLEND`. In three.js, set `transparent = false` and `depthWrite = true` on them so the transmission pass refracts, and render with an environment map.
   - Every material still looks right if an extension is ignored.
 - **Lights.**
@@ -91,7 +92,7 @@ The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detec
   - Intensity is physical: candela = lumens / 4π for points.
   - `extras` carries kelvin, lumens, shadows, source_radius_m and flicker.
   - A light with `node` set sits under that node in the lights file; re-parent it onto the LOD file's node of the same name so it follows a door, gate arm or lamp state.
-  - Shadow casters are only the fire, the reading lamp, the pendant, the daylight sun and the gunship's search/landing light.
+  - Shadow casters are only the fire, the reading lamp, the pendant, the daylight sun, the gunship's search/landing light and the F-4B's taxi light.
 
 ## Levels of detail
 
@@ -100,7 +101,7 @@ The kit has no LEDs, flat panels, IR remotes, three-prong outlets or smoke detec
 | LOD0 | 100% | under about 4 m (weapons: first person) |
 | LOD1 | about 50% | 4–10 m (weapons: third person) |
 | LOD2 | about 15–25% | beyond 10 m |
-| LOD3 | weapons, gunship, stores, street pieces, sandbag walls and the outhouse, about 1–8%; trees, a crossed-quad impostor | far |
+| LOD3 | weapons, gunship and its stores, F-4B, street pieces, sandbag walls and the outhouse, about 1–8%; trees, a crossed-quad impostor | far |
 
 Vegetation has its own distances, written per file in the root `extras.lod_distances_m`; see [Vegetation](#vegetation-toolsexttrees_pinepy-trees_broadleafpy-understorypy).
 
@@ -244,7 +245,7 @@ A 1962 private indoor pistol and small-bore range off the hallway. `tools/room.p
 - A parent that has no mesh in some LOD (a lower LOD drops the part) is written as an empty transform at its LOD0 pivot, so the chain is the same in every LOD. A parent with no pivot at all falls back to the asset origin with a warning. A parent cycle stops the build.
 - Sockets and lights parented to a nested node stay relative to that node's pivot. `<Id>_lights.glb` repeats the same hierarchy of empty nodes, so a light re-parented in-engine lands in the right place.
 - catalog.json lists each node with `pivot` (asset space) and, when nested, `parent`.
-- In use: Prototype_Gunship (MainRotor > MainRotor_Teeter, TailBoom > TailRotor / Elevator, each breakable part > its BreakCap_<Part>_Part), Turret_Proto_Minigun (Turret_Yaw > Turret_Pitch > Barrels), TrafficController_Cabinet (Door > PolicePanel), RRCrossing_Gate (GateArm > ArmLamp_*_On/_Off), both telephone poles (Pole > Crossarm_* > Insulator_*), MG_M60 (BarrelAssembly > CarryHandle / Bipod_L / Bipod_R), Mount_M151_Pedestal (Yaw > Pitch), AmmoCan_762 (Lid > Latch) and Gun_M60_Pedestal_Assembled (Yaw > Pitch > Gun / AmmoCan > …).
+- In use: Prototype_Gunship (MainRotor > MainRotor_Teeter, TailBoom > TailRotor / Elevator, each breakable part > its BreakCap_<Part>_Part), Turret_Proto_Minigun (Turret_Yaw > Turret_Pitch > Barrels), TrafficController_Cabinet (Door > PolicePanel), RRCrossing_Gate (GateArm > ArmLamp_*_On/_Off), both telephone poles (Pole > Crossarm_* > Insulator_*), MG_M60 (BarrelAssembly > CarryHandle / Bipod_L / Bipod_R), Mount_M151_Pedestal (Yaw > Pitch), AmmoCan_762 (Lid > Latch), Gun_M60_Pedestal_Assembled (Yaw > Pitch > Gun / AmmoCan > …), F4B_Phantom (NoseGear > NoseSteer > NoseStrut > NoseWheels, MainGear_* > MainWheel_* / MainLegDoor_*, Stabilator > Stabilator_L / _R, Fin > Rudder, OuterWing_* > LEFlapOut_*, TailCone > DragChuteDoor, Nozzle_* > Nozzle_*_P00…P11) and AIM9B_Sidewinder (Fin_k > Rolleron_k).
 
 ### Moving-part colliders
 
@@ -341,6 +342,89 @@ Prototype_Gunship                      root
 - **RotorTieDown_Proto and IntakeCovers_Proto** are authored in Prototype_Gunship space: give them the airframe's transform.
   - The tie-down fits the default rotor pose.
   - The intake covers have nodes IntakeCover_L / _R; hide or animate them away to remove the covers.
+
+## F-4B Phantom II (`tools/ext/jet.py`)
+
+- **Id.** `F4B_Phantom` (Vehicles; LOD0 to LOD3: 97,892 / 43,592 / 11,892 / 2,728 triangles; 84 nodes, 10 lights, 25 sockets, 38 hulls).
+- **What.** A US Navy F-4B Phantom II (F4H-1 until September 1962) carrier fighter as delivered late 1962: gloss light gull grey FS 16440 over gloss insignia white FS 17875, satin black radome and anti-glare panel, red-edged white gear doors, red speed brakes and wells, bare heat-stained metal round the J79 afterburner cans and nozzles. The markings (modex 107, tail code KZ in a cat-head badge, VF-269) are invented and match no real unit or aircraft. All markings and stencils are painted into the base colour; there is no decal geometry. Visual model only: the cockpit is a low-poly open shell.
+- **Frame.** Metres, +Y up, nose +Z, port (left) = +X. The origin is on the ground on the centreline at the main-axle station, tyre bottoms at y = 0.
+  - **Stance.** The aircraft sits nose-high on its catapult-extended nose strut: the whole airframe is pitched 4.61° nose-up about the main-axle line (0, 0.381, 0). Every pivot, axis and socket below is in that pitched frame.
+  - Length 17.76 m (+0.26 m pitot), span 11.71 m (8.41 m folded), 4.46 m to the fin tip as posed, main track 5.46 m, wheelbase 6.30 m.
+- **Nodes and controls.** Every `*_L` node has a `*_R` twin with x mirrored and the axis mirrored to (x, −y, −z), so the same signed angle moves both sides symmetrically (ailerons: opposite signs). Rotations are right-handed about the axis. Where a node carries extras, the extras are the reference; every pivot and axis is also listed in the catalog description.
+
+  | Node | Motion | Axis | Range / extras |
+  |---|---|---|---|
+  | MainGear_L / _R | retract inboard; the wheel lies flat in the wing root. MainWheel_* and MainLegDoor_* ride it | (0.388, −0.3125, 0.8671) | extras `control: "gear"`, `range_deg` [−98.24, 0]: −98.24 = up |
+  | MainWellDoor_L / _R | wheel-well door, hinged on its inboard edge | (0, −0.0332, −0.9995) | extras `control: "gear"`, `range_deg` [−82, 0]: 0 = open (gear down), −82 = closed flush (gear up) |
+  | NoseGear | retract aft; NoseLegDoor rides it | +X | +90° |
+  | NoseStrut | compress the 20 in (0.508 m) catapult extension before NoseGear retracts | (0, 0.997, −0.080) | slide +0.508 m |
+  | NoseSteer | steer (positive = wheels to port) | (0, 0.997, −0.080) | ±70° |
+  | NoseDoor_L / _R | modelled hanging open | (0, 0.080, 0.997) | −90° closes |
+  | OuterWing_L / _R | wing fold at x 4.13, tip up and over | (0, 0.080, 0.997) | +100° |
+  | Flap_L / _R | trailing edge down | (0.929, −0.030, −0.369) | −30° |
+  | LEFlapIn_* / LEFlapOut_* | leading-edge droop (LEFlapOut rides OuterWing) | in the description | +30° |
+  | Aileron_L / _R | positive = trailing edge up | (0.929, −0.030, −0.369) | ±20° |
+  | Spoiler_L / _R | raise | (0.866, −0.064, −0.496) | +45° |
+  | Stabilator | spindle; Stabilator_L / _R ride it | +X | extras `control: "stabilator"`, `range_deg` [−10, 18], positive = trailing edge up |
+  | Rudder | positive = trailing edge to starboard; rides Fin | (0, 0.901, −0.433) | ±30° |
+  | SpeedBrake_L / _R | front-hinged, trailing edge down | in extras | extras `control: "speedbrake"`, `range_deg` [−55, 0] |
+  | Canopy_Front, Canopy_Rear | front edge up | +X | −40° |
+  | Tailhook | hook point down and aft | +X | −30° |
+  | RefuelProbe, RATDoor, DragChuteDoor | extend / open | in the description | −40°, +60°, +60° |
+  | Nozzle_L / _R | petal holder (static) | – | extras `control: "nozzle"`, `range` [0, 1], `exit_diameter_m` [0.62, 0.86] |
+  | Nozzle_*_P00 … P11 | 12 petals each; rotate control × 15.6° about the petal's own hinge axis | in extras | extras `axis`, `deg_at_1` 15.6 |
+  | TurbineGlow_L / _R | emissive turbine disc (M_F4_TurbineGlow), 1.27 m inside the exit | – | drive emissive strength with throttle |
+
+  - Retract the gear in this order: nose strut, then nose and main legs, then the doors (MainWellDoor at −82, NoseDoor at −90). Lower it in reverse.
+  - At LOD3 the nozzle petals are one static cone.
+- **Breakable parts.** Same convention as the [gunship](#breakable-gunship-crash-parts): each part pivots on its joint, and the intact aircraft is the same geometry.
+  ```
+  F4B_Phantom                               root
+  ├─ Radome          (0, 2.682, 8.593)      with the pitot
+  ├─ TailCone        (0, 2.243, −6.992)     > DragChuteDoor
+  ├─ Fin             (0, 2.808, −4.610)     > Rudder
+  ├─ OuterWing_L/_R  (±4.130, 1.722, 0.243) at the fold, > LEFlapOut_*, nav light
+  └─ Stabilator      (0, 2.043, −5.752)     > Stabilator_L/_R (±0.300 at the root)
+  ```
+  - Each joint has `BreakCap_<Part>_Body` (stays; the stabilator body caps ride Stabilator) and `BreakCap_<Part>_Part` (under the part), material `M_F4_BreakCap`, with extras `{"hidden": true, "break_cap": "<Part>", "side": "Body" | "Part"}`. Show both when the part detaches. The caps sit inside the intact skin. LOD0–LOD2 have them; LOD3 has none.
+- **Sockets.** All carry the 4.61° nose-up pitch (rotation −4.61° about +X) except Boarding, which sits level on the ground. +Z is forward unless noted.
+  - Sta1 / Sta9 (±3.550, 1.493, −0.190): outboard pylons (370 gal tanks).
+  - Sta2 / Sta8 (±2.130, 1.527, 0.911): inboard pylons (LAU-7 rails, AIM-9B).
+  - Sta5 (0, 1.305, 1.079): centreline pylon (600 gal tank), on the flat belly.
+  - Sta1/2/8/9 sit on level pylon attach pads (pad bottom = socket).
+  - Well_LF / RF (±0.760, 1.587, 3.565) and Well_LR / RR (±0.760, 1.290, −0.123): the AIM-7D hook faces in four semi-recessed troughs with 45° wing and fin slots.
+  - Exhaust_L / _R (±0.560, 1.489, −3.420): the closed nozzle's exit centre, +Z aft. TurbineFace_L / _R (±0.560, 1.591, −2.154), +Z aft.
+  - Seat_Front / Eye_Front, Seat_Rear / Eye_Rear, Refuel (rides RefuelProbe), Bridle_L / _R (catapult bridle hooks under the wing roots), Holdback (+Z aft), HookPoint (rides Tailhook), DragChute (rides DragChuteDoor, +Z aft), Boarding (2.05, 0, 6.01).
+  - ReflectionProbe (0, 3.319, 5.718), box half-extents 0.65 × 0.55 × 1.55 m: use its capture as the canopy's environment map.
+- **Glass.** 8 mm two-surface acrylic canopies in `M_F4_Canopy` (dark grey-green tint, transmission 0.25, IOR 1.49, clearcoat, alpha-blended fallback). LOD3 swaps them for `M_F4_CanopyOpaque`.
+- **Materials.** `M_F4_Exterior` (atlas `T_F4_Ext_BC` 4096, `T_F4_Ext_N` / `_ORM` 2048, unique UVs on the port and centre parts), `M_F4_Exterior_R` (the mirrored starboard parts: same UVs, N and ORM, own base colour `T_F4_Ext_BC_R` with the starboard markings), `M_F4_Canopy`, `M_F4_LensRed` / `Green` / `Clear`, `M_F4_TurbineGlow`, `M_F4_BreakCap`. 8 draw calls at LOD0.
+- **Lights.** Ten in `_lights.glb`: red port and green starboard nav (nodes OuterWing_L / _R), the white tail light (node Fin), red top and bottom anti-collision beacons, two trunk formation lights, the nose taxi spot (node NoseSteer, 5000 lm, casts shadows) and two red cockpit floods.
+- **Colliders.** 38 hulls: fuselage segments, radome, tail cone, windscreen, each canopy, trunks, nozzles, inner and outer wings, stabilators, fin, gear legs, wheels and doors, tailhook. No hull spans a break joint. 24 ride their nodes under holders (TailCone, Radome, both canopies, Nozzle_*, OuterWing_*, Stabilator_*, Fin, MainGear_*, MainWheel_*, MainLegDoor_*, MainWellDoor_*, NoseGear, NoseSteer, NoseStrut, NoseWheels, Tailhook).
+
+## F-4B stores and FX (`tools/ext/jet_stores.py`)
+
+Visual models only. Every store attaches with identity rotation at the socket named in its catalog `placement`; the frames and clearances were checked against the F-4B in eight states (gear up and down, flaps −30° with speed brakes −55°, nozzle 0 and 1). No store penetrates the airframe in any of them; the tightest gap is 25 mm (MainWellDoor under the Sta2/8 pylon, gear up).
+
+| Id | LODs (triangles) | Attaches to | Nodes and sockets | Hulls |
+|---|---|---|---|---|
+| `Pylon_F4_Inboard` | 2,892 / 1,316 / 532 | F4B_Phantom SOCKET_Sta2 / Sta8 | Rail_L / Rail_R (LAU-7 rails canted 45°, hide both for a clean pylon); SafetyPin; SOCKET_Store (0, −0.36, 0), SOCKET_Rail_L / _R (ride the rails) | 3 (one per rail under its holder) |
+| `Pylon_F4_Outboard` | 1,692 / 776 / 292 | SOCKET_Sta1 / Sta9 | SafetyPin; SOCKET_Store (0, −0.30, 0) | 1 |
+| `Pylon_F4_Centerline` | 1,692 / 776 / 292 | SOCKET_Sta5 | SafetyPin; SOCKET_Store (0, −0.18, 0) | 1 |
+| `Tank_F4_370` | 2,580 / 1,092 / 424 | Pylon_F4_Outboard SOCKET_Store | Flange (modelled on the +X side: on the right wing, Sta9, rotate it 180° about +Z) | 2 |
+| `Tank_F4_600` | 2,704 / 1,120 / 408 | Pylon_F4_Centerline SOCKET_Store | – | 2 |
+| `AIM9B_Sidewinder` | 2,694 / 1,460 / 440 | Pylon_F4_Inboard SOCKET_Rail_L / _R | Canard_0…3 (rotate about the radial axis), Fin_0…3 > Rolleron_0…3 (spin about the fin normal), DomeCover; SOCKET_Exhaust (+Z aft), SOCKET_Seeker | 5 |
+| `AIM7D_Sparrow` | 3,020 / 1,612 / 536 | F4B_Phantom SOCKET_Well_LF / RF / LR / RR | Wing_0…3 (rotate about the radial axis), Fin_0…3; SOCKET_Exhaust (+Z aft), SOCKET_Seeker | 6 |
+| `F4B_Burner_Plume` | 84 / 34 | F4B_Phantom SOCKET_Exhaust_L / _R | Plume_Core, Plume_Flame, Plume_Diamonds (pivots at the open lip, 33 mm aft of the socket), TurbineFace (hidden); BurnerGlow light (90,000 lm, node Plume_Flame) | – |
+| `F4B_Dry_Exhaust` | 84 / 34 | F4B_Phantom SOCKET_Exhaust_L / _R | Dry_Glow, Dry_Smoke (9 m charcoal trail), TurbineFace (hidden) | – |
+
+- **Loadouts.** Clean: nothing. Full: 4 × AIM-7D in the wells; Pylon_F4_Inboard on Sta2 / Sta8, each with 2 × AIM-9B on its rails; Pylon_F4_Outboard and a 370 gal tank on Sta1 / Sta9; Pylon_F4_Centerline and the 600 gal tank on Sta5. Intercept: the AIM-7Ds and the inboard pylons with their AIM-9Bs, no tanks.
+- **Remove before flight.** SafetyPin on every pylon and DomeCover on the AIM-9B carry extras `remove_before_flight: true`: hide them in flight.
+- **Missile bands.** `M_F4S_BandWarhead` and `M_F4S_BandMotor` switch with `KHR_materials_variants`: Live (yellow warhead, brown motor), Practice (blue warhead band), Inert (both blue).
+- **Materials.** Pylons, tanks and missiles share one atlas, `M_F4S_Atlas` (`T_F4S_BC` / `_N` / `_ORM`), plus the band materials and `M_F4S_Dome` (the AIM-9B seeker).
+- **Exhaust FX.** Use F4B_Burner_Plume with the nozzle at 1 (0.86 m exit) and F4B_Dry_Exhaust with it at 0 (0.62 m exit). For a nozzle in between, scale X / Y by exit diameter / 0.86 (plume) or / 0.62 (dry); scale the plume's Z for thrust.
+  - The plume cards (`M_F4S_PlumeCore`, `_Cap`, `_Flame`, `_Diamonds`) and the dry glow (`M_F4S_DryGlow`, `M_F4S_DryCap`) are unlit, blended and double-sided with premultiplied textures: draw them additively. `M_F4S_DrySmoke` is lit, with normal alpha blending.
+  - TurbineFace (`M_F4S_TurbineFace`) is hidden by default (extras `hidden: true`), because F4B_Phantom carries its own TurbineGlow discs. Show it only on an airframe without one.
+  - Neither FX has a collider. Only the plume has a light.
 
 ## M60 machine gun, pedestal mount and ammo can (`tools/ext/mg.py`)
 
@@ -624,7 +708,14 @@ The root extras' `wind` gives `height` (m), `crown_radius` (m) and `stiffness` (
   - **Feed cover**, **Bipod**, **Dust cover** and **Traverse** work the M60 and its mount; **Lid closed** closes the ammo can and hides the belt.
   - **Door open**, **Latch** and **Seat lid up** work the outhouse. Its **Break apart** drops the four walls outward and the roof onto the floor.
   - On the trees, **Break apart** fells Trunk_Upper off the stump and shows the break caps.
-  - A variant picker switches between the files' `KHR_materials_variants`: the sandbag conditions, and Summer / Fall on the seasonal vegetation.
+  - A variant picker switches between the files' `KHR_materials_variants`: the sandbag conditions, Summer / Fall on the seasonal vegetation, and the missile bands.
+  - On the F-4B (driven by its node extras and the pivot / axis / angle list in its description):
+    - **Loadout** attaches stores at the sockets named in each store's catalog placement: Clean, Full (4 × AIM-7D in the wells, 4 × AIM-9B on the Sta2 / Sta8 rails, 370 gal tanks on Sta1 / Sta9, the 600 gal tank on Sta5, each on its pylon) or Intercept (the missiles, no tanks). The stores follow the LOD buttons, wireframe and the collider overlay.
+    - **Gear up** runs the sequence: lift off and level out, compress the nose strut, retract the nose and main gear, then close MainWellDoor (−82°) and the nose doors. Gear down runs it backwards. Once airborne the REMOVE BEFORE FLIGHT pins and covers come off.
+    - **Wing fold**, **Canopy open** (both canopies), **Hook down** and **Speed brakes** (`range_deg` −55°).
+    - **Controls** cycles a gentle demo of flaps and leading-edge droop, ailerons with spoilers, the stabilator within its `range_deg` and the rudder.
+    - **Nozzle** (0–1) opens the petals by `deg_at_1` × control. **Afterburner** sets it to 1 and shows F4B_Burner_Plume, drawn additively, at SOCKET_Exhaust_L / _R; off, it returns to 0 and shows F4B_Dry_Exhaust, whose smoke trail is hidden while the gear is down. Each is scaled to the current exit diameter.
+    - **Break apart** throws off the radome, tail cone, fin, outer wings and stabilators and shows their break caps, as on the gunship.
   - MASK materials render with alpha-to-coverage on the antialiased canvas.
 - The collider overlay follows moving nodes.
 
@@ -650,6 +741,8 @@ The root extras' `wind` gives `height` (m), `crown_radius` (m) and `stiffness` (
 | Speaker_Bookshelf | Electronics | 3456 / 1558 / 106 | 18.0 × 24.1 × 30.2 | 1 | 1 nodes | hi-fi credenza top (pair) |
 | TV_Table_21 | Electronics | 5318 / 2864 / 652 | 64.0 × 44.9 × 85.2 | 3 | 2 nodes | media builtin niche |
 | TV_Table_21_ScreenOn | Electronics | 384 | 44.0 × 1.3 × 33.5 | 0 | 1 nodes, 1 light | media builtin niche |
+| F4B_Burner_Plume | FX | 84 / 34 | 85.4 × 671.3 × 85.4 | 0 | 4 nodes, 1 light | attach to F4B_Phantom SOCKET_Exhaust_L / SOCKET_Exhaust_R |
+| F4B_Dry_Exhaust | FX | 84 / 34 | 186.2 × 1008.0 × 186.2 | 0 | 3 nodes | attach to F4B_Phantom SOCKET_Exhaust_L / SOCKET_Exhaust_R |
 | FireplaceFire | FX | 10 | 46.0 × 18.0 × 34.0 | 0 | 2 lights | fire |
 | Sandbag_Empty | Fortification | 202 / 84 / 12 | 41.8 × 35.6 × 2.6 | 1 | – | ground, bale or truck bed |
 | Sandbag_Filled | Fortification | 392 / 184 / 20 | 55.8 × 32.4 × 14.8 | 1 | – | ground or on other bags; physics prop (~15 kg) |
@@ -779,14 +872,22 @@ The root extras' `wind` gives `height` (m), `crown_radius` (m) and `stiffness` (
 | SpanishMoss_Hang_B | Vegetation | 192 / 42 / 8 | 30.5 × 21.6 × 61.0 | 0 | – | hang from a branch / fence wire (origin = attach point) |
 | Sweetgum_A | Vegetation | 8397 / 2762 / 680 / 6 | 1124.4 × 1026.5 × 2090.7 | 4 | 3 nodes | ground (outdoor); instanced in forests |
 | Sweetgum_B | Vegetation | 8800 / 2774 / 718 / 6 | 1441.0 × 1452.2 × 2455.5 | 4 | 3 nodes | ground (outdoor); instanced in forests |
+| AIM7D_Sparrow | Vehicles | 3020 / 1612 / 536 | 72.3 × 366.0 × 72.3 | 6 | 8 nodes, 2 sockets | attach to F4B_Phantom SOCKET_Well_LF / LR / RF / RR (identity rotation) |
+| AIM9B_Sidewinder | Vehicles | 2694 / 1460 / 440 | 41.8 × 283.8 × 53.5 | 5 | 13 nodes, 2 sockets | attach to Pylon_F4_Inboard SOCKET_Rail_L / SOCKET_Rail_R |
+| F4B_Phantom | Vehicles | 97892 / 43592 / 11892 / 2728 | 1182.7 × 1826.8 × 445.5 | 38 | 84 nodes, 10 lights, 25 sockets | ground (tyres on the floor plane, gear down) or in flight |
 | GroundHandlingWheels_Proto | Vehicles | 2432 / 1196 / 528 | 33.2 × 91.5 × 79.8 | 3 | 1 nodes | attach to Prototype_Gunship SOCKET_GHW_L and SOCKET_GHW_R (identity rotation) |
 | IntakeCovers_Proto | Vehicles | 2524 / 870 | 101.4 × 82.7 × 108.6 | 2 | 2 nodes | Prototype_Gunship space (same transform as the airframe) |
 | Prototype_Gunship | Vehicles | 94895 / 34993 / 8829 / 2160 | 334.2 × 1618.0 × 407.8 | 30 | 40 nodes, 9 lights, 18 sockets | ground (skids on the floor plane) or in flight |
 | Prototype_RotorBlur_Main | Vehicles | 1008 / 192 | 1341.0 × 1341.0 × 27.5 | 0 | – | attach at SOCKET_RotorBlurMain of Prototype_Gunship |
 | Prototype_RotorBlur_Tail | Vehicles | 1008 / 192 | 0.0 × 259.0 × 259.0 | 0 | – | attach at SOCKET_RotorBlurTail of Prototype_Gunship |
+| Pylon_F4_Centerline | Vehicles | 1692 / 776 / 292 | 48.6 × 140.0 × 32.6 | 1 | 1 nodes, 1 sockets | attach to F4B_Phantom SOCKET_Sta5 (identity rotation) |
+| Pylon_F4_Inboard | Vehicles | 2892 / 1316 / 532 | 68.2 × 279.0 × 54.0 | 3 | 3 nodes, 3 sockets | attach to F4B_Phantom SOCKET_Sta2 / SOCKET_Sta8 (identity rotation) |
+| Pylon_F4_Outboard | Vehicles | 1692 / 776 / 292 | 39.0 × 160.0 × 39.7 | 1 | 1 nodes, 1 sockets | attach to F4B_Phantom SOCKET_Sta1 / SOCKET_Sta9 (identity rotation) |
 | RocketPod_19 | Vehicles | 3932 / 1696 / 480 / 32 | 42.6 × 160.0 × 44.5 | 2 | 19 sockets | attach to Prototype_Gunship SOCKET_HP_LO/LI/RI/RO (identity rotation) |
 | RocketPod_7 | Vehicles | 2264 / 1056 / 432 / 32 | 28.8 × 136.0 × 29.8 | 2 | 7 sockets | attach to Prototype_Gunship SOCKET_HP_LO/LI/RI/RO (identity rotation) |
 | RotorTieDown_Proto | Vehicles | 2602 / 1260 / 524 | 167.1 × 130.9 × 406.3 | 1 | – | Prototype_Gunship space (same transform as the airframe) |
+| Tank_F4_370 | Vehicles | 2580 / 1092 / 424 | 72.6 × 493.5 × 77.0 | 2 | 1 nodes | attach to Pylon_F4_Outboard SOCKET_Store (identity rotation) |
+| Tank_F4_600 | Vehicles | 2704 / 1120 / 408 | 78.0 × 658.5 × 82.4 | 2 | – | attach to Pylon_F4_Centerline SOCKET_Store (identity rotation) |
 | Turret_Proto_Minigun | Vehicles | 6914 / 3504 / 1314 / 424 | 63.1 × 127.0 × 30.0 | 3 | 3 nodes, 2 sockets | attach to Prototype_Gunship SOCKET_Turret (identity rotation) |
 | AmmoCan_762 | Weapons | 3950 / 3030 / 1506 | 41.9 × 9.7 × 48.0 | 3 | 3 nodes, 3 sockets | Mount_M151_Pedestal SOCKET_AmmoCan / floor / pickup |
 | Cartridge_45ACP | Weapons | 648 / 384 / 160 | 1.2 × 3.2 × 1.2 | 1 | – | table / pickup |
